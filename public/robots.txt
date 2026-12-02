@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.edwardkatuuk.my.id/sitemap.xml

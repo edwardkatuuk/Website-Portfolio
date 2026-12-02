@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, memo, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { m, useReducedMotion } from 'motion/react';
 import {
   ArrowRight,
@@ -26,7 +26,6 @@ import {
 } from 'lucide-react';
 import { copy } from './locales';
 import { SpotlightSurface, TiltedStage3D } from './TiltedStage';
-import Topography from './Topography';
 import panelWorkspaceImg from '../Assets/panels/panel-workspace.jpg';
 import panelSongEditorImg from '../Assets/panels/panel-song-editor.jpg';
 import panelCanvasMotionImg from '../Assets/panels/panel-canvas-motion.jpg';
@@ -34,6 +33,8 @@ import panelVjModeImg from '../Assets/panels/panel-vj-mode.jpg';
 import panelStageDisplayImg from '../Assets/panels/panel-stage-display.jpg';
 import panelLiveCameraImg from '../Assets/panels/panel-live-camera.jpg';
 import panelSplitCamPptImg from '../Assets/panels/panel-split-cam-ppt.jpg';
+
+const Topography = lazy(() => import('./Topography'));
 
 // Paste your YouTube video URL or 11-char Video ID here when ready
 // Example: 'https://www.youtube.com/watch?v=YOUR_VIDEO_ID'
@@ -122,27 +123,29 @@ const TopographyBackdrop = memo(function TopographyBackdrop({ dpr, onReady }) {
   return (
     <div className="vw-topography-wrap" aria-hidden="true">
       <div className="vw-topography-sticky">
-        <Topography
-          color="#143095"
-          lineCount={22}
-          lineWidth={0.8}
-          elevation={1.1}
-          foreground={0.7}
-          tilt={32}
-          speed={0.26}
-          direction="forward"
-          glow={0.95}
-          depthOfField={0.36}
-          fog={0.35}
-          hoverEffect="light"
-          clickEffect="pulse"
-          scale={1.9}
-          detail={0}
-          morph={1}
-          parallax={1}
-          dpr={dpr}
-          onReady={onReady}
-        />
+        <Suspense fallback={null}>
+          <Topography
+            color="#143095"
+            lineCount={22}
+            lineWidth={0.8}
+            elevation={1.1}
+            foreground={0.7}
+            tilt={32}
+            speed={0.26}
+            direction="forward"
+            glow={0.95}
+            depthOfField={0.36}
+            fog={0.35}
+            hoverEffect="light"
+            clickEffect="pulse"
+            scale={1.9}
+            detail={0}
+            morph={1}
+            parallax={1}
+            dpr={dpr}
+            onReady={onReady}
+          />
+        </Suspense>
         <div className="vw-topography-fade" />
       </div>
     </div>
@@ -1121,7 +1124,96 @@ const FeatureStudioBand = memo(function FeatureStudioBand({ t }) {
   );
 });
 
-const ClosingCtaBand = memo(function ClosingCtaBand({ t, downloadUrl, onDownloadFallback, onOpenSupport }) {
+const AboutAndCompareBand = memo(function AboutAndCompareBand({ t }) {
+  const [colLabel, vwLabel, ...otherCols] = t.compare.columns;
+  return (
+    <>
+      <section id="about-vanoworship" className="vw-container vw-about-band" aria-labelledby="about-heading">
+        <m.div className="vw-grid vw-showcase-top" {...revealProps}>
+          <div className="vw-showcase-intro is-band-wide">
+            <span className="vw-kicker">{t.about.kicker}</span>
+            <h2 id="about-heading" className="vw-heading">
+              {t.about.titleStart} <em>{t.about.titleEm}</em>
+            </h2>
+            <p className="vw-lead">{t.about.lead}</p>
+          </div>
+        </m.div>
+
+        <div className="vw-about-grid">
+          {t.about.cards.map(card => (
+            <SpotlightSurface key={card.title} as="article" className="vw-about-card" delay={0.08}>
+              <h3>{card.title}</h3>
+              <p>{card.body}</p>
+            </SpotlightSurface>
+          ))}
+        </div>
+      </section>
+
+      <section id="compare" className="vw-container vw-compare-band" aria-labelledby="compare-heading">
+        <m.div className="vw-grid vw-showcase-top" {...revealProps}>
+          <div className="vw-showcase-intro is-band-wide">
+            <span className="vw-kicker">{t.compare.kicker}</span>
+            <h2 id="compare-heading" className="vw-heading">
+              {t.compare.titleStart} <em>{t.compare.titleEm}</em>
+            </h2>
+            <p className="vw-lead">{t.compare.lead}</p>
+          </div>
+        </m.div>
+
+        <SpotlightSurface as="div" className="vw-compare-surface" delay={0.08}>
+          <div className="vw-compare-scroll">
+            <table className="vw-compare-table">
+              <thead>
+                <tr>
+                  <th scope="col">{colLabel}</th>
+                  <th scope="col" className="is-vano">{vwLabel}</th>
+                  {otherCols.map(name => (
+                    <th key={name} scope="col">{name}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {t.compare.rows.map(([feature, vano, ew, pp, fs]) => (
+                  <tr key={feature}>
+                    <th scope="row">{feature}</th>
+                    <td className="is-vano">{vano}</td>
+                    <td>{ew}</td>
+                    <td>{pp}</td>
+                    <td>{fs}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </SpotlightSurface>
+      </section>
+
+      <section id="faq" className="vw-container vw-faq-band" aria-labelledby="faq-heading">
+        <m.div className="vw-grid vw-showcase-top" {...revealProps}>
+          <div className="vw-showcase-intro is-band-wide">
+            <span className="vw-kicker">{t.faq.kicker}</span>
+            <h2 id="faq-heading" className="vw-heading">
+              {t.faq.titleStart} <em>{t.faq.titleEm}</em>
+            </h2>
+          </div>
+        </m.div>
+
+        <div className="vw-faq-grid">
+          {t.faq.items.map(item => (
+            <SpotlightSurface key={item.q} as="article" className="vw-faq-card" delay={0.06}>
+              <h3>{item.q}</h3>
+              <p>{item.a}</p>
+            </SpotlightSurface>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+});
+
+const ClosingCtaBand = memo(function ClosingCtaBand({ t, isIdRoute, downloadUrl, onDownloadFallback, onOpenSupport }) {
+  const portfolioHref = isIdRoute ? '../../' : '../';
+  const altLangHref = isIdRoute ? '../' : './id/';
   return (
     <section className="vw-container vw-cta-band" aria-labelledby="cta-heading">
       <SpotlightSurface as="div" className="vw-cta-panel" delay={0.08}>
@@ -1154,15 +1246,20 @@ const ClosingCtaBand = memo(function ClosingCtaBand({ t, downloadUrl, onDownload
 
       <footer className="vw-footer">
         <span>{t.cta.footerLeft}</span>
-        <a className="vw-portfolio-link" href="../">
-          {t.cta.footerLink} <ArrowUpRight size={14} aria-hidden="true" />
-        </a>
+        <div className="vw-footer-links">
+          <a className="vw-portfolio-link" href={altLangHref}>
+            {t.cta.altLangLabel}
+          </a>
+          <a className="vw-portfolio-link" href={portfolioHref}>
+            {t.cta.footerLink} <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+        </div>
       </footer>
     </section>
   );
 });
 
-export const Showcase = memo(function Showcase({ lang = 'en', isCompact = false, downloadUrl, onDownloadFallback, onOpenSupport, onReady }) {
+export const Showcase = memo(function Showcase({ lang = 'en', isIdRoute = false, isCompact = false, downloadUrl, onDownloadFallback, onOpenSupport, onReady }) {
   const t = copy[lang] || copy.en;
   const youtubeId = extractYouTubeId(YOUTUBE_VIDEO_URL);
 
@@ -1172,8 +1269,10 @@ export const Showcase = memo(function Showcase({ lang = 'en', isCompact = false,
       <PanelTourBand t={t} />
       <WalkthroughBand t={t} youtubeId={youtubeId} />
       <FeatureStudioBand t={t} />
+      <AboutAndCompareBand t={t} />
       <ClosingCtaBand
         t={t}
+        isIdRoute={isIdRoute}
         downloadUrl={downloadUrl}
         onDownloadFallback={onDownloadFallback}
         onOpenSupport={onOpenSupport}

@@ -2210,6 +2210,112 @@ button { font: inherit; }
   background: rgb(255 255 255 / 10%);
 }
 
+/* Band 4: About VanoWorship, Comparison & FAQ */
+.vw-about-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.vw-about-card,
+.vw-faq-card {
+  padding: 1.5rem;
+  border-radius: var(--radius-panel);
+  background: rgb(10 15 26 / 86%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 11%), 0 1.5rem 4rem rgb(0 0 0 / 42%);
+  display: grid;
+  align-content: start;
+  gap: 0.7rem;
+}
+
+.vw-about-card h3,
+.vw-faq-card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.vw-about-card p,
+.vw-faq-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.58;
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+
+.vw-compare-surface {
+  border-radius: var(--radius-panel);
+  background: rgb(10 15 26 / 88%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%), 0 2rem 5rem rgb(0 0 0 / 50%);
+}
+
+.vw-compare-scroll {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.vw-compare-table {
+  width: 100%;
+  min-width: 44rem;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.86rem;
+}
+
+.vw-compare-table th,
+.vw-compare-table td {
+  padding: 0.95rem 1.15rem;
+  border-bottom: 1px solid var(--row-divider);
+  vertical-align: top;
+  line-height: 1.45;
+}
+
+.vw-compare-table thead th {
+  font-size: 0.76rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: rgb(7 11 20 / 78%);
+}
+
+.vw-compare-table thead th.is-vano {
+  color: var(--accent-text);
+  background: rgb(0 145 255 / 12%);
+}
+
+.vw-compare-table tbody th {
+  font-weight: 600;
+  color: #fff;
+  width: 24%;
+}
+
+.vw-compare-table tbody td {
+  color: var(--text-2);
+}
+
+.vw-compare-table tbody td.is-vano {
+  color: #fff;
+  font-weight: 560;
+  background: rgb(0 145 255 / 7%);
+}
+
+.vw-compare-table tbody tr:last-child th,
+.vw-compare-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.vw-faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
 .vw-footer {
   width: 100%;
   padding-top: 1.25rem;
@@ -2221,6 +2327,13 @@ button { font: inherit; }
   gap: 0.75rem;
   font-size: 0.82rem;
   color: var(--text-muted);
+}
+
+.vw-footer-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
 }
 
 .vw-portfolio-link {
@@ -2345,6 +2458,10 @@ button { font: inherit; }
   .vw-chapter-list,
   .vw-studio-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vw-about-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -2624,6 +2741,21 @@ button { font: inherit; }
   .vw-footer {
     justify-content: center;
     text-align: center;
+  }
+
+  .vw-faq-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vw-about-card,
+  .vw-faq-card {
+    padding: 1.15rem;
+  }
+
+  .vw-compare-table th,
+  .vw-compare-table td {
+    padding: 0.78rem 0.9rem;
+    font-size: 0.8rem;
   }
 }
 

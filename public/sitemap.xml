@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <url>
+    <loc>https://www.edwardkatuuk.my.id/vanoworship/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.edwardkatuuk.my.id/vanoworship/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.edwardkatuuk.my.id/vanoworship/id/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.edwardkatuuk.my.id/vanoworship/" />
+    <image:image>
+      <image:loc>https://www.edwardkatuuk.my.id/og/vanoworship-og.jpg</image:loc>
+      <image:title>VanoWorship — Free Worship Presentation Software for Windows</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.edwardkatuuk.my.id/og/vanoworship-workspace.jpg</image:loc>
+      <image:title>VanoWorship Main Control Workspace with Schedule, Songs, Preview, and Live Output</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.edwardkatuuk.my.id/vanoworship/id/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.edwardkatuuk.my.id/vanoworship/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.edwardkatuuk.my.id/vanoworship/id/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.edwardkatuuk.my.id/vanoworship/" />
+    <image:image>
+      <image:loc>https://www.edwardkatuuk.my.id/og/vanoworship-og.jpg</image:loc>
+      <image:title>VanoWorship — Software Presentasi Gereja Gratis untuk Windows</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.edwardkatuuk.my.id/og/vanoworship-workspace.jpg</image:loc>
+      <image:title>Ruang Kontrol Utama VanoWorship dengan Jadwal Ibadah, Lagu, Preview, dan Live Output</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.edwardkatuuk.my.id/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.edwardkatuuk.my.id/og/portfolio-og.jpg</image:loc>
+      <image:title>Edward Katuuk — Designer, Videographer &amp; Creator of VanoWorship</image:title>
+    </image:image>
+  </url>
+</urlset>

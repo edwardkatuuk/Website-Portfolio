@@ -2,6 +2,10 @@ export const copy = {
   en: {
     langCode: 'en',
     switcherAria: 'Select website language',
+    seo: {
+      title: 'VanoWorship — Free Worship & Church Presentation Software for Windows',
+      description: 'VanoWorship is free offline worship presentation software for Windows — a zero-cost EasyWorship & ProPresenter alternative with 40+ text FX, QR camera & NDI.',
+    },
     hero: {
       srTitle: 'Premium Features, Zero Cost with VanoWorship',
       line1: 'Premium Features,',
@@ -271,6 +275,73 @@ export const copy = {
         },
       ],
     },
+    about: {
+      kicker: 'What Is VanoWorship?',
+      titleStart: 'Worship presentation',
+      titleEm: 'reimagined for Windows.',
+      lead: 'VanoWorship is a free, 100% offline church presentation and worship lyrics software for Windows 10 and 11, built natively with Rust, Tauri, and local SQLite. It replaces expensive subscriptions with 40+ built-in kinetic & 3D text animations, wireless QR phone cameras, 60 FPS Alpha NDI® for OBS & vMix, Stage Confidence Display, Instant VJ Mode, and offline KJV & TB Bibles.',
+      cards: [
+        {
+          title: 'Familiar 3-Column Church Workflow',
+          body: 'Manage service Schedules alongside Songs, Scriptures, Media, and PowerPoint in one clean control deck. Prepare slides safely in Preview and press Enter to push Live, with one-click Black, Clear, Logo, and Quick Song auto-stanza lyric splitting.',
+        },
+        {
+          title: 'Studio Motion & Live Camera Production',
+          body: 'Animate lyrics natively in Canvas Mode with 3D Perspective, Kinetic Masking, Written Effect, and Cinematic Blur presets—no After Effects rendering required. Swap motion loops in Instant VJ Mode, route 5 Stage Display presets, pair phone cameras by QR code with auto lower-thirds, or show Split Cam + PPT.',
+        },
+        {
+          title: 'Zero Paywalls, Built for Sunday Reliability',
+          body: 'Engineered in native Rust & Tauri with local SQLite portable profiles so everything stays fast and responsive even on modest church laptops—100% offline, zero accounts, and completely free forever.',
+        },
+      ],
+    },
+    compare: {
+      kicker: 'EasyWorship, ProPresenter & FreeShow Alternative',
+      titleStart: 'How VanoWorship',
+      titleEm: 'compares.',
+      lead: 'Looking for a free EasyWorship alternative, a zero-cost ProPresenter alternative for Windows, or a native Rust alternative to FreeShow? See how VanoWorship fits church media and livestream teams.',
+      columns: ['Capability', 'VanoWorship', 'EasyWorship', 'ProPresenter', 'FreeShow'],
+      rows: [
+        ['Price & License', '$0 Forever (Freeware)', 'Paid subscription (from ~$17/mo)', 'Paid subscription (from ~$29/mo)', 'Free & Open Source'],
+        ['Engine & Speed', 'Native Rust + Tauri (Windows)', 'Desktop app (Windows / Mac)', 'Heavy media workstation app', 'Electron (Win / Mac / Linux)'],
+        ['Offline Use & Accounts', '100% offline, no account', 'Offline after license check', 'Offline after seat activation', '100% offline, no account'],
+        ['Built-in Lyric Text Animations', '40+ 3D, Kinetic & Optical FX', 'Basic slide transitions', 'Advanced motion (paid license)', 'Basic transitions'],
+        ['QR Wireless Phone Camera', 'Built-in browser QR pairing', 'External capture / NDI', 'External capture / NDI / SDI', 'Web remote / external cam'],
+        ['Auto Lower-Third on Live Cam', 'Automatic when cam goes Live', 'Manual theme layout', 'Audience Look macros', 'Manual output layers'],
+        ['Alpha NDI® & Offline Bibles', '60 FPS Alpha NDI + KJV & TB', 'NDI + KJV (paid add-ons for others)', 'NDI + Bibles (some paid)', 'NDI + XML / API Bibles'],
+      ],
+    },
+    faq: {
+      kicker: 'Frequently Asked Questions',
+      titleStart: 'Everything you should',
+      titleEm: 'know.',
+      items: [
+        {
+          q: 'What is VanoWorship?',
+          a: 'VanoWorship is a free, lightweight church presentation software for Windows 10 and 11 created by Edward Katuuk. Built with Rust and Tauri, it displays worship song lyrics, offline Bibles (KJV and Indonesian TB), PowerPoint slides, live cameras, Stage Confidence Monitors, and transparent Alpha NDI® overlays for OBS Studio and vMix.',
+        },
+        {
+          q: 'Is VanoWorship really 100% free with no paywalls?',
+          a: 'Yes. VanoWorship is completely free ($0 forever) with all features unlocked—including 40+ built-in lyric animations, Alpha NDI® output, QR phone camera support, Stage Display presets, and VJ Mode. No subscription, license key, or account login is required.',
+        },
+        {
+          q: 'How does VanoWorship compare to EasyWorship, ProPresenter, and FreeShow?',
+          a: 'EasyWorship and ProPresenter require ongoing paid subscriptions per church or computer, while FreeShow runs on Electron. VanoWorship gives church operators a familiar three-column EasyWorship-style workflow powered by a fast native Rust + Tauri engine, built-in 40+ kinetic text animations, and zero-app QR phone cameras—completely free on Windows.',
+        },
+        {
+          q: 'Does VanoWorship work 100% offline during Sunday service?',
+          a: 'Yes. Songs, schedules, media backgrounds, portable profiles, and the full KJV and Indonesian Terjemahan Baru (TB) Bible databases (31,102+ verses) are stored locally in SQLite so your worship service never depends on an internet connection.',
+        },
+        {
+          q: 'Can I connect VanoWorship to OBS Studio, vMix, or use my phone as a camera?',
+          a: 'Yes. VanoWorship broadcasts 60 FPS transparent Alpha NDI® over your local network straight into OBS Studio or vMix without green screens. You can also scan a QR code from any phone browser over local Wi-Fi to stream live camera video with automatic lower-third lyric overlays.',
+        },
+        {
+          q: 'What are the system requirements for VanoWorship?',
+          a: 'VanoWorship runs natively on Windows 10 and Windows 11 (64-bit) via an offline installer. Because it uses Rust and Tauri rather than heavy browser runtimes, it stays lightweight on RAM and GPU on standard church presentation laptops.',
+        },
+      ],
+    },
     cta: {
       kicker: 'Windows 10 & 11 · Offline Installer',
       titleStart: 'Ready to elevate your',
@@ -279,11 +350,16 @@ export const copy = {
       lead: 'Download VanoWorship completely free — no account required. Built by Edward Katuuk for churches and creative teams.',
       footerLeft: 'VanoWorship v1.0.0 · Freeware for Churches',
       footerLink: 'Created by Edward Katuuk',
+      altLangLabel: 'Bahasa Indonesia',
     },
   },
   id: {
     langCode: 'id',
     switcherAria: 'Pilih bahasa website',
+    seo: {
+      title: 'VanoWorship — Software Presentasi Gereja Gratis untuk Windows',
+      description: 'VanoWorship: software presentasi gereja gratis & offline di Windows. Alternatif EasyWorship & ProPresenter dengan 40+ animasi teks, kamera HP QR, NDI & Alkitab.',
+    },
     hero: {
       srTitle: 'Fitur Premium, Tanpa Biaya dengan VanoWorship',
       line1: 'Fitur Premium,',
@@ -553,6 +629,73 @@ export const copy = {
         },
       ],
     },
+    about: {
+      kicker: 'Apa Itu VanoWorship?',
+      titleStart: 'Software presentasi gereja',
+      titleEm: 'gratis untuk Windows.',
+      lead: 'VanoWorship adalah aplikasi proyektor ibadah dan software presentasi gereja gratis yang berjalan 100% offline di Windows 10 & 11, dibangun secara native dengan Rust, Tauri, dan SQLite lokal. Tanpa langganan bulanan, gereja langsung memperoleh 40+ animasi teks 3D & kinetik bawaan, kamera HP nirkabel via QR, siaran Alpha NDI® 60 FPS ke OBS & vMix, Stage Display, Mode VJ instan, serta Alkitab TB & KJV lengkap offline.',
+      cards: [
+        {
+          title: 'Alur Kerja Tiga Kolom yang Akrab untuk Operator',
+          body: 'Kelola Jadwal ibadah bersama pustaka Lagu, Alkitab, Media, dan PowerPoint dalam satu layar yang rapi. Siapkan slide aman di Preview lalu tekan Enter ke Live, lengkap dengan kontrol instan Black, Clear, Logo, dan Editor Lagu otomatis.',
+        },
+        {
+          title: 'Animasi Lirik Sinematik & Produksi Kamera Live',
+          body: 'Hidupkan lirik pujian lewat Mode Kanvas dengan efek 3D Perspective, Kinetic Masking, Written Effect, dan Cinematic Blur tanpa perlu render di After Effects. Ganti video latar lewat Mode VJ, tampilkan 5 preset Stage Display, hubungkan kamera HP lewat QR dengan auto lower-third, atau pakai Split Cam + PPT.',
+        },
+        {
+          title: 'Gratis Selamanya & Stabil Tanpa Internet',
+          body: 'Dibangun dengan mesin Rust & Tauri serta database SQLite lokal sehingga tetap ringan di laptop gereja standar—100% offline saat hari Minggu, tanpa akun, dan bebas biaya selamanya.',
+        },
+      ],
+    },
+    compare: {
+      kicker: 'Alternatif EasyWorship, ProPresenter & FreeShow',
+      titleStart: 'Perbandingan dengan',
+      titleEm: 'software lain.',
+      lead: 'Sedang mencari alternatif EasyWorship gratis di Windows, alternatif ProPresenter tanpa biaya langganan, atau aplikasi yang lebih ringan dan praktis dibanding FreeShow? Lihat perbandingannya di bawah ini.',
+      columns: ['Fitur Utama', 'VanoWorship', 'EasyWorship', 'ProPresenter', 'FreeShow'],
+      rows: [
+        ['Biaya & Lisensi', 'Gratis Rp 0 Selamanya', 'Berbayar (~$17+/bulan)', 'Berbayar (~$29/bulan)', 'Gratis & Open Source'],
+        ['Mesin & Performa', 'Native Rust + Tauri (Ringan)', 'Aplikasi Desktop (Win / Mac)', 'Workstation berat', 'Electron (Win / Mac / Linux)'],
+        ['Offline & Tanpa Akun', '100% offline, tanpa login', 'Offline setelah aktivasi', 'Offline setelah aktivasi', '100% offline, tanpa akun'],
+        ['Animasi Teks Lirik Bawaan', '40+ efek 3D, Kinetik & Blur', 'Transisi slide standar', 'Animasi lanjutan (berbayar)', 'Transisi dasar'],
+        ['Kamera HP Nirkabel QR', 'Langsung via browser + QR', 'Butuh capture card / NDI', 'Butuh capture card / NDI', 'Remote web / kamera eksternal'],
+        ['Auto Lower-Third Kamera', 'Otomatis saat kamera Live', 'Atur tema manual', 'Makro Audience Look', 'Layer output manual'],
+        ['Alpha NDI® & Alkitab TB/KJV', 'Alpha NDI 60 FPS + TB & KJV', 'NDI + Alkitab (add-on berbayar)', 'NDI + Alkitab (sebagian berbayar)', 'NDI + impor Alkitab XML/API'],
+      ],
+    },
+    faq: {
+      kicker: 'Pertanyaan Umum (FAQ)',
+      titleStart: 'Hal yang sering',
+      titleEm: 'ditanyakan.',
+      items: [
+        {
+          q: 'Apa itu VanoWorship?',
+          a: 'VanoWorship adalah software presentasi ibadah dan aplikasi proyektor gereja gratis untuk Windows 10 & 11 buatan Edward Katuuk. Dibangun menggunakan Rust dan Tauri, VanoWorship menampilkan lirik lagu pujian, Alkitab Terjemahan Baru (TB) & KJV offline, slide PowerPoint, kamera live, monitor panggung (Stage Display), dan overlay Alpha NDI® transparan untuk OBS Studio dan vMix.',
+        },
+        {
+          q: 'Apakah VanoWorship benar-benar gratis tanpa batasan berbayar?',
+          a: 'Ya, VanoWorship 100% gratis selamanya (Rp 0) dengan seluruh fitur terbuka—termasuk 40+ animasi teks bawaan, output Alpha NDI®, kamera HP QR, 5 preset Stage Display, dan Mode VJ. Tidak ada biaya langganan, watermark, ataupun login akun.',
+        },
+        {
+          q: 'Apa bedanya VanoWorship dengan EasyWorship, ProPresenter, dan FreeShow?',
+          a: 'EasyWorship dan ProPresenter memerlukan biaya langganan bulanan atau tahunan, sedangkan FreeShow berbasis Electron. VanoWorship menghadirkan tata letak tiga kolom yang akrab seperti EasyWorship di atas mesin Rust + Tauri yang jauh lebih ringan, lengkap dengan 40+ animasi lirik sinematik bawaan dan koneksi kamera HP lewat kode QR—sepenuhnya gratis untuk Windows.',
+        },
+        {
+          q: 'Apakah VanoWorship bisa digunakan 100% offline saat ibadah Minggu?',
+          a: 'Bisa. Seluruh database lagu, jadwal ibadah, media latar, profil portabel, serta 31.102+ ayat Alkitab Terjemahan Baru (TB) dan King James Version (KJV) tersimpan secara lokal di SQLite sehingga ibadah berjalan lancar tanpa koneksi internet.',
+        },
+        {
+          q: 'Apakah VanoWorship mendukung OBS Studio, vMix (NDI), dan kamera HP?',
+          a: 'Ya. VanoWorship menyiarkan output Alpha NDI® 60 FPS berlatar transparan lewat jaringan LAN langsung ke OBS Studio atau vMix tanpa perlu green screen. Selain itu, operator cukup memindai kode QR dari browser HP lewat Wi-Fi lokal untuk menyiarkan kamera panggung lengkap dengan lirik auto lower-third.',
+        },
+        {
+          q: 'Apa spesifikasi komputer yang dibutuhkan untuk menjalankan VanoWorship?',
+          a: 'VanoWorship tersedia melalui installer offline untuk Windows 10 dan Windows 11 (64-bit). Karena dibangun secara native dengan Rust dan Tauri, konsumsi RAM dan GPU tetap ringan untuk laptop operasional gereja pada umumnya.',
+        },
+      ],
+    },
     cta: {
       kicker: 'Windows 10 & 11 · Installer Offline',
       titleStart: 'Siap tingkatkan tampilan',
@@ -561,6 +704,7 @@ export const copy = {
       lead: 'Unduh VanoWorship sepenuhnya gratis — tanpa perlu akun. Dibuat oleh Edward Katuuk untuk gereja dan tim kreatif.',
       footerLeft: 'VanoWorship v1.0.0 · Gratis untuk Gereja',
       footerLink: 'Dibuat oleh Edward Katuuk',
+      altLangLabel: 'English Version',
     },
   },
 };

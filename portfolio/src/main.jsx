@@ -149,7 +149,7 @@ function Portfolio() {
     });
     const fallbackTimer = setTimeout(() => {
       if (active) setSiteReady(true);
-    }, 3500);
+    }, 1800);
     return () => {
       active = false;
       clearTimeout(fallbackTimer);

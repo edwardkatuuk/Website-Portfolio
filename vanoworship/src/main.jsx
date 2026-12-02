@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Coffee, Download, Heart, Instagram, Mail, MonitorDown, QrCode, X } from 'lucide-react';
 import { domMax, LazyMotion, m, MotionConfig, useReducedMotion, useScroll, useTransform } from 'motion/react';
@@ -9,13 +9,21 @@ import desktopBg from '../Assets/Background Hero - Baru.webp';
 import mobileBg from '../Assets/hero-bg-mobile.webp';
 import './styles.css';
 import LightRays from './LightRays';
+import { Showcase } from './Showcase';
 import { TextAnimate } from './text-animate';
 import { copy } from './locales';
 
-const loadShowcase = () => import('./Showcase').then(m => ({ default: m.Showcase }));
-const Showcase = lazy(loadShowcase);
-
 const downloadUrl = import.meta.env.VITE_DOWNLOAD_URL || 'https://github.com/edwardkatuuk/Website-Portfolio/releases/download/Installer_VanoWorship/VanoWorship-1.0.0-Setup.exe';
+
+function detectInitialLang() {
+  if (typeof document !== 'undefined' && document.documentElement.lang === 'id') return 'id';
+  if (typeof window !== 'undefined' && /\/vanoworship\/id(?:\/|$)/i.test(window.location.pathname)) return 'id';
+  return 'en';
+}
+
+function detectIdRoute() {
+  return typeof window !== 'undefined' && /\/vanoworship\/id(?:\/|$)/i.test(window.location.pathname);
+}
 
 const slideUpWords = { as: 'span', animation: 'slideUp', by: 'word', startOnView: false, accessible: false, presence: false };
 
@@ -71,13 +79,12 @@ function LandingPage() {
   const supportDialog = useRef(null);
   const downloadDialog = useRef(null);
   const mountedAtRef = useRef(performance.now());
-  const [lang, setLang] = useState('en');
+  const [isIdRoute] = useState(detectIdRoute);
+  const [lang, setLang] = useState(detectInitialLang);
   const [hasSwitchedLang, setHasSwitchedLang] = useState(false);
   const [fontsReady, setFontsReady] = useState(false);
   const [imagesReady, setImagesReady] = useState(false);
-  const [showcaseLoaded, setShowcaseLoaded] = useState(false);
   const [raysReady, setRaysReady] = useState(false);
-  const [topoReady, setTopoReady] = useState(false);
   const [siteReady, setSiteReady] = useState(false);
   const [loaderDone, setLoaderDone] = useState(false);
   const [heroInView, setHeroInView] = useState(true);
@@ -91,7 +98,6 @@ function LandingPage() {
   const bgScale = useTransform(scrollYProgress, [0, 1], [1.04, 1.13]);
 
   const handleRaysReady = useCallback(() => setRaysReady(true), []);
-  const handleTopoReady = useCallback(() => setTopoReady(true), []);
   const handleSelectLang = useCallback((nextLang) => {
     if (nextLang === lang) return;
     setHasSwitchedLang(true);
@@ -99,12 +105,15 @@ function LandingPage() {
   }, [lang]);
 
   const t = copy[lang] || copy.en;
-  const completedStages = [fontsReady, imagesReady, showcaseLoaded, raysReady, topoReady].filter(Boolean).length;
-  const bootProgress = siteReady ? 1 : Math.max(0.14, completedStages / 5);
+  const completedStages = [fontsReady, imagesReady, raysReady].filter(Boolean).length;
+  const bootProgress = siteReady ? 1 : Math.max(0.2, completedStages / 3);
 
   useEffect(() => {
     document.documentElement.lang = t.langCode;
-  }, [t.langCode]);
+    if (t.seo?.title) document.title = t.seo.title;
+    const descMeta = document.querySelector('meta[name="description"]');
+    if (descMeta && t.seo?.description) descMeta.setAttribute('content', t.seo.description);
+  }, [t]);
 
   useEffect(() => {
     const mq = window.matchMedia?.('(max-width: 760px), (max-aspect-ratio: 1/1)');
@@ -153,19 +162,9 @@ function LandingPage() {
       () => { if (active) setImagesReady(true); }
     );
 
-    loadShowcase().then(
-      () => { if (active) setShowcaseLoaded(true); },
-      () => {
-        if (active) {
-          setShowcaseLoaded(true);
-          setTopoReady(true);
-        }
-      }
-    );
-
     const fallbackTimer = setTimeout(() => {
       if (active) setSiteReady(true);
-    }, 9000);
+    }, 1800);
 
     return () => {
       active = false;
@@ -174,15 +173,15 @@ function LandingPage() {
   }, []);
 
   useEffect(() => {
-    if (siteReady || !(fontsReady && imagesReady && showcaseLoaded && raysReady && topoReady)) return;
+    if (siteReady || !(fontsReady && imagesReady && raysReady)) return;
     let active = true;
-    const minCalmDwell = prefersReducedMotion ? 120 : 1100;
+    const minCalmDwell = prefersReducedMotion ? 100 : 350;
     const elapsed = performance.now() - mountedAtRef.current;
     const delayMs = Math.max(0, minCalmDwell - elapsed);
 
     const dwellTimer = setTimeout(() => {
       if (!active) return;
-      waitFrames(prefersReducedMotion ? 1 : 3).then(() => {
+      waitFrames(prefersReducedMotion ? 1 : 2).then(() => {
         if (active) setSiteReady(true);
       });
     }, delayMs);
@@ -191,7 +190,7 @@ function LandingPage() {
       active = false;
       clearTimeout(dwellTimer);
     };
-  }, [siteReady, fontsReady, imagesReady, showcaseLoaded, raysReady, topoReady, prefersReducedMotion]);
+  }, [siteReady, fontsReady, imagesReady, raysReady, prefersReducedMotion]);
 
   const supportOptions = [
     { name: 'Saweria', detail: t.dialogs.saweriaDetail, url: 'https://saweria.co/EdwardKatuuk', Icon: QrCode },
@@ -328,16 +327,14 @@ function LandingPage() {
       </div>
       </main>
 
-      <Suspense fallback={null}>
-        <Showcase
-          lang={lang}
-          isCompact={isCompact}
-          downloadUrl={downloadUrl}
-          onDownloadFallback={() => downloadDialog.current?.showModal()}
-          onOpenSupport={() => supportDialog.current?.showModal()}
-          onReady={handleTopoReady}
-        />
-      </Suspense>
+      <Showcase
+        lang={lang}
+        isIdRoute={isIdRoute}
+        isCompact={isCompact}
+        downloadUrl={downloadUrl}
+        onDownloadFallback={() => downloadDialog.current?.showModal()}
+        onOpenSupport={() => supportDialog.current?.showModal()}
+      />
 
       <ActionDialog dialogRef={supportDialog} id="support" title={t.dialogs.supportTitle} closeLabel={t.dialogs.dismiss} Icon={Heart}>
         <p>{t.dialogs.supportBody}</p>

@@ -11,6 +11,7 @@ export default defineConfig({
       input: {
         portfolio: resolve(import.meta.dirname, 'index.html'),
         vanoworship: resolve(import.meta.dirname, 'vanoworship/index.html'),
+        vanoworshipId: resolve(import.meta.dirname, 'vanoworship/id/index.html'),
       },
       output: {
         codeSplitting: {
