@@ -1,22 +1,39 @@
-import { memo, useState } from 'react';
-import { m } from 'motion/react';
+import { memo, useCallback, useEffect, useRef, useState } from 'react';
+import { m, useReducedMotion } from 'motion/react';
 import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
+  Check,
+  ChevronLeft,
   ChevronRight,
+  Columns2,
   Download,
+  Film,
   Heart,
   Layers,
+  LayoutGrid,
+  Maximize2,
+  Monitor,
+  Music2,
   Play,
   QrCode,
   Radio,
   Sparkles,
+  Video,
   WifiOff,
+  X,
 } from 'lucide-react';
 import { copy } from './locales';
 import { SpotlightSurface, TiltedStage3D } from './TiltedStage';
 import Topography from './Topography';
+import panelWorkspaceImg from '../Assets/panels/panel-workspace.jpg';
+import panelSongEditorImg from '../Assets/panels/panel-song-editor.jpg';
+import panelCanvasMotionImg from '../Assets/panels/panel-canvas-motion.jpg';
+import panelVjModeImg from '../Assets/panels/panel-vj-mode.jpg';
+import panelStageDisplayImg from '../Assets/panels/panel-stage-display.jpg';
+import panelLiveCameraImg from '../Assets/panels/panel-live-camera.jpg';
+import panelSplitCamPptImg from '../Assets/panels/panel-split-cam-ppt.jpg';
 
 // Paste your YouTube video URL or 11-char Video ID here when ready
 // Example: 'https://www.youtube.com/watch?v=YOUR_VIDEO_ID'
@@ -77,6 +94,16 @@ const featureIcons = {
   offline: WifiOff,
 };
 
+const panelMedia = {
+  workspace: { src: panelWorkspaceImg, width: 1024, height: 554, Icon: LayoutGrid },
+  'song-editor': { src: panelSongEditorImg, width: 1024, height: 554, Icon: Music2 },
+  'canvas-motion': { src: panelCanvasMotionImg, width: 1024, height: 553, Icon: Sparkles },
+  'vj-mode': { src: panelVjModeImg, width: 1024, height: 555, Icon: Film },
+  'stage-display': { src: panelStageDisplayImg, width: 1024, height: 554, Icon: Monitor },
+  'live-camera': { src: panelLiveCameraImg, width: 1024, height: 555, Icon: Video },
+  'split-cam-ppt': { src: panelSplitCamPptImg, width: 1024, height: 576, Icon: Columns2 },
+};
+
 const revealProps = {
   initial: { opacity: 0, y: 28 },
   whileInView: { opacity: 1, y: 0 },
@@ -122,6 +149,591 @@ const TopographyBackdrop = memo(function TopographyBackdrop({ dpr, onReady }) {
   );
 });
 
+function useHorizontalSwipe({ onNext, onPrev, reduceMotion = false }) {
+  const dragElRef = useRef(null);
+  const startRef = useRef(null);
+  const lastSwipeAtRef = useRef(0);
+
+  const resetDragVisual = useCallback(instant => {
+    const el = dragElRef.current;
+    if (!el) return;
+    el.style.transition = instant ? '' : 'transform 180ms cubic-bezier(0.23, 1, 0.32, 1)';
+    el.style.transform = '';
+    el.style.willChange = '';
+  }, []);
+
+  const onPointerDown = useCallback(event => {
+    if (event.button > 0) return;
+    startRef.current = {
+      x: event.clientX,
+      y: event.clientY,
+      time: performance.now(),
+      axis: null,
+    };
+    const el = dragElRef.current;
+    if (el) el.style.transition = 'none';
+  }, []);
+
+  const onPointerMove = useCallback(
+    event => {
+      const start = startRef.current;
+      if (!start) return;
+      const dx = event.clientX - start.x;
+      const dy = event.clientY - start.y;
+
+      if (!start.axis) {
+        if (Math.abs(dy) > 10 && Math.abs(dy) >= Math.abs(dx)) {
+          start.axis = 'y';
+          return;
+        }
+        if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+          start.axis = 'x';
+          if (!reduceMotion && dragElRef.current) {
+            dragElRef.current.style.willChange = 'transform';
+          }
+        }
+      }
+
+      if (start.axis === 'x' && !reduceMotion && dragElRef.current) {
+        const clamped = Math.max(-72, Math.min(72, dx * 0.45));
+        dragElRef.current.style.transform = `translate3d(${clamped.toFixed(1)}px, 0, 0)`;
+      }
+    },
+    [reduceMotion]
+  );
+
+  const finishSwipe = useCallback(
+    event => {
+      const start = startRef.current;
+      startRef.current = null;
+      if (!start || start.axis !== 'x') {
+        resetDragVisual(true);
+        return;
+      }
+      lastSwipeAtRef.current = performance.now();
+      const dx = event.clientX - start.x;
+      const dt = Math.max(1, lastSwipeAtRef.current - start.time);
+      const velocity = Math.abs(dx) / dt;
+      const committed = Math.abs(dx) >= 42 || (Math.abs(dx) >= 20 && velocity >= 0.35);
+
+      if (committed) {
+        resetDragVisual(true);
+        if (dx < 0) onNext();
+        else onPrev();
+      } else {
+        resetDragVisual(false);
+      }
+    },
+    [onNext, onPrev, resetDragVisual]
+  );
+
+  const onPointerCancel = useCallback(() => {
+    startRef.current = null;
+    resetDragVisual(false);
+  }, [resetDragVisual]);
+
+  const wasRecentSwipe = useCallback(() => performance.now() - lastSwipeAtRef.current < 260, []);
+
+  return {
+    dragElRef,
+    wasRecentSwipe,
+    handlers: {
+      onPointerDown,
+      onPointerMove,
+      onPointerUp: finishSwipe,
+      onPointerCancel,
+    },
+  };
+}
+
+const PanelTourBand = memo(function PanelTourBand({ t }) {
+  const panels = t.panels.items;
+  const [{ idx: activeIdx, dir: slideDir }, setPanelState] = useState({ idx: 0, dir: 1 });
+  const bandRef = useRef(null);
+  const quickLookRef = useRef(null);
+  const preloadedRef = useRef(false);
+  const prefersReducedMotion = useReducedMotion();
+
+  const activePanel = panels[activeIdx] ?? panels[0];
+  const prevPanel = panels[(activeIdx - 1 + panels.length) % panels.length];
+  const nextPanel = panels[(activeIdx + 1) % panels.length];
+  const activeAsset = panelMedia[activePanel.id] ?? panelMedia.workspace;
+  const ActiveIcon = activeAsset.Icon;
+
+  const preloadAllPanels = useCallback(() => {
+    if (preloadedRef.current) return;
+    if (typeof navigator !== 'undefined' && navigator.connection?.saveData) return;
+    preloadedRef.current = true;
+    Object.values(panelMedia).forEach(({ src }) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = src;
+      img.decode?.().catch(() => {});
+    });
+  }, []);
+
+  const selectPanel = useCallback(
+    nextIndex => {
+      preloadAllPanels();
+      setPanelState(curr =>
+        curr.idx === nextIndex
+          ? curr
+          : { idx: nextIndex, dir: nextIndex > curr.idx ? 1 : -1 }
+      );
+    },
+    [preloadAllPanels]
+  );
+
+  const stepPanel = useCallback(
+    delta => {
+      preloadAllPanels();
+      setPanelState(curr => ({
+        idx: (curr.idx + delta + panels.length) % panels.length,
+        dir: delta >= 0 ? 1 : -1,
+      }));
+    },
+    [panels.length, preloadAllPanels]
+  );
+
+  const stepNext = useCallback(() => stepPanel(1), [stepPanel]);
+  const stepPrev = useCallback(() => stepPanel(-1), [stepPanel]);
+
+  const stageSwipe = useHorizontalSwipe({
+    onNext: stepNext,
+    onPrev: stepPrev,
+    reduceMotion: Boolean(prefersReducedMotion),
+  });
+
+  const qlSwipe = useHorizontalSwipe({
+    onNext: stepNext,
+    onPrev: stepPrev,
+    reduceMotion: Boolean(prefersReducedMotion),
+  });
+
+  const openQuickLook = useCallback(() => {
+    if (stageSwipe.wasRecentSwipe()) return;
+    preloadAllPanels();
+    quickLookRef.current?.showModal();
+  }, [stageSwipe, preloadAllPanels]);
+
+  const handleTabKeyDown = useCallback(
+    event => {
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        stepNext();
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        stepPrev();
+      }
+    },
+    [stepNext, stepPrev]
+  );
+
+  useEffect(() => {
+    const el = bandRef.current;
+    if (!el || preloadedRef.current || typeof IntersectionObserver === 'undefined') return undefined;
+    const io = new IntersectionObserver(
+      entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          preloadAllPanels();
+          io.disconnect();
+        }
+      },
+      { rootMargin: '600px 0px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [preloadAllPanels]);
+
+  useEffect(() => {
+    const dialog = quickLookRef.current;
+    if (!dialog) return undefined;
+    const onKeyDown = event => {
+      if (!dialog.open) return;
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        stepNext();
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        stepPrev();
+      }
+    };
+    dialog.addEventListener('keydown', onKeyDown);
+    return () => dialog.removeEventListener('keydown', onKeyDown);
+  }, [stepNext, stepPrev]);
+
+  const enterOffset = slideDir >= 0 ? 22 : -22;
+
+  return (
+    <section ref={bandRef} className="vw-container vw-panels-band" aria-labelledby="panels-heading">
+      <m.div className="vw-grid vw-showcase-top" {...revealProps}>
+        <div className="vw-showcase-intro">
+          <span className="vw-kicker">{t.panels.kicker}</span>
+          <h2 id="panels-heading" className="vw-heading">
+            {t.panels.titleStart} <em>{t.panels.titleEm}</em>
+          </h2>
+          <p className="vw-lead">{t.panels.lead}</p>
+        </div>
+      </m.div>
+
+      <SpotlightSurface as="div" className="vw-panel-window" delay={0.12}>
+        <div className="vw-panel-toolbar">
+          <div className="vw-panel-chrome">
+            <span className="vw-panel-counter">
+              {activePanel.num} / {String(panels.length).padStart(2, '0')}
+            </span>
+            <span className="vw-mobile-swipe-badge" aria-hidden="true">
+              {t.panels.swipeHint}
+            </span>
+          </div>
+
+          <div
+            className="vw-segmented-pills is-panel-nav"
+            role="tablist"
+            aria-label={t.panels.navAria}
+          >
+            {panels.map((item, idx) => {
+              const Icon = panelMedia[item.id]?.Icon ?? LayoutGrid;
+              const selected = idx === activeIdx;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  className={`vw-segment-btn${selected ? ' is-active' : ''}`}
+                  onClick={() => selectPanel(idx)}
+                  onKeyDown={handleTabKeyDown}
+                >
+                  {selected && (
+                    <m.span
+                      layoutId="vw-panel-pill-thumb"
+                      className="vw-segment-thumb"
+                      transition={
+                        prefersReducedMotion
+                          ? { duration: 0 }
+                          : { type: 'spring', stiffness: 460, damping: 36 }
+                      }
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="vw-segment-label vw-panel-tab-label">
+                    <Icon size={13} aria-hidden="true" />
+                    <span>{item.shortTitle}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="vw-panel-controls">
+            <button
+              type="button"
+              className="vw-glass-pill-btn"
+              onClick={openQuickLook}
+              aria-label={t.panels.expandAria}
+            >
+              <Maximize2 size={13} aria-hidden="true" />
+              <span>{t.panels.expandLabel}</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="vw-panel-body">
+          <div className="vw-panel-stage-shell">
+            <TiltedStage3D className="vw-panel-stage-3d" maxTilt={2.1}>
+              <div className="vw-panel-stage" {...stageSwipe.handlers}>
+                <button
+                  type="button"
+                  className="vw-panel-stage-trigger"
+                  onClick={openQuickLook}
+                  aria-label={t.panels.expandAria}
+                >
+                  <div ref={stageSwipe.dragElRef} className="vw-panel-swipe-track">
+                    <m.img
+                      key={activePanel.id}
+                      className="vw-panel-shot"
+                      src={activeAsset.src}
+                      width={activeAsset.width}
+                      height={activeAsset.height}
+                      alt={activePanel.alt}
+                      decoding="async"
+                      draggable={false}
+                      initial={
+                        prefersReducedMotion
+                          ? false
+                          : { opacity: 0.35, transform: `translate3d(${enterOffset}px, 0, 0) scale(0.992)` }
+                      }
+                      animate={{ opacity: 1, transform: 'translate3d(0px, 0, 0) scale(1)' }}
+                      transition={{
+                        duration: prefersReducedMotion ? 0 : 0.22,
+                        ease: easeOutCubic,
+                      }}
+                    />
+                  </div>
+                  <span className="vw-panel-zoom-hint" aria-hidden="true">
+                    <Maximize2 size={13} />
+                    <span>{t.panels.expandLabel}</span>
+                  </span>
+                  <div className="vw-video-glare" aria-hidden="true" />
+                </button>
+              </div>
+            </TiltedStage3D>
+
+            <div className="vw-mobile-pager" aria-label={t.panels.navAria}>
+              <button
+                type="button"
+                className="vw-glass-icon-btn"
+                onClick={stepPrev}
+                aria-label={t.panels.prevAria}
+              >
+                <ChevronLeft size={16} aria-hidden="true" />
+              </button>
+
+              <div className="vw-pager-dots" role="tablist" aria-label={t.panels.navAria}>
+                {panels.map((item, idx) => {
+                  const selected = idx === activeIdx;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      aria-label={`${t.panels.panelDotAria} ${item.num}: ${item.shortTitle}`}
+                      className={`vw-pager-dot${selected ? ' is-active' : ''}`}
+                      onClick={() => selectPanel(idx)}
+                    />
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                className="vw-glass-icon-btn"
+                onClick={stepNext}
+                aria-label={t.panels.nextAria}
+              >
+                <ChevronRight size={16} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          <aside className="vw-panel-inspector" role="tabpanel" aria-label={activePanel.title}>
+            <div className="vw-panel-inspector-content">
+              <div className="vw-panel-meta-row">
+                <span className="vw-panel-icon-badge" aria-hidden="true">
+                  <ActiveIcon size={14} />
+                </span>
+                <span className="vw-panel-tag">{activePanel.tag}</span>
+              </div>
+
+              <h3 className="vw-panel-title">{activePanel.title}</h3>
+              <p className="vw-ql-hook">{activePanel.hook}</p>
+              <p className="vw-panel-summary">{activePanel.summary}</p>
+
+              <ul className="vw-panel-highlights" aria-label={activePanel.title}>
+                {activePanel.highlights.map(highlight => (
+                  <li key={highlight} className="vw-panel-highlight-row">
+                    <span className="vw-panel-check" aria-hidden="true">
+                      <Check size={12} strokeWidth={2.5} />
+                    </span>
+                    <span>{highlight}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="vw-ql-neighbors vw-panel-neighbors">
+              <button
+                type="button"
+                className="vw-ql-nav-card"
+                onClick={stepPrev}
+              >
+                <ChevronLeft size={15} aria-hidden="true" />
+                <span>
+                  <small>{prevPanel.num}</small>
+                  <strong>{prevPanel.shortTitle}</strong>
+                </span>
+              </button>
+              <button
+                type="button"
+                className="vw-ql-nav-card is-next"
+                onClick={stepNext}
+              >
+                <span>
+                  <small>{nextPanel.num}</small>
+                  <strong>{nextPanel.shortTitle}</strong>
+                </span>
+                <ChevronRight size={15} aria-hidden="true" />
+              </button>
+            </div>
+          </aside>
+        </div>
+      </SpotlightSurface>
+
+      <dialog
+        ref={quickLookRef}
+        className="action-dialog vw-quicklook-dialog"
+        aria-labelledby="quicklook-title"
+        onClick={event => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+      >
+        <div className="vw-ql-shell">
+          <div className="vw-ql-theater">
+            <div className="vw-ql-frame" {...qlSwipe.handlers}>
+              <div ref={qlSwipe.dragElRef} className="vw-panel-swipe-track">
+                <m.img
+                  key={`ql-${activePanel.id}`}
+                  className="vw-ql-img"
+                  src={activeAsset.src}
+                  width={activeAsset.width}
+                  height={activeAsset.height}
+                  alt={activePanel.alt}
+                  draggable={false}
+                  initial={
+                    prefersReducedMotion
+                      ? false
+                      : { opacity: 0.35, transform: `translate3d(${enterOffset}px, 0, 0) scale(0.992)` }
+                  }
+                  animate={{ opacity: 1, transform: 'translate3d(0px, 0, 0) scale(1)' }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : 0.2,
+                    ease: easeOutCubic,
+                  }}
+                />
+              </div>
+            </div>
+
+            <div className="vw-ql-hud" role="group" aria-label={t.panels.jumpLabel}>
+              <button
+                type="button"
+                className="vw-glass-icon-btn"
+                onClick={stepPrev}
+                aria-label={t.panels.prevAria}
+              >
+                <ChevronLeft size={16} aria-hidden="true" />
+              </button>
+
+              <div className="vw-ql-pill-strip">
+                {panels.map((item, idx) => {
+                  const selected = idx === activeIdx;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className={`vw-ql-chip${selected ? ' is-active' : ''}`}
+                      aria-pressed={selected}
+                      aria-label={`${item.num} ${item.shortTitle}`}
+                      onClick={() => selectPanel(idx)}
+                    >
+                      {selected && (
+                        <m.span
+                          layoutId="vw-ql-hud-thumb"
+                          className="vw-segment-thumb"
+                          transition={
+                            prefersReducedMotion
+                              ? { duration: 0 }
+                              : { type: 'spring', stiffness: 460, damping: 36 }
+                          }
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span className="vw-ql-chip-text">
+                        <span>{item.num}</span>
+                        {selected && <small>{item.shortTitle}</small>}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                className="vw-glass-icon-btn"
+                onClick={stepNext}
+                aria-label={t.panels.nextAria}
+              >
+                <ChevronRight size={16} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          <aside className="vw-ql-inspector">
+            <div className="vw-ql-inspector-top">
+              <div className="vw-panel-meta-row">
+                <span className="vw-panel-icon-badge" aria-hidden="true">
+                  <ActiveIcon size={14} />
+                </span>
+                <span className="vw-panel-counter">
+                  {activePanel.num} / {String(panels.length).padStart(2, '0')}
+                </span>
+              </div>
+
+              <form method="dialog">
+                <button
+                  type="submit"
+                  className="vw-glass-icon-btn"
+                  aria-label={t.panels.closeQuickLookAria}
+                >
+                  <X size={16} aria-hidden="true" />
+                </button>
+              </form>
+            </div>
+
+            <div className="vw-ql-inspector-body">
+              <span className="vw-panel-tag">{activePanel.tag}</span>
+              <h2 id="quicklook-title" className="vw-ql-title">{activePanel.title}</h2>
+
+              <p className="vw-ql-hook">{activePanel.hook}</p>
+              <p className="vw-ql-summary">{activePanel.summary}</p>
+
+              <div className="vw-ql-highlights-wrap">
+                <span className="vw-ql-group-label">{t.panels.whatsInsideLabel}</span>
+                <ul className="vw-panel-highlights">
+                  {activePanel.highlights.map(highlight => (
+                    <li key={highlight} className="vw-panel-highlight-row">
+                      <span className="vw-panel-check" aria-hidden="true">
+                        <Check size={12} strokeWidth={2.5} />
+                      </span>
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className="vw-ql-neighbors">
+              <button
+                type="button"
+                className="vw-ql-nav-card"
+                onClick={stepPrev}
+              >
+                <ChevronLeft size={15} aria-hidden="true" />
+                <span>
+                  <small>{prevPanel.num}</small>
+                  <strong>{prevPanel.shortTitle}</strong>
+                </span>
+              </button>
+              <button
+                type="button"
+                className="vw-ql-nav-card is-next"
+                onClick={stepNext}
+              >
+                <span>
+                  <small>{nextPanel.num}</small>
+                  <strong>{nextPanel.shortTitle}</strong>
+                </span>
+                <ChevronRight size={15} aria-hidden="true" />
+              </button>
+            </div>
+          </aside>
+        </div>
+      </dialog>
+    </section>
+  );
+});
+
 const WalkthroughBand = memo(function WalkthroughBand({ t, youtubeId }) {
   const chapters = t.showcase.chapters;
   const [videoStarted, setVideoStarted] = useState(false);
@@ -131,7 +743,7 @@ const WalkthroughBand = memo(function WalkthroughBand({ t, youtubeId }) {
   return (
     <section className="vw-container vw-showcase-band" aria-labelledby="video-heading">
       <m.div className="vw-grid vw-showcase-top" {...revealProps}>
-        <div className="vw-showcase-intro">
+        <div className="vw-showcase-intro is-band-wide">
           <span className="vw-kicker">{t.showcase.kicker}</span>
           <h2 id="video-heading" className="vw-heading">
             {t.showcase.titleStart} <em>{t.showcase.titleEm}</em>
@@ -559,6 +1171,7 @@ export const Showcase = memo(function Showcase({ lang = 'en', isCompact = false,
   return (
     <div className="vw-showcase">
       <TopographyBackdrop dpr={isCompact ? 0.9 : 1.25} onReady={onReady} />
+      <PanelTourBand t={t} />
       <WalkthroughBand t={t} youtubeId={youtubeId} />
       <FeatureStudioBand t={t} />
       <ClosingCtaBand
