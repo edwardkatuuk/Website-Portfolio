@@ -4,7 +4,7 @@ export const copy = {
     switcherAria: 'Select website language',
     seo: {
       title: 'VanoWorship — Free Worship & Church Presentation Software for Windows',
-      description: 'VanoWorship is free offline worship presentation software for Windows — a zero-cost EasyWorship & ProPresenter alternative with 40+ text FX, QR camera & NDI.',
+      description: 'VanoWorship is a free, 100% offline worship & church presentation software for Windows with 40+ lyric animations, QR phone camera, Alpha NDI & KJV/TB Bible.',
     },
     hero: {
       srTitle: 'Premium Features, Zero Cost with VanoWorship',
@@ -325,8 +325,8 @@ export const copy = {
           a: 'Yes. VanoWorship is completely free ($0 forever) with all features unlocked—including 40+ built-in lyric animations, Alpha NDI® output, QR phone camera support, Stage Display presets, and VJ Mode. No subscription, license key, or account login is required.',
         },
         {
-          q: 'How does VanoWorship compare to EasyWorship, ProPresenter, and FreeShow?',
-          a: 'EasyWorship and ProPresenter require ongoing paid subscriptions per church or computer, while FreeShow runs on Electron. VanoWorship gives church operators a familiar three-column EasyWorship-style workflow powered by a fast native Rust + Tauri engine, built-in 40+ kinetic text animations, and zero-app QR phone cameras—completely free on Windows.',
+          q: 'How do Stage Confidence Display and Instant VJ Mode work?',
+          a: 'Stage Display automatically sends a high-contrast confidence feed to a spare monitor with 5 clean presets—showing current and upcoming lines, Scripture cues, or a stage clock. Instant VJ Mode lets you switch video loops and folder-organized backgrounds mid-song with one click without editing slides.',
         },
         {
           q: 'Does VanoWorship work 100% offline during Sunday service?',
@@ -358,7 +358,7 @@ export const copy = {
     switcherAria: 'Pilih bahasa website',
     seo: {
       title: 'VanoWorship — Software Presentasi Gereja Gratis untuk Windows',
-      description: 'VanoWorship: software presentasi gereja gratis & offline di Windows. Alternatif EasyWorship & ProPresenter dengan 40+ animasi teks, kamera HP QR, NDI & Alkitab.',
+      description: 'VanoWorship adalah software presentasi ibadah & gereja gratis 100% offline untuk Windows dengan 40+ animasi lirik, kamera HP QR, Alpha NDI & Alkitab TB/KJV.',
     },
     hero: {
       srTitle: 'Fitur Premium, Tanpa Biaya dengan VanoWorship',
@@ -679,8 +679,8 @@ export const copy = {
           a: 'Ya, VanoWorship 100% gratis selamanya (Rp 0) dengan seluruh fitur terbuka—termasuk 40+ animasi teks bawaan, output Alpha NDI®, kamera HP QR, 5 preset Stage Display, dan Mode VJ. Tidak ada biaya langganan, watermark, ataupun login akun.',
         },
         {
-          q: 'Apa bedanya VanoWorship dengan EasyWorship, ProPresenter, dan FreeShow?',
-          a: 'EasyWorship dan ProPresenter memerlukan biaya langganan bulanan atau tahunan, sedangkan FreeShow berbasis Electron. VanoWorship menghadirkan tata letak tiga kolom yang akrab seperti EasyWorship di atas mesin Rust + Tauri yang jauh lebih ringan, lengkap dengan 40+ animasi lirik sinematik bawaan dan koneksi kamera HP lewat kode QR—sepenuhnya gratis untuk Windows.',
+          q: 'Bagaimana cara kerja Stage Display dan Mode VJ Instan?',
+          a: 'Stage Display otomatis mengirimkan tampilan monitor panggung kontras tinggi ke layar cadangan dengan 5 preset—menampilkan lirik aktif, baris berikutnya, ayat, atau jam panggung. Mode VJ Instan memungkinkan operator mengganti video latar pujian di tengah lagu dalam sekali klik tanpa mengedit slide.',
         },
         {
           q: 'Apakah VanoWorship bisa digunakan 100% offline saat ibadah Minggu?',
