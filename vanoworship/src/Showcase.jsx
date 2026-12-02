@@ -453,6 +453,7 @@ const PanelTourBand = memo(function PanelTourBand({ t }) {
                     <m.img
                       key={activePanel.id}
                       className="vw-panel-shot"
+                      data-fit={activePanel.id === 'split-cam-ppt' ? 'cover' : 'contain'}
                       src={activeAsset.src}
                       width={activeAsset.width}
                       height={activeAsset.height}
@@ -462,19 +463,15 @@ const PanelTourBand = memo(function PanelTourBand({ t }) {
                       initial={
                         prefersReducedMotion
                           ? false
-                          : { opacity: 0.35, transform: `translate3d(${enterOffset}px, 0, 0) scale(0.992)` }
+                          : { opacity: 0.35, transform: `translate3d(${enterOffset}px, 0, 0)` }
                       }
-                      animate={{ opacity: 1, transform: 'translate3d(0px, 0, 0) scale(1)' }}
+                      animate={{ opacity: 1, transform: 'translate3d(0px, 0, 0)' }}
                       transition={{
                         duration: prefersReducedMotion ? 0 : 0.22,
                         ease: easeOutCubic,
                       }}
                     />
                   </div>
-                  <span className="vw-panel-zoom-hint" aria-hidden="true">
-                    <Maximize2 size={13} />
-                    <span>{t.panels.expandLabel}</span>
-                  </span>
                   <div className="vw-video-glare" aria-hidden="true" />
                 </button>
               </div>
@@ -586,6 +583,7 @@ const PanelTourBand = memo(function PanelTourBand({ t }) {
                 <m.img
                   key={`ql-${activePanel.id}`}
                   className="vw-ql-img"
+                  data-fit={activePanel.id === 'split-cam-ppt' ? 'cover' : 'contain'}
                   src={activeAsset.src}
                   width={activeAsset.width}
                   height={activeAsset.height}
@@ -594,9 +592,9 @@ const PanelTourBand = memo(function PanelTourBand({ t }) {
                   initial={
                     prefersReducedMotion
                       ? false
-                      : { opacity: 0.35, transform: `translate3d(${enterOffset}px, 0, 0) scale(0.992)` }
+                      : { opacity: 0.35, transform: `translate3d(${enterOffset}px, 0, 0)` }
                   }
-                  animate={{ opacity: 1, transform: 'translate3d(0px, 0, 0) scale(1)' }}
+                  animate={{ opacity: 1, transform: 'translate3d(0px, 0, 0)' }}
                   transition={{
                     duration: prefersReducedMotion ? 0 : 0.2,
                     ease: easeOutCubic,

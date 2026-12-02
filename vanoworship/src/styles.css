@@ -808,7 +808,7 @@ button { font: inherit; }
   position: relative;
   aspect-ratio: 1024 / 554;
   width: 100%;
-  border-radius: var(--radius-group);
+  border-radius: 0.55rem;
   overflow: hidden;
   background: #050810;
   box-shadow:
@@ -838,31 +838,14 @@ button { font: inherit; }
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
   pointer-events: none;
 }
 
-.vw-panel-zoom-hint {
-  position: absolute;
-  right: 0.85rem;
-  bottom: 0.85rem;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.38rem 0.75rem;
-  border-radius: var(--radius-pill);
-  background: rgb(8 14 26 / 78%);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 18%),
-    0 0.5rem 1.25rem rgb(0 0 0 / 45%);
-  color: #fff;
-  font-size: 0.7rem;
-  font-weight: 600;
-  opacity: 0.78;
-  transition: opacity 160ms ease, transform 160ms var(--ease-out);
-  pointer-events: none;
+.vw-panel-shot[data-fit="cover"],
+.vw-ql-img[data-fit="cover"] {
+  object-fit: cover;
 }
 
 .vw-mobile-pager {
@@ -963,6 +946,16 @@ button { font: inherit; }
   text-wrap: pretty;
 }
 
+.vw-panel-inspector .vw-ql-hook {
+  min-height: 4.15rem;
+  display: flex;
+  align-items: center;
+}
+
+.vw-panel-inspector .vw-panel-summary {
+  min-height: 6.5rem;
+}
+
 .vw-panel-highlights {
   list-style: none;
   margin: 0.35rem 0 0;
@@ -1026,10 +1019,9 @@ button { font: inherit; }
 }
 
 .vw-ql-frame {
-  width: 100%;
+  width: min(100%, calc(68vh * 1024 / 554));
   aspect-ratio: 1024 / 554;
-  max-height: 68vh;
-  border-radius: var(--radius-group);
+  border-radius: 0.55rem;
   overflow: hidden;
   background: #050810;
   box-shadow:
@@ -1043,7 +1035,7 @@ button { font: inherit; }
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
 }
 
@@ -2266,10 +2258,6 @@ button { font: inherit; }
   .vw-glass-pill-btn:hover {
     background: linear-gradient(180deg, rgb(255 255 255 / 16%) 0%, rgb(255 255 255 / 9%) 100%);
   }
-  .vw-panel-stage-trigger:hover .vw-panel-zoom-hint {
-    opacity: 1;
-    transform: translateY(-1px);
-  }
   .vw-ql-chip:not(.is-active):hover {
     color: #fff;
   }
@@ -2461,16 +2449,20 @@ button { font: inherit; }
   .vw-mobile-pager {
     display: flex;
   }
+
+  .vw-panel-inspector .vw-ql-hook {
+    min-height: 4.8rem;
+  }
+
+  .vw-panel-inspector .vw-panel-summary {
+    min-height: 8.2rem;
+  }
 }
 
 @media (max-width: 640px) {
   .vw-panel-toolbar {
     padding: 0.72rem 0.9rem;
     gap: 0.6rem;
-  }
-
-  .vw-panel-zoom-hint {
-    display: none;
   }
 
   .vw-panel-stage-shell {
@@ -2664,7 +2656,7 @@ button { font: inherit; }
   .stage-loader, .stage-loader-fill { transition: none; }
   .hero-bg-motion { transform: none !important; }
   .button, .action-dialog, .action-dialog[open], .vw-play-circle, .vw-spotlight-surface,
-  .vw-glass-icon-btn, .vw-glass-pill-btn, .vw-pager-dot, .vw-panel-zoom-hint,
+  .vw-glass-icon-btn, .vw-glass-pill-btn, .vw-pager-dot,
   .vw-ql-chip, .vw-ql-nav-card {
     transition: none;
     transform: none;
