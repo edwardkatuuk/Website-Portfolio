@@ -1129,14 +1129,26 @@ const AboutAndCompareBand = memo(function AboutAndCompareBand({ t }) {
   return (
     <>
       <section id="about-vanoworship" className="vw-container vw-about-band" aria-labelledby="about-heading">
-        <m.div className="vw-grid vw-showcase-top" {...revealProps}>
-          <div className="vw-showcase-intro is-band-wide">
+        <m.div className="vw-grid vw-about-head" {...revealProps}>
+          <div className="vw-about-intro">
             <span className="vw-kicker">{t.about.kicker}</span>
             <h2 id="about-heading" className="vw-heading">
               {t.about.titleStart} <em>{t.about.titleEm}</em>
             </h2>
             <p className="vw-lead">{t.about.lead}</p>
           </div>
+
+          <SpotlightSurface as="figure" className="vw-about-visual" delay={0.1}>
+            <img
+              src="/og/vanoworship-preview.jpg"
+              width="1024"
+              height="553"
+              alt={t.about.previewAlt}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>{t.about.previewCaption}</figcaption>
+          </SpotlightSurface>
         </m.div>
 
         <div className="vw-about-grid">

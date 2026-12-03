@@ -143,10 +143,16 @@ function renderVanoWorshipHtml(lang, isIdRoute) {
           <div class="vw-about-grid">${featuresHtml}</div>
         </section>
         <section id="about-vanoworship" class="vw-container vw-about-band" aria-labelledby="about-heading">
-          <div class="vw-showcase-intro is-band-wide">
-            <span class="vw-kicker">${escapeHtml(t.about.kicker)}</span>
-            <h2 id="about-heading" class="vw-heading">${escapeHtml(t.about.titleStart)} <em>${escapeHtml(t.about.titleEm)}</em></h2>
-            <p class="vw-lead">${escapeHtml(t.about.lead)}</p>
+          <div class="vw-grid vw-about-head">
+            <div class="vw-about-intro">
+              <span class="vw-kicker">${escapeHtml(t.about.kicker)}</span>
+              <h2 id="about-heading" class="vw-heading">${escapeHtml(t.about.titleStart)} <em>${escapeHtml(t.about.titleEm)}</em></h2>
+              <p class="vw-lead">${escapeHtml(t.about.lead)}</p>
+            </div>
+            <figure class="vw-about-visual">
+              <img src="/og/vanoworship-preview.jpg" width="1024" height="553" alt="${escapeHtml(t.about.previewAlt)}" decoding="async" />
+              <figcaption>${escapeHtml(t.about.previewCaption)}</figcaption>
+            </figure>
           </div>
           <div class="vw-about-grid">${aboutCardsHtml}</div>
         </section>

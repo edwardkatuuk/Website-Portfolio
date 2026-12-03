@@ -280,6 +280,8 @@ export const copy = {
       titleStart: 'Worship presentation',
       titleEm: 'reimagined for Windows.',
       lead: 'VanoWorship is a free, 100% offline church presentation and worship lyrics software for Windows 10 and 11, built natively with Rust, Tauri, and local SQLite. It replaces expensive subscriptions with 40+ built-in kinetic & 3D text animations, wireless QR phone cameras, 60 FPS Alpha NDI® for OBS & vMix, Stage Confidence Display, Instant VJ Mode, and offline KJV & TB Bibles.',
+      previewAlt: 'VanoWorship Canvas Motion Studio interface displaying Fall On Your Knees slide editor with 3D Perspective animation presets',
+      previewCaption: 'Canvas Motion Studio — Built-in 3D & Kinetic Lyric Animations',
       cards: [
         {
           title: 'Familiar 3-Column Church Workflow',
@@ -634,6 +636,8 @@ export const copy = {
       titleStart: 'Software presentasi gereja',
       titleEm: 'gratis untuk Windows.',
       lead: 'VanoWorship adalah aplikasi proyektor ibadah dan software presentasi gereja gratis yang berjalan 100% offline di Windows 10 & 11, dibangun secara native dengan Rust, Tauri, dan SQLite lokal. Tanpa langganan bulanan, gereja langsung memperoleh 40+ animasi teks 3D & kinetik bawaan, kamera HP nirkabel via QR, siaran Alpha NDI® 60 FPS ke OBS & vMix, Stage Display, Mode VJ instan, serta Alkitab TB & KJV lengkap offline.',
+      previewAlt: 'Tampilan VanoWorship Canvas Motion Studio menampilkan editor slide Fall On Your Knees dengan pilihan animasi 3D Perspective',
+      previewCaption: 'Mode Kanvas & Animasi — Animasi Lirik 3D & Kinetik Bawaan',
       cards: [
         {
           title: 'Alur Kerja Tiga Kolom yang Akrab untuk Operator',
