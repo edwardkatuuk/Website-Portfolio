@@ -21,7 +21,7 @@
       ]
     },
     {
-      "source": "/(favicon\\.ico|portfolio-favicon\\.ico|vanoworship-favicon\\.ico|(portfolio|vanoworship)-icon-.*\\.png)",
+      "source": "/(favicon\\.ico|portfolio-favicon\\.ico|vanoworship-favicon\\.ico|portfolio-icon-.*\\.png|vanoworship-icon-.*\\.png)",
       "headers": [
         {
           "key": "Cache-Control",
