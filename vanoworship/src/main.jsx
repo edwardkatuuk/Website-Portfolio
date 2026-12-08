@@ -1,19 +1,32 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Coffee, Download, Heart, Instagram, Mail, MonitorDown, QrCode, X } from 'lucide-react';
-import { domMax, LazyMotion, m, MotionConfig, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import logo from '../Assets/LOGO VANOWORSHIP.webp';
-import laptop from '../Assets/LAPTOP PLACEHOLDER.webp';
-import laptopMobile from '../Assets/laptop-ui-mobile.webp';
-import desktopBg from '../Assets/Background Hero - Baru.webp';
+import {
+  AnimatePresence,
+  domMax,
+  LazyMotion,
+  m,
+  MotionConfig,
+  useMotionTemplate,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'motion/react';
+import logoNew from '../Assets/logo-vanoworship-new.webp';
+import desktopBg from '../Assets/hero-bg-desktop.webp';
 import mobileBg from '../Assets/hero-bg-mobile.webp';
-import './styles.css';
+import parallaxRidge from '../Assets/RIDGE BARU TAJAM.webp';
 import LightRays from './LightRays';
-import { Showcase } from './Showcase';
-import { TextAnimate } from './text-animate';
+import './styles.css';
+import { ValleyAndShowcase } from './Showcase';
 import { copy } from './locales';
 
-const downloadUrl = import.meta.env.VITE_DOWNLOAD_URL || 'https://github.com/edwardkatuuk/Website-Portfolio/releases/download/Installer_VanoWorship/VanoWorship-1.0.0-Setup.exe';
+const downloadUrl =
+  import.meta.env.VITE_DOWNLOAD_URL ||
+  'https://github.com/edwardkatuuk/Website-Portfolio/releases/download/Installer_VanoWorship/VanoWorship-1.0.0-Setup.exe';
+
+const EASE_OUT = [0.23, 1, 0.32, 1];
 
 function detectInitialLang() {
   if (typeof document !== 'undefined' && document.documentElement.lang === 'id') return 'id';
@@ -25,23 +38,25 @@ function detectIdRoute() {
   return typeof window !== 'undefined' && /\/vanoworship\/id(?:\/|$)/i.test(window.location.pathname);
 }
 
-const slideUpWords = { as: 'span', animation: 'slideUp', by: 'word', startOnView: false, accessible: false, presence: false };
-
 function ActionDialog({ dialogRef, id, title, closeLabel, Icon, children }) {
   return (
     <dialog
       ref={dialogRef}
       className="action-dialog"
       aria-labelledby={`${id}-title`}
-      onClick={(event) => {
+      onClick={event => {
         if (event.target === event.currentTarget) event.currentTarget.close();
       }}
     >
       <div className="dialog-panel">
         <form method="dialog" className="dialog-close">
-          <button type="submit" aria-label={closeLabel}><X size={20} aria-hidden="true" /></button>
+          <button type="submit" aria-label={closeLabel}>
+            <X size={18} aria-hidden="true" />
+          </button>
         </form>
-        <span className="dialog-icon"><Icon size={22} aria-hidden="true" /></span>
+        <span className="dialog-icon">
+          <Icon size={20} aria-hidden="true" />
+        </span>
         <h2 id={`${id}-title`}>{title}</h2>
         {children}
       </div>
@@ -76,37 +91,79 @@ function waitFrames(count) {
 
 function LandingPage() {
   const heroRef = useRef(null);
+  const mainPanelRef = useRef(null);
+  const outputPanelRef = useRef(null);
   const supportDialog = useRef(null);
   const downloadDialog = useRef(null);
   const mountedAtRef = useRef(performance.now());
+
   const [isIdRoute] = useState(detectIdRoute);
   const [lang, setLang] = useState(detectInitialLang);
-  const [hasSwitchedLang, setHasSwitchedLang] = useState(false);
   const [fontsReady, setFontsReady] = useState(false);
   const [imagesReady, setImagesReady] = useState(false);
   const [raysReady, setRaysReady] = useState(false);
   const [siteReady, setSiteReady] = useState(false);
+  const [headlineSettled, setHeadlineSettled] = useState(false);
   const [loaderDone, setLoaderDone] = useState(false);
   const [heroInView, setHeroInView] = useState(true);
   const [isCompact, setIsCompact] = useState(() =>
-    typeof window !== 'undefined' && (window.matchMedia?.('(max-width: 760px), (max-aspect-ratio: 1/1)').matches ?? false)
+    typeof window !== 'undefined' &&
+    (window.matchMedia?.('(max-width: 760px), (max-aspect-ratio: 1/1)').matches ?? false)
   );
 
   const prefersReducedMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
-  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '15%']);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1.04, 1.13]);
+
+  // Scroll progress across the Hero -> Parallax Ridge overlap transition
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+  const smoothScroll = useSpring(scrollYProgress, {
+    stiffness: 115,
+    damping: 26,
+    mass: 0.55,
+  });
+
+  // Hero mountain background subtle depth drift
+  const bgY = useTransform(smoothScroll, [0, 1], [0, 110]);
+  const bgScale = useTransform(smoothScroll, [0, 1], [1.02, 1.09]);
+  const bgTransform = useMotionTemplate`translate3d(0, ${bgY}px, 0) scale(${bgScale})`;
+
+  // Main Video Panel gently stays clear when centered (~0.34), then sinks deeply beneath ascending ridge on further scroll
+  const panelY = useTransform(smoothScroll, [0, 0.34, 1], [0, 18, 156]);
+  const panelScale = useTransform(smoothScroll, [0, 0.34, 1], [1, 0.99, 0.945]);
+  const panelTransform = useMotionTemplate`translate3d(0, ${panelY}px, 0) scale(${panelScale})`;
+
+  // Output Video Panel tracks with stepped multi-plane depth behind the rising mountain curtain
+  const outY = useTransform(smoothScroll, [0, 0.34, 1], [0, 12, 114]);
+  const outScale = useTransform(smoothScroll, [0, 0.34, 1], [1, 0.992, 0.96]);
+  const outTransform = useMotionTemplate`translate3d(0, ${outY}px, 0) scale(${outScale})`;
 
   const handleRaysReady = useCallback(() => setRaysReady(true), []);
-  const handleSelectLang = useCallback((nextLang) => {
-    if (nextLang === lang) return;
-    setHasSwitchedLang(true);
-    setLang(nextLang);
-  }, [lang]);
+  const handleSelectLang = useCallback(
+    nextLang => {
+      if (nextLang === lang) return;
+      setHeadlineSettled(false);
+      setLang(nextLang);
+    },
+    [lang]
+  );
+
+  const trackPanelSpotlight = useCallback((elRef, e) => {
+    if (e.pointerType === 'touch') return;
+    const el = elRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const px = ((e.clientX - rect.left) / rect.width) * 100;
+    const py = ((e.clientY - rect.top) / rect.height) * 100;
+    el.style.setProperty('--mx', `${px.toFixed(1)}%`);
+    el.style.setProperty('--my', `${py.toFixed(1)}%`);
+  }, []);
 
   const t = copy[lang] || copy.en;
   const completedStages = [fontsReady, imagesReady, raysReady].filter(Boolean).length;
-  const bootProgress = siteReady ? 1 : Math.max(0.2, completedStages / 3);
+  const bootProgress = siteReady ? 1 : Math.max(0.22, completedStages / 3);
 
   useEffect(() => {
     document.documentElement.lang = t.langCode;
@@ -138,7 +195,7 @@ function LandingPage() {
 
   useEffect(() => {
     if (!siteReady) return undefined;
-    const delay = prefersReducedMotion ? 60 : 620;
+    const delay = prefersReducedMotion ? 50 : 360;
     const timer = setTimeout(() => setLoaderDone(true), delay);
     return () => clearTimeout(timer);
   }, [siteReady, prefersReducedMotion]);
@@ -146,25 +203,29 @@ function LandingPage() {
   useEffect(() => {
     let active = true;
     const isMobile = window.matchMedia?.('(max-width: 760px), (max-aspect-ratio: 1/1)').matches;
-    const criticalImages = [
-      logo,
-      isMobile ? laptopMobile : laptop,
-      isMobile ? mobileBg : desktopBg
-    ];
+    const criticalImages = [logoNew, isMobile ? mobileBg : desktopBg, parallaxRidge];
 
     (document.fonts?.ready || Promise.resolve()).then(
-      () => { if (active) setFontsReady(true); },
-      () => { if (active) setFontsReady(true); }
+      () => {
+        if (active) setFontsReady(true);
+      },
+      () => {
+        if (active) setFontsReady(true);
+      }
     );
 
     Promise.all(criticalImages.map(preloadImage)).then(
-      () => { if (active) setImagesReady(true); },
-      () => { if (active) setImagesReady(true); }
+      () => {
+        if (active) setImagesReady(true);
+      },
+      () => {
+        if (active) setImagesReady(true);
+      }
     );
 
     const fallbackTimer = setTimeout(() => {
       if (active) setSiteReady(true);
-    }, 1800);
+    }, 1200);
 
     return () => {
       active = false;
@@ -175,7 +236,7 @@ function LandingPage() {
   useEffect(() => {
     if (siteReady || !(fontsReady && imagesReady && raysReady)) return;
     let active = true;
-    const minCalmDwell = prefersReducedMotion ? 100 : 350;
+    const minCalmDwell = prefersReducedMotion ? 40 : 120;
     const elapsed = performance.now() - mountedAtRef.current;
     const delayMs = Math.max(0, minCalmDwell - elapsed);
 
@@ -197,33 +258,8 @@ function LandingPage() {
     { name: 'Ko-fi', detail: t.dialogs.kofiDetail, url: 'https://ko-fi.com/edwardkatuuk', Icon: Coffee },
   ];
 
-  const downloadLabel = <>
-    <span className="action-icon"><Download aria-hidden="true" /></span>
-    <span>{t.hero.downloadLabel} <small>{t.hero.downloadSub}</small></span>
-  </>;
-
   return (
     <div className="vanoworship-page">
-      <nav className="lang-switcher" data-ready={siteReady} aria-label={t.switcherAria}>
-        <button
-          type="button"
-          className={`lang-btn${lang === 'en' ? ' is-active' : ''}`}
-          aria-pressed={lang === 'en'}
-          onClick={() => handleSelectLang('en')}
-        >
-          ENG
-        </button>
-        <button
-          type="button"
-          className={`lang-btn${lang === 'id' ? ' is-active' : ''}`}
-          aria-pressed={lang === 'id'}
-          onClick={() => handleSelectLang('id')}
-        >
-          ID
-        </button>
-      </nav>
-
-      <main className="hero" ref={heroRef} data-ready={siteReady} data-in-view={heroInView} aria-labelledby="hero-title">
       {!loaderDone && (
         <div className="stage-loader" data-ready={siteReady} aria-hidden={siteReady}>
           <div className="stage-loader-track">
@@ -231,103 +267,273 @@ function LandingPage() {
           </div>
         </div>
       )}
-      <div className="hero-bg-wrap" aria-hidden="true">
-        <m.div
-          className="hero-bg-motion"
-          style={prefersReducedMotion ? undefined : { y: bgY, scale: bgScale }}
-        >
-          <picture>
-            <source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcSet={mobileBg} />
+
+      {/* Top-Right Language Switcher + Instant Download Pill */}
+      <div className="vw-top-controls" data-ready={siteReady}>
+        <nav className="lang-switcher" aria-label={t.switcherAria}>
+          <button
+            type="button"
+            className={`lang-btn${lang === 'en' ? ' is-active' : ''}`}
+            aria-pressed={lang === 'en'}
+            onClick={() => handleSelectLang('en')}
+          >
+            ENG
+          </button>
+          <button
+            type="button"
+            className={`lang-btn${lang === 'id' ? ' is-active' : ''}`}
+            aria-pressed={lang === 'id'}
+            onClick={() => handleSelectLang('id')}
+          >
+            ID
+          </button>
+        </nav>
+
+        {downloadUrl ? (
+          <a
+            className="vw-top-download"
+            href={downloadUrl}
+            download
+            aria-label={t.topDownloadAria}
+          >
+            <Download size={14} strokeWidth={2.25} aria-hidden="true" />
+            <span>{t.topDownloadLabel}</span>
+          </a>
+        ) : (
+          <button
+            type="button"
+            className="vw-top-download"
+            onClick={() => downloadDialog.current?.showModal()}
+            aria-label={t.topDownloadAria}
+          >
+            <Download size={14} strokeWidth={2.25} aria-hidden="true" />
+            <span>{t.topDownloadLabel}</span>
+          </button>
+        )}
+      </div>
+
+      {/* HERO + OVERLAPPING VIDEO PANELS */}
+      <main
+        className="vw-hero"
+        ref={heroRef}
+        data-ready={siteReady}
+        data-in-view={heroInView}
+        aria-labelledby="hero-title"
+      >
+        {/* Atmospheric Mountain Stage + Volumetric Light Rays + Cinematic Bloom */}
+        <div className="vw-hero-backdrop" aria-hidden="true">
+          <m.div
+            className="vw-hero-bg-motion"
+            style={prefersReducedMotion ? undefined : { transform: bgTransform }}
+          >
+            <picture>
+              <source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcSet={mobileBg} />
+              <img
+                className="vw-hero-bg-img"
+                src={desktopBg}
+                width="3840"
+                height="2160"
+                alt=""
+                decoding="async"
+                fetchPriority="high"
+              />
+            </picture>
+          </m.div>
+
+          <div className="vw-hero-beam-bloom" />
+          <div className="vw-hero-horizon-glow" />
+          <div className="vw-hero-scrim" />
+        </div>
+
+        <LightRays
+          className="vw-hero-rays"
+          active={siteReady && heroInView}
+          onReady={handleRaysReady}
+          raysOrigin="top-left"
+          raysColor="#ffffff"
+          raysSpeed={1}
+          lightSpread={0.22}
+          rayLength={2.2}
+          tilt={-26}
+          glow={1.1}
+          haze={0.6}
+          followMouse={false}
+          mouseInfluence={0.1}
+          raySharpness={0.15}
+          cursorShadow={false}
+          maxDevicePixelRatio={isCompact ? 1.25 : 2}
+        />
+
+        <div className="vw-hero-content">
+          {/* Centered New VanoWorship Logo */}
+          <m.div
+            className="vw-hero-brand"
+            initial={
+              prefersReducedMotion
+                ? { opacity: 0 }
+                : { opacity: 0, transform: 'translate3d(0, -10px, 0) scale(0.96)' }
+            }
+            animate={
+              siteReady
+                ? { opacity: 1, transform: 'translate3d(0, 0px, 0) scale(1)' }
+                : undefined
+            }
+            transition={{ duration: 0.72, ease: EASE_OUT }}
+          >
             <img
-              className="hero-bg-img"
-              src={desktopBg}
-              width="2752"
-              height="1536"
-              alt=""
+              className="vw-brand-logo"
+              src={logoNew}
+              width="3840"
+              height="1132"
+              alt="VanoWorship"
               decoding="async"
               fetchPriority="high"
             />
-          </picture>
-        </m.div>
-        <div className="hero-bg-scrim" />
-      </div>
-      <LightRays
-        className="hero-rays"
-        active={siteReady}
-        onReady={handleRaysReady}
-        raysOrigin="top-left"
-        raysColor="#6cbcff"
-        raysSpeed={1}
-        lightSpread={0.5}
-        rayLength={3}
-        glow={0.48}
-        haze={0.22}
-        followMouse
-        mouseInfluence={0.1}
-        opacity={0.34}
-        maxDevicePixelRatio={isCompact ? 1 : 2}
-      />
-      <div className="hero-inner">
-        <img className="brand enter" src={logo} width="480" height="336" alt="VanoWorship" decoding="async" />
-        <h1 id="hero-title" className="headline">
-          <span className="text-animate-readable">{t.hero.srTitle}</span>
-          <span key={lang}>
-            <span className="headline-line" aria-hidden="true">
-              <TextAnimate {...slideUpWords} play={siteReady} duration={hasSwitchedLang ? 0.35 : 0.85}>{t.hero.line1}</TextAnimate>
-            </span>
-            <span className="headline-line" aria-hidden="true">
-              <em><TextAnimate {...slideUpWords} play={siteReady} delay={hasSwitchedLang ? 0.04 : 0.25} duration={hasSwitchedLang ? 0.35 : 0.85}>{t.hero.line2Em}</TextAnimate></em>{' '}
-              <TextAnimate {...slideUpWords} play={siteReady} delay={hasSwitchedLang ? 0.08 : 0.48} duration={hasSwitchedLang ? 0.35 : 0.85}>{t.hero.line2Rest}</TextAnimate>
-            </span>
-            <span className="headline-line" aria-hidden="true">
-              <TextAnimate {...slideUpWords} play={siteReady} delay={hasSwitchedLang ? 0.12 : 0.68} duration={hasSwitchedLang ? 0.35 : 0.9}>{t.hero.line3}</TextAnimate>
-            </span>
-          </span>
-        </h1>
-        <p className="description">
-          <span className="text-animate-readable">{`${t.hero.desc1} ${t.hero.desc2} ${t.hero.descEm}`}</span>
-          <span key={lang} aria-hidden="true">
-            <TextAnimate {...slideUpWords} play={siteReady} delay={hasSwitchedLang ? 0.06 : 0.5} duration={hasSwitchedLang ? 0.38 : 1.05}>
-              {`${t.hero.desc1} ${t.hero.desc2}`}
-            </TextAnimate>{' '}
-            <em>
-              <TextAnimate {...slideUpWords} play={siteReady} delay={hasSwitchedLang ? 0.14 : 1.05} duration={hasSwitchedLang ? 0.38 : 1.15}>
-                {t.hero.descEm}
-              </TextAnimate>
-            </em>
-          </span>
-        </p>
-        <picture className="laptop-picture">
-          <source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcSet={laptopMobile} />
-          <img
-            className="laptop enter"
-            src={laptop}
-            width="2560"
-            height="1920"
-            alt={t.hero.laptopAlt}
-            decoding="async"
-            fetchPriority="high"
-          />
-        </picture>
-        <div className="actions enter">
-          {downloadUrl ? (
-            <a className="button button-primary" href={downloadUrl} download>
-              {downloadLabel}
-            </a>
-          ) : (
-            <button className="button button-primary" type="button" onClick={() => downloadDialog.current.showModal()}>
-              {downloadLabel}
-            </button>
-          )}
-          <button className="button button-support" type="button" onClick={() => supportDialog.current.showModal()}>
-            <span className="action-icon"><Heart aria-hidden="true" /></span>
-            <span className="support-label">{t.hero.supportLabel}</span>
-          </button>
+          </m.div>
+
+          {/* Centered Hero Headline + Subtitle with In/Out Language Morph */}
+          <AnimatePresence mode="wait">
+            <m.div
+              key={`hero-copy-${lang}`}
+              className="vw-hero-text"
+              initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, filter: 'blur(5px)' }}
+              animate={siteReady ? { opacity: 1, filter: 'blur(0px)' } : undefined}
+              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, filter: 'blur(5px)' }}
+              transition={{ duration: 0.34, ease: EASE_OUT }}
+            >
+              <h1 id="hero-title" className="vw-hero-headline">
+                <span className="vw-sr-only">{t.hero.srTitle}</span>
+                <span className={`vw-line-mask${headlineSettled ? ' is-settled' : ''}`} aria-hidden="true">
+                  <m.span
+                    className="vw-line-inner"
+                    initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, transform: 'translate3d(0, 105%, 0)' }}
+                    animate={siteReady ? { opacity: 1, transform: 'translate3d(0, 0%, 0)' } : undefined}
+                    transition={{ duration: 0.78, delay: 0.08, ease: EASE_OUT }}
+                  >
+                    {t.hero.line1}
+                  </m.span>
+                </span>
+                <span className={`vw-line-mask${headlineSettled ? ' is-settled' : ''}`} aria-hidden="true">
+                  <m.span
+                    className="vw-line-inner"
+                    initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, transform: 'translate3d(0, 105%, 0)' }}
+                    animate={siteReady ? { opacity: 1, transform: 'translate3d(0, 0%, 0)' } : undefined}
+                    transition={{ duration: 0.82, delay: 0.16, ease: EASE_OUT }}
+                  >
+                    {t.hero.line2}
+                  </m.span>
+                </span>
+                <span className={`vw-line-mask is-serif-line${headlineSettled ? ' is-settled' : ''}`} aria-hidden="true">
+                  <m.span
+                    className="vw-line-inner vw-serif-bloom"
+                    initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, transform: 'translate3d(0, 105%, 0)' }}
+                    animate={siteReady ? { opacity: 1, transform: 'translate3d(0, 0%, 0)' } : undefined}
+                    transition={{ duration: 0.88, delay: 0.25, ease: EASE_OUT }}
+                    onAnimationComplete={() => {
+                      if (siteReady) setHeadlineSettled(true);
+                    }}
+                  >
+                    <em>{t.hero.line3Em}</em>
+                  </m.span>
+                </span>
+              </h1>
+
+              <m.p
+                className="vw-hero-subtitle"
+                initial={
+                  prefersReducedMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, transform: 'translate3d(0, 16px, 0)' }
+                }
+                animate={
+                  siteReady
+                    ? { opacity: 1, transform: 'translate3d(0, 0px, 0)' }
+                    : undefined
+                }
+                transition={{ duration: 0.82, delay: 0.34, ease: EASE_OUT }}
+              >
+                {t.hero.desc1}
+                <br className="vw-br-desktop" /> {t.hero.desc2} <em>{t.hero.descEm}</em>
+              </m.p>
+            </m.div>
+          </AnimatePresence>
+
+          {/* Overlapping Video Panels Stage (Recedes subtly behind Mountain Ridge Curtain on scroll) */}
+          <m.div
+            className="vw-video-stage"
+            style={
+              prefersReducedMotion
+                ? undefined
+                : { transform: panelTransform }
+            }
+          >
+            <div className="vw-video-ambient-bloom" aria-hidden="true" />
+
+            {/* Main Dark Video Panel Placeholder */}
+            <m.div
+              ref={mainPanelRef}
+              className="vw-video-panel-main"
+              onPointerMove={e => trackPanelSpotlight(mainPanelRef, e)}
+              initial={
+                prefersReducedMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, transform: 'translate3d(0, 34px, 0) scale(0.965)', filter: 'blur(6px)' }
+              }
+              animate={
+                siteReady
+                  ? { opacity: 1, transform: 'translate3d(0, 0px, 0) scale(1)', filter: 'blur(0px)' }
+                  : undefined
+              }
+              transition={{ duration: 0.92, delay: 0.42, ease: EASE_OUT }}
+            >
+              <div className="vw-panel-specular" aria-hidden="true" />
+              <div className="vw-panel-placeholder-content">
+                <span className="vw-placeholder-tag is-multiline">
+                  {t.hero.mainPanelLines.map(line => (
+                    <span key={line}>{line}</span>
+                  ))}
+                </span>
+              </div>
+            </m.div>
+
+            {/* Secondary Floating Output Video Panel Placeholder (Bottom-Left) */}
+            <m.div
+              className="vw-video-panel-output-wrap"
+              style={prefersReducedMotion ? undefined : { transform: outTransform }}
+            >
+              <m.div
+                ref={outputPanelRef}
+                className="vw-video-panel-output"
+                onPointerMove={e => trackPanelSpotlight(outputPanelRef, e)}
+                initial={
+                  prefersReducedMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, transform: 'translate3d(0, 44px, 0) scale(0.94)', filter: 'blur(6px)' }
+                }
+                animate={
+                  siteReady
+                    ? { opacity: 1, transform: 'translate3d(0, 0px, 0) scale(1)', filter: 'blur(0px)' }
+                    : undefined
+                }
+                transition={{ duration: 0.95, delay: 0.54, ease: EASE_OUT }}
+              >
+                <div className="vw-panel-specular" aria-hidden="true" />
+                <div className="vw-panel-placeholder-content">
+                  <span className="vw-placeholder-tag is-multiline">
+                    {t.hero.outputPanelLines.map(line => (
+                      <span key={line}>{line}</span>
+                    ))}
+                  </span>
+                </div>
+              </m.div>
+            </m.div>
+          </m.div>
         </div>
-      </div>
       </main>
 
-      <Showcase
+      {/* PARALLAX RIDGE CURTAIN + STATEMENT + 6 FEATURE SLOTS + FAQ + DOWNLOAD FOOTER */}
+      <ValleyAndShowcase
+        t={t}
         lang={lang}
         isIdRoute={isIdRoute}
         isCompact={isCompact}
@@ -336,14 +542,26 @@ function LandingPage() {
         onOpenSupport={() => supportDialog.current?.showModal()}
       />
 
-      <ActionDialog dialogRef={supportDialog} id="support" title={t.dialogs.supportTitle} closeLabel={t.dialogs.dismiss} Icon={Heart}>
+      {/* Support Dialog */}
+      <ActionDialog
+        dialogRef={supportDialog}
+        id="support"
+        title={t.dialogs.supportTitle}
+        closeLabel={t.dialogs.dismiss}
+        Icon={Heart}
+      >
         <p>{t.dialogs.supportBody}</p>
         <ul className="support-options">
           {supportOptions.map(({ name, detail, url, Icon }) => (
             <li key={name}>
               <a href={url} target="_blank" rel="noopener noreferrer">
-                <span className="provider-icon"><Icon size={19} aria-hidden="true" /></span>
-                <span><strong>{name}</strong><small>{detail}</small></span>
+                <span className="provider-icon">
+                  <Icon size={19} aria-hidden="true" />
+                </span>
+                <span>
+                  <strong>{name}</strong>
+                  <small>{detail}</small>
+                </span>
               </a>
             </li>
           ))}
@@ -357,11 +575,20 @@ function LandingPage() {
           </a>
         </div>
       </ActionDialog>
+
       {!downloadUrl && (
-        <ActionDialog dialogRef={downloadDialog} id="download" title={t.dialogs.downloadTitle} closeLabel={t.dialogs.dismiss} Icon={MonitorDown}>
+        <ActionDialog
+          dialogRef={downloadDialog}
+          id="download"
+          title={t.dialogs.downloadTitle}
+          closeLabel={t.dialogs.dismiss}
+          Icon={MonitorDown}
+        >
           <p>{t.dialogs.downloadBody}</p>
           <form method="dialog" className="dialog-footer">
-            <button type="submit" className="button button-support">{t.dialogs.close}</button>
+            <button type="submit" className="button button-support">
+              {t.dialogs.close}
+            </button>
           </form>
         </ActionDialog>
       )}

@@ -16,12 +16,50 @@
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 
-/* Lock proportional desktop scaling across all resolutions to the 1366x768 layout (1rem = 16px at 1366px, 22.49px at 1920px) */
-html {
-  font-size: clamp(13.5px, 1.1713vw, 28px);
+:root {
+  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Baskerville Old Face', 'Baskerville', 'Libre Baskerville', Georgia, serif;
+
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  color: rgb(255 255 255 / 93%);
+  background: #05070b;
+  color-scheme: dark;
+
+  --bg-obsidian: #05070b;
+  --bg-valley: #0d131d;
+  --bg-footer: #04060a;
+
+  --text: rgb(255 255 255 / 95%);
+  --text-2: rgb(222 232 246 / 78%);
+  --text-muted: rgb(176 192 216 / 58%);
+
+  --accent: #3b8ef3;
+  --accent-bright: #8cc4ff;
+  --tinted-bg: rgb(59 142 243 / 16%);
+
+  --control-bg: rgb(255 255 255 / 7%);
+  --row-divider: rgb(255 255 255 / 8%);
+
+  --radius-sm: 0.5rem;
+  --radius-card: clamp(0.75rem, 1.2vw, 1rem);
+  --radius-panel: clamp(0.85rem, 1.35vw, 1.15rem);
+  --radius-pill: 999px;
+
+  --vw-grid-w: min(64rem, 90vw);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-html, body {
+html {
+  font-size: clamp(14px, 1.05vw, 20px);
+  scroll-behavior: smooth;
+}
+
+html,
+body {
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -33,225 +71,35 @@ body::-webkit-scrollbar {
   height: 0;
 }
 
-:root {
-  font-family: 'Inter Variable', Inter, system-ui, sans-serif;
-  font-variant-numeric: tabular-nums;
-  color: rgb(255 255 255 / 92%);
-  background: #060910;
-  color-scheme: dark;
-
-  --bg-app: #060910;
-  --bg-deep: #04060b;
-  --bg-surface: rgb(11 17 29 / 72%);
-  --bg-surface-hover: rgb(16 25 43 / 82%);
-  --bg-elev: #111827;
-
-  --text: rgb(255 255 255 / 94%);
-  --text-2: rgb(224 234 248 / 74%);
-  --text-muted: rgb(172 192 220 / 56%);
-
-  --accent: #0091ff;
-  --accent-text: #46b0ff;
-  --accent-hover: #1a9cff;
-  --selection-fill: #0158d2;
-  --tinted-bg: rgb(0 145 255 / 16%);
-
-  --tally-live: #ff4245;
-  --live-text: #ff7a7c;
-  --live-bg: rgb(255 66 69 / 16%);
-
-  --control-bg: rgb(255 255 255 / 7%);
-  --control-bg-hover: rgb(255 255 255 / 13%);
-  --row-divider: rgb(255 255 255 / 7%);
-
-  --radius-sm: 0.375rem;
-  --radius-row: 0.625rem;
-  --radius-group: 0.875rem;
-  --radius-panel: 1.25rem;
-  --radius-pill: 1000px;
-
-  /* Full-Width Fluid Architecture Metrics aligned to 1366px proportion */
-  --vw-gutter: 4.25rem;
-  --vw-container-w: calc(100% - 2 * var(--vw-gutter));
-
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-*, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; background: var(--bg-app); }
-button, a { -webkit-tap-highlight-color: transparent; }
-button { font: inherit; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-
-.vanoworship-page {
-  position: relative;
-  background: var(--bg-app);
-  overflow-x: clip;
+body {
+  margin: 0;
+  background: var(--bg-obsidian);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* ============================================================
-   HERO SECTION (Locked 1366x768 Desktop Proportion + Larger Center-Left Laptop)
-   ============================================================ */
-
-.hero {
-  position: relative;
-  isolation: isolate;
-  z-index: 2;
-  overflow-x: clip;
-  overflow-y: visible;
-  min-height: 100svh;
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: center;
-  padding-block: 3.75rem 5rem;
-  padding-inline: 0;
-  background: var(--bg-app);
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
 }
 
-.hero-bg-wrap {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  overflow: hidden;
-  pointer-events: none;
+button {
+  font: inherit;
 }
 
-.hero-bg-motion {
-  position: absolute;
-  top: -22%;
-  left: -3%;
-  right: -3%;
-  bottom: -2%;
-  will-change: transform;
+:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 4px;
 }
 
-.hero-bg-motion picture {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.hero-bg-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center center;
-}
-
-.hero-bg-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 58%, rgb(6 9 16 / 72%) 88%, #060910 100%);
-}
-
-/* Top-Right ENG / ID Language Switcher */
-.lang-switcher {
-  position: absolute;
-  top: 1.45rem;
-  right: var(--vw-gutter);
-  z-index: 20;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.25rem;
-  border-radius: var(--radius-pill);
-  background: rgb(8 14 26 / 68%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%), 0 0.5rem 1.5rem rgb(0 0 0 / 28%);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 420ms var(--ease-out);
-}
-
-.lang-switcher[data-ready="true"] {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-@supports (backdrop-filter: blur(1px)) {
-  .lang-switcher {
-    backdrop-filter: blur(18px) saturate(1.3);
-  }
-}
-
-.lang-btn {
-  border: 0;
-  border-radius: var(--radius-pill);
-  padding: 0.38rem 0.78rem;
-  background: transparent;
-  color: var(--text-2);
-  font-size: 0.72rem;
-  font-weight: 650;
-  letter-spacing: 0.06em;
-  line-height: 1;
-  cursor: pointer;
-  transition: background-color 180ms ease, color 180ms ease;
-}
-
-.lang-btn:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 2px rgb(6 9 16 / 90%), 0 0 0 3.5px var(--accent);
-}
-
-.lang-btn.is-active {
-  background: var(--accent);
-  color: #fff;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 22%), 0 2px 8px rgb(0 145 255 / 32%);
-}
-
-.hero::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: clamp(5rem, 16vh, 11.5rem);
-  background: linear-gradient(180deg, transparent 0%, rgb(6 9 16 / 86%) 78%, #060910 100%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.hero .hero-rays {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-}
-
-.hero-inner {
-  width: var(--vw-container-w);
-  margin-inline: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.brand, .headline, .description, .actions {
-  position: relative;
-  z-index: 4;
-}
-
-.brand {
-  display: block;
-  width: 5.65rem;
-  height: auto;
-}
-
-.headline {
-  margin: 2.15rem 0 0;
-  max-width: 34rem;
-  font-size: 4.25rem;
-  line-height: 0.98;
-  font-weight: 400;
-  letter-spacing: -0.072em;
-  color: #fff;
-}
-
-.headline-line, .text-animate-line { display: block; }
-.text-animate { white-space: normal; }
-.text-animate-segment { display: inline-block; }
-.text-animate-readable {
+.vw-sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -260,2586 +108,1948 @@ button { font: inherit; }
   white-space: nowrap;
 }
 
-.headline em, .description em { font-weight: 650; }
-.headline em { color: var(--accent-text); }
-.description em { color: #fff; }
-
-.description {
-  margin: 2.15rem 0 0;
-  max-width: 33.5rem;
-  font-size: 1.08rem;
-  line-height: 1.38;
-  letter-spacing: -0.032em;
-  color: var(--text-2);
-  text-wrap: pretty;
+.vanoworship-page {
+  position: relative;
+  min-height: 100dvh;
+  background: var(--bg-obsidian);
+  overflow-x: clip;
 }
 
-.laptop-picture {
-  display: contents;
-}
-
-/* Larger 8K Hero laptop positioned cleanly in center-right (accounting for ~10% left alpha margin) */
-.laptop {
-  display: block;
-  position: absolute;
-  top: max(1%, calc(50% - 25.2vw));
-  left: 27%;
-  z-index: 3;
-  width: 93%;
-  height: auto;
-  pointer-events: none;
-  user-select: none;
-  --delay: 165ms;
-  --enter-x: 90px;
-  --enter-y: 44px;
-  --enter-rotation: 4deg;
-  --enter-scale: 0.96;
-}
-
-.actions {
-  display: inline-grid;
-  grid-template-columns: repeat(2, minmax(11rem, 1fr));
-  gap: 1.05rem;
-  margin-top: 2.85rem;
-  --delay: 220ms;
-}
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.56rem;
-  padding: 0.56rem 0.95rem;
-  min-width: 10.75rem;
-  min-height: 3.1rem;
-  border: 0;
-  border-radius: 0.875rem;
-  font-size: 0.92rem;
-  font-weight: 600;
-  text-decoration: none;
-  line-height: 1.15;
-  text-align: center;
-  cursor: pointer;
-  transition: transform 150ms var(--ease-out), color 150ms ease, background-color 150ms ease;
-}
-
-.button svg { width: 1.0625rem; height: 1.0625rem; flex: none; }
-.actions .button {
-  justify-content: flex-start;
-  gap: 0.6875rem;
-  padding: 0.44rem 0.95rem 0.44rem 0.44rem;
-  min-width: 0;
-  min-height: 3.35rem;
-  border-radius: 0.8125rem;
-  text-align: left;
-}
-
-.button-primary {
-  background: var(--accent);
-  color: #fff;
-}
-
-.button-primary small {
-  display: block;
-  margin-top: 0.125rem;
-  color: rgb(255 255 255 / 80%);
-  font-size: 0.76rem;
-  font-weight: 500;
-}
-
-.action-icon, .dialog-icon, .provider-icon {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 2.375rem;
-  height: 2.375rem;
-  border-radius: 0.5rem;
-}
-
-.action-icon svg, .dialog-icon svg, .provider-icon svg {
-  width: 1.1875rem;
-  height: 1.1875rem;
-}
-
-.button-primary .action-icon {
-  background: rgb(0 0 0 / 20%);
-  color: #fff;
-}
-
-.button-support {
-  min-width: 0;
-  padding-inline: 0.875rem;
-  background: rgb(255 255 255 / 8%);
-  color: var(--text);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 14%), 0 0.5rem 1.25rem rgb(0 0 0 / 22%);
-}
-
-@supports (backdrop-filter: blur(1px)) {
-  .button-support {
-    backdrop-filter: blur(20px) saturate(1.3);
-  }
-}
-
-.button-support .action-icon {
-  background: rgb(255 255 255 / 10%);
-  color: #fff;
-}
-
-.support-label {
-  font-size: 0.92rem;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.25;
-}
-
-.button:active { transform: scale(0.97); }
-
-.enter {
-  --entrance-duration: 2s;
-  animation: enter var(--entrance-duration) ease-out var(--delay, 0ms) both;
-}
-
-.hero:not([data-ready="true"]) .enter,
-.hero:not([data-ready="true"]) .laptop.enter {
-  opacity: 0.001;
-  transform: translate3d(var(--enter-x, 0), var(--enter-y, 20px), 0)
-    rotate(var(--enter-rotation, 0deg)) scale(var(--enter-scale, 1));
-  animation: none;
-}
+/* ============================================================
+   STAGE LOADER
+   ============================================================ */
 
 .stage-loader {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: 120;
   display: grid;
   place-items: center;
-  background: var(--bg-app);
+  background: var(--bg-obsidian);
   pointer-events: auto;
-  transition: opacity 560ms var(--ease-out);
+  transition: opacity 360ms var(--ease-out);
 }
+
 .stage-loader[data-ready="true"] {
   opacity: 0;
   pointer-events: none;
 }
+
 .stage-loader-track {
   width: min(9.5rem, 42vw);
   height: 3px;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 11%);
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 10%);
   overflow: hidden;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 8%);
 }
+
 .stage-loader-fill {
   width: 100%;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #0084ff 0%, #59c0ff 100%);
+  background: linear-gradient(90deg, #5ea7ff 0%, #c8e2ff 100%);
   transform-origin: left center;
-  transform: scaleX(var(--boot-progress, 0.14));
+  transform: scaleX(var(--boot-progress, 0.2));
   transition: transform 280ms var(--ease-out);
 }
 
-.laptop.enter {
-  will-change: transform;
-  animation:
-    enter var(--entrance-duration) ease-out var(--delay) both,
-    laptop-float 4s cubic-bezier(0.37, 0, 0.63, 1) calc(var(--entrance-duration) + var(--delay)) infinite alternate;
+/* ============================================================
+   TOP-RIGHT LANGUAGE SWITCHER + QUICK DOWNLOAD PILL
+   ============================================================ */
+
+.vw-top-controls {
+  position: absolute;
+  top: clamp(1.25rem, 2.5vw, 1.85rem);
+  right: clamp(1.25rem, 3.2vw, 2.5rem);
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 420ms var(--ease-out);
 }
 
-.hero[data-in-view="false"] .laptop.enter {
-  animation-play-state: running, paused;
+.vw-top-controls[data-ready="true"] {
+  opacity: 1;
+  pointer-events: auto;
 }
 
-@keyframes laptop-float {
-  from { transform: translate3d(0, 0, 0) rotate(0deg); }
-  to { transform: translate3d(3px, -20px, 0) rotate(-0.6deg); }
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.22rem;
+  border-radius: var(--radius-pill);
+  background: rgb(8 13 22 / 56%);
+  border: 1px solid rgb(255 255 255 / 10%);
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 32%);
+  transition: border-color 200ms ease;
 }
 
-@keyframes enter {
-  from {
-    opacity: 0;
-    transform: translate(var(--enter-x, 0), var(--enter-y, 20px))
-      rotate(var(--enter-rotation, 0deg)) scale(var(--enter-scale, 1));
+@supports (backdrop-filter: blur(1px)) {
+  .lang-switcher {
+    backdrop-filter: blur(16px) saturate(1.25);
   }
-  to { opacity: 1; transform: none; }
+}
+
+.vw-top-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  padding: 0.5rem 0.92rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, #ffffff 0%, #dceafc 100%);
+  color: #070b12;
+  font-size: 0.74rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 45%),
+    0 0.55rem 1.65rem rgb(138 188 255 / 24%);
+  transition:
+    transform 160ms var(--ease-out),
+    box-shadow 200ms ease;
+}
+
+.vw-top-download:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vw-top-download:hover {
+    transform: translate3d(0, -1px, 0);
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 70%),
+      0 0.75rem 2rem rgb(156 202 255 / 38%);
+  }
+}
+
+.lang-btn {
+  border: 0;
+  border-radius: var(--radius-pill);
+  padding: 0.36rem 0.72rem;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, transform 140ms var(--ease-out);
+}
+
+.lang-btn:active {
+  transform: scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lang-btn:hover:not(.is-active) {
+    color: #fff;
+  }
+}
+
+.lang-btn.is-active {
+  background: rgb(255 255 255 / 14%);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 18%);
 }
 
 /* ============================================================
-   ACTION DIALOGS (Clean Translucent Slate Surface)
+   SHARED CINEMATIC BLOOM & SERIF TYPOGRAPHY
+   ============================================================ */
+
+.vw-serif-bloom,
+.vw-serif-bloom em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: #ffffff;
+  text-shadow:
+    0 0 24px rgb(196 222 255 / 34%),
+    0 0 58px rgb(128 178 248 / 20%);
+}
+
+.vw-placeholder-tag {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  font-family: var(--font-sans);
+  font-size: clamp(0.76rem, 1.05vw, 0.96rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  text-align: center;
+  color: rgb(255 255 255 / 72%);
+  user-select: none;
+}
+
+/* ============================================================
+   HERO SECTION (GENEROUS ARCHITECTURAL SPACING + ATMOSPHERE)
+   ============================================================ */
+
+.vw-hero {
+  position: relative;
+  isolation: isolate;
+  z-index: 2;
+  overflow-x: clip;
+  overflow-y: visible;
+  padding: clamp(3rem, 5.4vw, 4.75rem) 0 clamp(6.5rem, 10.5vw, 9.5rem);
+  background: var(--bg-obsidian);
+}
+
+.vw-hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.vw-hero-bg-motion {
+  position: absolute;
+  top: -8%;
+  left: -4%;
+  width: 124%;
+  height: 94%;
+  will-change: transform;
+}
+
+.vw-hero-bg-motion picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.vw-hero-bg-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+
+.vw-hero-beam-bloom {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 38% 58% at 78% 28%,
+    rgb(186 218 255 / 22%) 0%,
+    rgb(120 168 238 / 8%) 48%,
+    transparent 78%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* Soft horizon glow placed strictly behind the Video Panel & rising ridge (zero clipped box in front) */
+.vw-hero-horizon-glow {
+  position: absolute;
+  left: -12%;
+  right: -12%;
+  bottom: -6%;
+  height: 55%;
+  background: radial-gradient(
+    ellipse 62% 56% at 58% 68%,
+    rgb(112 162 232 / 22%) 0%,
+    rgb(58 98 164 / 10%) 48%,
+    transparent 76%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.vw-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(4 10 22 / 26%) 0%,
+    transparent 38%,
+    rgb(5 7 11 / 46%) 74%,
+    #05070b 97%
+  );
+}
+
+.vw-hero > .vw-hero-rays {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 98%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 98%);
+}
+
+.vw-hero-content {
+  position: relative;
+  z-index: 3;
+  width: var(--vw-grid-w);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.vw-hero-brand {
+  margin-bottom: clamp(1.9rem, 3.4vw, 2.85rem);
+}
+
+.vw-brand-logo {
+  display: block;
+  width: auto;
+  height: clamp(2rem, 3vw, 2.55rem);
+  filter: drop-shadow(0 4px 16px rgb(4 10 22 / 68%)) drop-shadow(0 0 18px rgb(180 212 255 / 24%));
+  transition: transform 240ms var(--ease-out), filter 240ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vw-brand-logo:hover {
+    transform: scale(1.03);
+    filter: drop-shadow(0 0 28px rgb(200 226 255 / 42%));
+  }
+}
+
+.vw-hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.vw-hero-headline {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(2.45rem, 4.9vw, 4.3rem);
+  font-weight: 600;
+  line-height: 1.03;
+  letter-spacing: -0.042em;
+  color: #ffffff;
+  text-shadow:
+    0 2px 10px rgb(3 8 18 / 30%),
+    0 12px 30px rgb(3 8 18 / 26%),
+    0 26px 60px rgb(3 8 18 / 22%);
+}
+
+.vw-hero-headline .vw-serif-bloom,
+.vw-hero-headline .vw-serif-bloom em {
+  text-shadow:
+    0 2px 10px rgb(3 8 18 / 34%),
+    0 12px 30px rgb(3 8 18 / 28%),
+    0 26px 60px rgb(3 8 18 / 22%),
+    0 0 26px rgb(196 222 255 / 32%),
+    0 0 58px rgb(128 178 248 / 18%);
+}
+
+.vw-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.vw-line-mask.is-settled {
+  overflow: visible;
+}
+
+.vw-line-mask.is-serif-line {
+  padding-inline: 0.16em;
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+}
+
+.vw-line-inner {
+  display: block;
+  will-change: transform, opacity;
+}
+
+.vw-hero-headline .is-serif-line em {
+  font-size: 1.07em;
+  letter-spacing: -0.015em;
+}
+
+.vw-hero-subtitle {
+  margin: clamp(1.45rem, 2.75vw, 2.2rem) 0 0;
+  max-width: 41rem;
+  font-size: clamp(0.86rem, 1.04vw, 0.98rem);
+  line-height: 1.54;
+  letter-spacing: -0.012em;
+  color: rgb(232 240 250 / 84%);
+  text-shadow: 0 2px 14px rgb(0 0 0 / 45%);
+  text-wrap: pretty;
+}
+
+.vw-hero-subtitle em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.07em;
+  color: #ffffff;
+}
+
+/* ============================================================
+   OVERLAPPING VIDEO PANELS STAGE
+   ============================================================ */
+
+.vw-video-stage {
+  position: relative;
+  width: 100%;
+  margin-top: clamp(2.7rem, 4.9vw, 4.1rem);
+  z-index: 4;
+  will-change: transform;
+}
+
+.vw-video-ambient-bloom {
+  position: absolute;
+  inset: -6% -5% -8%;
+  background: radial-gradient(
+    ellipse 70% 56% at 50% 42%,
+    rgb(138 184 246 / 16%) 0%,
+    rgb(80 130 212 / 6%) 52%,
+    transparent 78%
+  );
+  filter: blur(32px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.vw-video-panel-main {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  aspect-ratio: 16 / 9.15;
+  border-radius: var(--radius-panel);
+  background: linear-gradient(180deg, #060709 0%, #030406 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 11%),
+    0 0 0 1px rgb(255 255 255 / 7%),
+    0 2.5rem 6rem rgb(0 0 0 / 74%);
+  overflow: hidden;
+  transition: transform 280ms var(--ease-out), box-shadow 280ms ease;
+}
+
+.vw-video-panel-output-wrap {
+  position: absolute;
+  left: 4.5%;
+  bottom: -9.5%;
+  width: 42%;
+  z-index: 5;
+  will-change: transform;
+}
+
+.vw-video-panel-output {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: clamp(0.7rem, 1.1vw, 0.95rem);
+  background: linear-gradient(180deg, #4b4d51 0%, #3d3f43 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 20%),
+    0 0 0 1px rgb(255 255 255 / 9%),
+    0 1.85rem 4.25rem rgb(0 0 0 / 76%);
+  overflow: hidden;
+  transition: transform 260ms var(--ease-out), box-shadow 260ms ease;
+}
+
+.vw-panel-specular {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    28rem circle at var(--mx, 50%) var(--my, 50%),
+    rgb(198 224 255 / 12%) 0%,
+    rgb(142 188 248 / 4%) 36%,
+    transparent 68%
+  );
+  transition: opacity 280ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vw-video-panel-main:hover {
+    transform: translate3d(0, -2px, 0);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 16%),
+      0 0 0 1px rgb(168 206 255 / 16%),
+      0 2.75rem 6.5rem rgb(0 0 0 / 80%),
+      0 0 3.5rem rgb(138 184 246 / 10%);
+  }
+
+  .vw-video-panel-output:hover {
+    transform: translate3d(0, -4px, 0);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 26%),
+      0 0 0 1px rgb(255 255 255 / 16%),
+      0 2.25rem 4.75rem rgb(0 0 0 / 82%),
+      0 0 2.5rem rgb(168 206 255 / 10%);
+  }
+
+  .vw-video-panel-main:hover .vw-panel-specular,
+  .vw-video-panel-output:hover .vw-panel-specular {
+    opacity: 1;
+  }
+}
+
+.vw-panel-placeholder-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 1.5rem;
+  display: grid;
+  place-items: center;
+}
+
+/* ============================================================
+   UNIFIED SEAMLESS PARALLAX RIDGE CURTAIN + VALLEY
+   ============================================================ */
+
+.vw-valley-curtain {
+  position: relative;
+  z-index: 6;
+  overflow-x: clip;
+  margin-top: clamp(-50rem, -43.5vw, -16rem);
+  margin-bottom: 0;
+  pointer-events: none;
+}
+
+.vw-valley-shift {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    transparent 68vw,
+    rgb(7 11 19 / 58%) 112vw,
+    #060911 142vw,
+    #05070b 172vw,
+    #05070b 100%
+  );
+  will-change: transform;
+  pointer-events: none;
+}
+
+.vw-valley-shift > * {
+  pointer-events: auto;
+}
+
+.vw-ridge-cap {
+  position: relative;
+  width: 104%;
+  margin-left: -2%;
+  z-index: 2;
+  will-change: transform;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    #000 0%,
+    #000 72%,
+    rgb(0 0 0 / 56%) 82%,
+    transparent 93%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    #000 0%,
+    #000 72%,
+    rgb(0 0 0 / 56%) 82%,
+    transparent 93%
+  );
+}
+
+/* Soft bloom behind upper/mid ridges only — no hard lower container glow */
+.vw-ridge-aura {
+  position: absolute;
+  top: 14%;
+  left: -28vw;
+  right: -28vw;
+  height: 58%;
+  background:
+    radial-gradient(ellipse 46% 30% at 78% 28%, rgb(146 192 252 / 14%) 0%, transparent 68%),
+    radial-gradient(ellipse 48% 28% at 32% 36%, rgb(110 158 226 / 10%) 0%, transparent 66%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.vw-ridge-img {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Stacking-neutral valley body so .vw-sanctuary-backdrop (z-1) passes cleanly BEHIND .vw-ridge-cap (z-2) */
+.vw-valley-body {
+  position: relative;
+  z-index: auto;
+  background: transparent;
+  padding-bottom: 0;
+}
+
+.vw-valley-glow {
+  position: absolute;
+  top: clamp(-36rem, -38vw, -12rem);
+  left: 50%;
+  width: min(74rem, 110vw);
+  height: 36rem;
+  z-index: 1;
+  transform: translate3d(-50%, 0, 0);
+  background: radial-gradient(
+    ellipse 64% 52% at 48% 58%,
+    rgb(86 132 198 / 12%) 0%,
+    rgb(28 42 68 / 5%) 52%,
+    transparent 76%
+  );
+  filter: blur(44px);
+  pointer-events: none;
+}
+
+/* ============================================================
+   STATEMENT + SPEC STRIP OVER THE DIAGONAL BASALT FACE
+   ============================================================ */
+
+.vw-statement-band {
+  position: relative;
+  z-index: 5;
+  margin-top: clamp(-108rem, -105.5vw, -30.5rem);
+  padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(6.5rem, 11vw, 11.5rem);
+  will-change: transform;
+}
+
+.vw-statement-inner {
+  width: min(54rem, 90vw);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.vw-statement-copy {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(1.55rem, 3.05vw, 2.7rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.036em;
+  color: rgb(246 250 255 / 96%);
+  text-shadow: 0 2px 22px rgb(4 6 12 / 78%);
+  text-wrap: balance;
+}
+
+.vw-scrub-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.vw-scrub-char {
+  display: inline-block;
+  will-change: opacity;
+}
+
+.vw-scrub-accent {
+  position: relative;
+  display: inline;
+  text-shadow: none;
+}
+
+.vw-scrub-accent-glow {
+  position: absolute;
+  inset: -0.25em -0.35em;
+  background: radial-gradient(
+    ellipse 70% 60% at 50% 55%,
+    rgb(168 208 255 / 24%) 0%,
+    transparent 72%
+  );
+  filter: blur(18px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.vw-statement-copy em {
+  font-size: 1.07em;
+  letter-spacing: -0.015em;
+}
+
+.vw-spec-strip {
+  list-style: none;
+  margin: clamp(1.65rem, 3.2vw, 2.45rem) auto 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem clamp(0.85rem, 2.1vw, 1.55rem);
+}
+
+.vw-spec-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  font-size: clamp(0.72rem, 0.88vw, 0.8rem);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: rgb(224 234 250 / 92%);
+  text-shadow: 0 1px 14px rgb(4 6 12 / 86%);
+}
+
+.vw-spec-icon {
+  display: inline-flex;
+  align-items: center;
+  color: rgb(164 198 244 / 92%);
+  flex: none;
+  will-change: opacity;
+}
+
+/* ============================================================
+   POST-RIDGE SANCTUARY STAGE + 6 FEATURE CARDS (3x2 MASTER GRID)
+   ============================================================ */
+
+.vw-post-ridge-stage {
+  position: relative;
+  z-index: auto;
+}
+
+.vw-features-band {
+  position: relative;
+  z-index: 5;
+  padding: clamp(1.8rem, 3.6vw, 2.9rem) 0 clamp(2.8rem, 5vw, 4.2rem);
+}
+
+.vw-sanctuary-backdrop {
+  position: absolute;
+  inset: clamp(-34rem, -36vw, -9rem) 0 0;
+  z-index: 1;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.vw-sanctuary-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: clip;
+}
+
+.vw-sanctuary-top-fade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: clamp(20rem, 38vw, 38rem);
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgb(5 7 11 / 88%) 0%,
+    rgb(5 7 11 / 62%) 36%,
+    rgb(5 7 11 / 22%) 72%,
+    transparent 100%
+  );
+}
+
+.vw-sanctuary-motion {
+  position: absolute;
+  inset: -6% 0;
+  width: 100%;
+  height: 112%;
+  transform-origin: 50% 42%;
+  will-change: transform;
+}
+
+.vw-sanctuary-motion picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.vw-sanctuary-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 44%;
+  opacity: 0.9;
+}
+
+.vw-sanctuary-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 84% 78% at 50% 45%, rgb(5 7 11 / 6%) 32%, rgb(5 7 11 / 74%) 100%),
+    linear-gradient(
+      180deg,
+      rgb(5 7 11 / 34%) 0%,
+      rgb(5 7 11 / 14%) 40%,
+      rgb(5 7 11 / 46%) 78%,
+      rgb(4 6 10 / 74%) 100%
+    );
+}
+
+.vw-features-grid {
+  position: relative;
+  z-index: 2;
+  width: var(--vw-grid-w);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.95rem, 1.65vw, 1.3rem);
+  align-items: stretch;
+}
+
+.vw-bloom-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.9rem;
+  background: linear-gradient(170deg, rgb(25 28 34 / 90%) 0%, rgb(17 19 24 / 92%) 100%);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 9%),
+    0 0 0 1px rgb(255 255 255 / 7%),
+    0 1.4rem 3.2rem rgb(0 0 0 / 54%);
+  transition: transform 240ms var(--ease-out), box-shadow 240ms ease;
+}
+
+.vw-feature-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.vw-feature-slot-rim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 1;
+  background: radial-gradient(
+    22rem circle at var(--mx, 50%) var(--my, 50%),
+    rgb(186 218 255 / 15%) 0%,
+    rgb(122 174 242 / 5%) 42%,
+    transparent 72%
+  );
+  transition: opacity 260ms ease;
+}
+
+.vw-feature-copy {
+  position: relative;
+  z-index: 2;
+  padding: clamp(1.1rem, 1.65vw, 1.35rem) clamp(1.05rem, 1.55vw, 1.3rem) clamp(0.95rem, 1.45vw, 1.2rem);
+}
+
+.vw-feature-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(1.02rem, 1.24vw, 1.18rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.026em;
+  color: #ffffff;
+}
+
+.vw-feature-desc {
+  margin: 0.55rem 0 0;
+  font-size: clamp(0.75rem, 0.85vw, 0.82rem);
+  line-height: 1.5;
+  color: rgb(198 208 224 / 76%);
+}
+
+.vw-feature-media {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-top: 1px solid rgb(255 255 255 / 7%);
+  background: linear-gradient(180deg, #16181e 0%, #0e1015 100%);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: pan-y;
+}
+
+.vw-feature-media.is-zoomable {
+  cursor: zoom-in;
+}
+
+.vw-feature-media.is-zoomable:focus-visible {
+  outline: 2px solid rgb(164 202 252 / 78%);
+  outline-offset: -2px;
+}
+
+.vw-feature-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  transform: scale(1);
+  transition: transform 320ms var(--ease-out);
+  will-change: transform;
+}
+
+.vw-feature-media.is-zoomable:active .vw-feature-img {
+  transform: scale(0.985);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vw-feature-card:hover .vw-feature-img {
+    transform: scale(1.022);
+  }
+}
+
+/* Hover & Touch-Hold Feature Screenshot Zoom Lightbox */
+
+.vw-lightbox-root {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+}
+
+.vw-lightbox-root.is-peek,
+.vw-lightbox-root.is-peek .vw-lightbox-backdrop,
+.vw-lightbox-root.is-peek .vw-lightbox-stage,
+.vw-lightbox-root.is-peek .vw-lightbox-figure {
+  pointer-events: none;
+}
+
+.vw-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgb(5 7 12 / 72%);
+  backdrop-filter: blur(18px) saturate(1.15);
+}
+
+.vw-lightbox-stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(0.75rem, 3.8vw, 2.5rem);
+}
+
+.vw-lightbox-figure {
+  margin: 0;
+  width: min(96vw, 64rem, calc(78vh * 16 / 9));
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform, opacity;
+}
+
+.vw-lightbox-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: clamp(0.85rem, 1.4vw, 1.25rem);
+  overflow: hidden;
+  background: #0d1016;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 18%),
+    0 28px 72px -12px rgb(0 0 0 / 88%),
+    0 10px 28px -6px rgb(0 0 0 / 62%);
+}
+
+.vw-lightbox-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.vw-lightbox-close {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(14 17 24 / 72%);
+  backdrop-filter: blur(10px);
+  color: rgb(255 255 255 / 92%);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 16%);
+  transition: transform 150ms var(--ease-out), background-color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vw-lightbox-close:hover {
+    background: rgb(28 33 44 / 92%);
+  }
+}
+
+.vw-lightbox-close:active {
+  transform: scale(0.94);
+}
+
+.vw-lightbox-caption {
+  margin-top: 0.8rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  background: rgb(16 19 26 / 74%);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 9%), 0 10px 26px rgb(0 0 0 / 42%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: min(90vw, 42rem);
+  font-size: 0.8rem;
+  color: rgb(238 242 248 / 92%);
+}
+
+.vw-lightbox-caption strong {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.vw-lightbox-caption span {
+  color: rgb(186 198 216 / 74%);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vw-feature-card:hover {
+    transform: translate3d(0, -4px, 0);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 16%),
+      0 0 0 1px rgb(164 202 252 / 20%),
+      0 2rem 4rem rgb(0 0 0 / 64%),
+      0 0 2.5rem rgb(138 184 246 / 11%);
+  }
+
+  .vw-feature-card:hover .vw-feature-slot-rim {
+    opacity: 1;
+  }
+}
+
+.vw-feature-card:active {
+  transform: scale(0.988);
+}
+
+/* ============================================================
+   2-COLUMN SPLIT HEADER + 2-COLUMN FAQ CARDS (REFERENCE LAYOUT)
+   ============================================================ */
+
+.vw-faq-band {
+  position: relative;
+  z-index: 5;
+  width: var(--vw-grid-w);
+  margin-inline: auto;
+  padding: clamp(2rem, 4vw, 3.2rem) 0 clamp(2.2rem, 3.8vw, 3.2rem);
+}
+
+.vw-faq-head {
+  margin-bottom: clamp(2.4rem, 4.5vw, 3.5rem);
+}
+
+.vw-faq-head-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 1.25rem clamp(2rem, 5vw, 5rem);
+  align-items: start;
+  text-align: left;
+}
+
+.vw-faq-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 3.65vw, 3.05rem);
+  font-weight: 600;
+  line-height: 1.07;
+  letter-spacing: -0.038em;
+  color: #ffffff;
+}
+
+.vw-faq-title em {
+  font-size: 1.07em;
+  letter-spacing: -0.015em;
+}
+
+.vw-faq-lead {
+  margin: 0.35rem 0 0;
+  max-width: 24rem;
+  font-size: clamp(0.88rem, 0.98vw, 0.96rem);
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+.vw-faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.2rem;
+  align-items: start;
+}
+
+.vw-faq-col {
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+}
+
+.vw-faq-item {
+  border-radius: 0.72rem;
+  background: linear-gradient(180deg, rgb(32 36 44 / 88%) 0%, rgb(22 25 32 / 92%) 100%);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgb(255 255 255 / 7%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 9%),
+    0 0.75rem 2rem rgb(0 0 0 / 32%);
+  overflow: hidden;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 240ms ease,
+    transform 180ms var(--ease-out);
+}
+
+.vw-faq-item.is-open {
+  background: linear-gradient(180deg, #212a38 0%, #151b26 100%);
+  border-color: rgb(158 198 250 / 26%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 12%),
+    0 1.25rem 3rem rgb(0 0 0 / 48%),
+    0 0 2.25rem rgb(118 168 238 / 10%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vw-faq-item:hover:not(.is-open) {
+    border-color: rgb(255 255 255 / 14%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 13%),
+      0 1rem 2.4rem rgb(0 0 0 / 42%);
+    transform: translate3d(0, -1px, 0);
+  }
+
+  .vw-faq-item:hover:not(.is-open) .vw-faq-arrow {
+    transform: translate3d(3px, 0, 0);
+    color: #ffffff;
+  }
+}
+
+.vw-faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1rem, 1.8vw, 1.25rem) clamp(1.15rem, 2vw, 1.5rem);
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out);
+}
+
+.vw-faq-trigger:active {
+  transform: scale(0.992);
+}
+
+.vw-faq-trigger:focus-visible {
+  outline-offset: -3px;
+}
+
+.vw-faq-question {
+  font-size: clamp(0.88rem, 1.02vw, 0.96rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.012em;
+  color: rgb(246 250 255 / 94%);
+}
+
+.vw-faq-arrow {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgb(220 232 248 / 78%);
+  transition:
+    transform 240ms var(--ease-out),
+    color 180ms ease;
+}
+
+.vw-faq-item.is-open .vw-faq-arrow {
+  transform: rotate(90deg);
+  color: #ffffff;
+}
+
+.vw-faq-panel {
+  overflow: hidden;
+}
+
+.vw-faq-answer {
+  margin: 0;
+  padding: 0 clamp(1.15rem, 2vw, 1.5rem) clamp(1.1rem, 1.9vw, 1.35rem);
+  font-size: clamp(0.84rem, 0.92vw, 0.9rem);
+  line-height: 1.62;
+  color: var(--text-2);
+}
+
+/* ============================================================
+   COMPACT CINEMATIC CLOSING CTA + GIANT VanoWorship WORDMARK
+   ============================================================ */
+
+.vw-download-footer {
+  position: relative;
+  z-index: 5;
+  width: var(--vw-grid-w);
+  margin-inline: auto;
+  padding-top: clamp(1rem, 2.4vw, 1.85rem);
+  padding-bottom: 0;
+}
+
+.vw-footer-bloom {
+  position: absolute;
+  top: -2rem;
+  left: 50%;
+  width: min(56rem, 96vw);
+  height: 18rem;
+  transform: translate3d(-50%, 0, 0);
+  background:
+    radial-gradient(ellipse 62% 56% at 50% 48%, rgb(120 172 242 / 20%) 0%, rgb(66 116 198 / 8%) 48%, transparent 74%);
+  filter: blur(36px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.vw-footer-cta-box {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+  padding: clamp(1.75rem, 3.4vw, 2.5rem) clamp(1.4rem, 3.2vw, 2.4rem);
+  border-radius: var(--radius-panel);
+  background:
+    radial-gradient(ellipse 64% 58% at 22% 0%, rgb(138 186 248 / 12%) 0%, transparent 72%),
+    linear-gradient(180deg, rgb(18 27 41 / 74%) 0%, rgb(9 13 21 / 90%) 100%);
+  border: 1px solid rgb(255 255 255 / 9%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 14%),
+    0 2rem 4.5rem rgb(0 0 0 / 60%);
+  text-align: left;
+  overflow: hidden;
+}
+
+.vw-footer-copy {
+  flex: 1 1 20rem;
+}
+
+.vw-footer-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.036em;
+  color: #ffffff;
+}
+
+.vw-footer-title em {
+  display: inline-block;
+  font-size: 1.07em;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+.vw-footer-lead {
+  margin: 0.6rem 0 0;
+  max-width: 30rem;
+  font-size: clamp(0.84rem, 0.96vw, 0.92rem);
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.vw-footer-cta-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.65rem;
+}
+
+.vw-footer-actions {
+  margin-top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.vw-btn-download {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 3.5rem;
+  padding: 0.55rem 1.45rem 0.55rem 0.65rem;
+  border: 0;
+  border-radius: 0.9rem;
+  background: linear-gradient(180deg, #ffffff 0%, #dceafc 100%);
+  color: #070b12;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 45%),
+    0 0.85rem 2.4rem rgb(138 188 255 / 26%),
+    0 0 3.2rem rgb(146 196 255 / 18%);
+  transition:
+    transform 160ms var(--ease-out),
+    box-shadow 220ms ease;
+}
+
+.vw-btn-bloom {
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  background: radial-gradient(circle at 50% 50%, rgb(172 212 255 / 38%), transparent 70%);
+  filter: blur(12px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+
+.vw-btn-icon {
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 0.62rem;
+  background: rgb(7 11 18 / 9%);
+  color: #070b12;
+  flex: none;
+}
+
+.vw-btn-label {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.vw-btn-label strong {
+  font-size: 0.94rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+.vw-btn-label small {
+  margin-top: 0.14rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: rgb(7 11 18 / 68%);
+}
+
+.vw-btn-download:active,
+.vw-btn-support:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vw-btn-download:hover {
+    transform: translate3d(0, -2px, 0);
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 65%),
+      0 1.1rem 2.8rem rgb(146 196 255 / 38%),
+      0 0 4.2rem rgb(164 208 255 / 28%);
+  }
+
+  .vw-btn-download:hover .vw-btn-bloom {
+    opacity: 1;
+  }
+}
+
+.vw-btn-support {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 3.5rem;
+  padding: 0.7rem 1.3rem;
+  border-radius: 0.9rem;
+  border: 1px solid rgb(255 255 255 / 12%);
+  background: rgb(255 255 255 / 6%);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 550;
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vw-btn-support:hover {
+    background: rgb(255 255 255 / 10%);
+    border-color: rgb(255 255 255 / 22%);
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+.vw-footer-meta {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  letter-spacing: 0.01em;
+}
+
+.vw-footer-bar {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(1.35rem, 2.8vw, 1.95rem);
+  padding-top: 1.15rem;
+  border-top: 1px solid rgb(255 255 255 / 7%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.5rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.vw-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.vw-footer-logo {
+  display: block;
+  width: auto;
+  height: 1.4rem;
+  opacity: 0.9;
+}
+
+.vw-footer-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.35rem;
+  flex-wrap: wrap;
+}
+
+.vw-footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--text-2);
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vw-footer-link:hover {
+    color: #ffffff;
+  }
+}
+
+.vw-footer-wordmark-stage {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-top: clamp(1.5rem, 3vw, 2.3rem);
+  padding-bottom: clamp(2.2rem, 4.2vw, 3.4rem);
+  overflow: hidden;
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.vw-footer-wordmark {
+  position: relative;
+  z-index: 1;
+  display: block;
+  font-family: var(--font-sans);
+  font-size: clamp(3.4rem, 13.8vw, 12.6rem);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.052em;
+  white-space: nowrap;
+  padding-bottom: 0.14em;
+  margin-bottom: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 38%) 0%,
+    rgb(172 208 255 / 22%) 52%,
+    rgb(110 148 210 / 4%) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.vw-footer-wordmark em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.05em;
+  letter-spacing: -0.02em;
+  margin-left: 0.03em;
+}
+
+/* ============================================================
+   ACTION DIALOGS
    ============================================================ */
 
 .action-dialog {
   width: min(27.5rem, calc(100% - 2rem));
   max-height: calc(100% - 2rem);
   padding: 0;
-  border: 0;
-  border-radius: var(--radius-panel);
-  background: #0e1420;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 1.15rem;
+  background: #0d131f;
   color: var(--text);
-  box-shadow: 0 1.75rem 4.5rem rgb(0 0 0 / 62%), inset 0 1px 0 rgb(255 255 255 / 12%);
+  box-shadow: 0 2rem 5rem rgb(0 0 0 / 70%), inset 0 1px 0 rgb(255 255 255 / 12%);
   opacity: 0;
-  transform: translateY(10px) scale(0.98);
-  transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out),
-    display 200ms allow-discrete, overlay 200ms allow-discrete;
+  transform: translateY(10px) scale(0.97);
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 220ms var(--ease-out),
+    display 220ms allow-discrete,
+    overlay 220ms allow-discrete;
 }
 
-.action-dialog[open] { opacity: 1; transform: translateY(0) scale(1); }
+.action-dialog[open] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
 .action-dialog::backdrop {
   background: rgb(0 0 0 / 0%);
-  transition: background-color 200ms var(--ease-out), display 200ms allow-discrete,
-    overlay 200ms allow-discrete;
+  transition:
+    background-color 220ms var(--ease-out),
+    display 220ms allow-discrete,
+    overlay 220ms allow-discrete;
 }
-.action-dialog[open]::backdrop { background: rgb(4 8 16 / 68%); backdrop-filter: blur(8px); }
+
+.action-dialog[open]::backdrop {
+  background: rgb(4 7 14 / 72%);
+  backdrop-filter: blur(10px);
+}
 
 @starting-style {
-  .action-dialog[open] { opacity: 0; transform: translateY(10px) scale(0.98); }
-  .action-dialog[open]::backdrop { background: rgb(0 0 0 / 0%); }
+  .action-dialog[open] {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  .action-dialog[open]::backdrop {
+    background: rgb(0 0 0 / 0%);
+  }
 }
 
-.dialog-panel { position: relative; padding: 1.75rem; }
-.dialog-icon { width: 2.75rem; height: 2.75rem; margin-bottom: 1rem; background: var(--tinted-bg); color: var(--accent-text); }
-.dialog-panel h2 { margin: 0 0 0.5rem; font-size: 1.45rem; line-height: 1.15; letter-spacing: -0.04em; color: #fff; }
-.dialog-panel p { margin: 0; color: var(--text-2); line-height: 1.5; }
-.dialog-footer { display: flex; justify-content: flex-end; margin-top: 1.375rem; }
-.dialog-footer .button { border: 0; background: var(--control-bg); color: var(--text); }
-.dialog-close { position: absolute; top: 1rem; right: 1rem; }
+.dialog-panel {
+  position: relative;
+  padding: 1.75rem;
+}
+
+.dialog-icon,
+.provider-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.65rem;
+  background: var(--tinted-bg);
+  color: var(--accent-bright);
+}
+
+.dialog-icon {
+  margin-bottom: 1rem;
+}
+
+.dialog-panel h2 {
+  margin: 0 0 0.45rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.dialog-panel p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+
+.dialog-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+
 .dialog-close button {
   display: grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.2rem;
+  height: 2.2rem;
   border: 0;
   border-radius: var(--radius-pill);
   background: var(--control-bg);
   color: var(--text-2);
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, transform 140ms var(--ease-out);
+}
+
+.dialog-close button:active {
+  transform: scale(0.93);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dialog-close button:hover {
+    background: rgb(255 255 255 / 14%);
+    color: #fff;
+  }
+}
+
+.dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.35rem;
+}
+
+.dialog-footer .button {
+  padding: 0.6rem 1.15rem;
+  border: 0;
+  border-radius: 0.65rem;
+  background: var(--control-bg);
+  color: var(--text);
   cursor: pointer;
 }
 
 .support-options {
   list-style: none;
   padding: 0;
-  margin: 1.375rem 0 0;
-  border-radius: var(--radius-group);
+  margin: 1.35rem 0 0;
+  border-radius: 0.85rem;
   background: rgb(255 255 255 / 4%);
+  border: 1px solid rgb(255 255 255 / 7%);
   overflow: hidden;
 }
-.support-options li + li { border-top: 1px solid var(--row-divider); }
+
+.support-options li + li {
+  border-top: 1px solid var(--row-divider);
+}
+
 .support-options a {
   display: flex;
   align-items: center;
-  gap: 0.8125rem;
-  padding: 0.75rem 0.875rem;
+  gap: 0.85rem;
+  padding: 0.8rem 0.9rem;
   color: var(--text);
   text-decoration: none;
-  transition: background-color 140ms ease;
+  transition: background-color 160ms ease;
 }
-.provider-icon { background: var(--tinted-bg); color: var(--accent-text); }
-.support-options a:focus-visible { outline-offset: -2px; }
-.support-socials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.75rem; }
+
+@media (hover: hover) and (pointer: fine) {
+  .support-options a:hover {
+    background: rgb(255 255 255 / 6%);
+  }
+}
+
+.support-options strong {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.support-options small {
+  display: block;
+  margin-top: 0.12rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.support-socials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-top: 0.8rem;
+}
+
 .support-socials a {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  min-height: 2.625rem;
-  padding: 0.375rem;
-  border-radius: var(--radius-row);
+  gap: 0.45rem;
+  min-height: 2.6rem;
+  border-radius: 0.7rem;
   background: var(--control-bg);
   color: var(--text);
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-.support-options small { display: block; color: var(--text-muted); margin-top: 0.125rem; font-size: 0.84rem; }
-
-/* ============================================================
-   FULL-WIDTH SHOWCASE ARCHITECTURE + SHADER + 3D STAGE (1366px PROPORTION)
-   ============================================================ */
-
-.vw-showcase {
-  position: relative;
-  isolation: isolate;
-  z-index: 1;
-  background: var(--bg-app);
-  padding: 6.75rem 0 4.25rem;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 7rem;
-}
-
-/* Sticky Full-Viewport Topography Terrain Backdrop (Fixed 100vh prevents WebGL resize flicker) */
-.vw-topography-wrap {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.vw-topography-sticky {
-  position: sticky;
-  top: 0;
-  width: 100%;
-  height: 100vh;
-  height: 100lvh;
-  overflow: hidden;
-}
-
-.vw-topography-fade {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 74% 68% at 50% 54%, rgb(6 9 16 / 28%) 0%, transparent 100%),
-    linear-gradient(180deg, #060910 0%, rgb(6 9 16 / 26%) 18%, rgb(6 9 16 / 16%) 82%, #060910 100%);
-}
-
-.vw-container {
-  position: relative;
-  z-index: 1;
-  width: var(--vw-container-w);
-  min-width: 0;
-  margin-inline: auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 2.75rem;
-}
-
-.vw-grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 1.25rem;
-  min-width: 0;
-}
-
-.vw-kicker {
-  display: inline-block;
-  font-size: 0.74rem;
-  font-weight: 650;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent-text);
-}
-
-.vw-heading {
-  margin: 0;
-  font-size: 3.15rem;
-  line-height: 1.02;
-  font-weight: 400;
-  letter-spacing: -0.055em;
-  color: #fff;
-}
-
-.vw-heading em {
-  font-style: italic;
-  font-weight: 650;
-  color: var(--accent-text);
-}
-
-.vw-lead {
-  margin: 0;
-  font-size: 1.02rem;
-  line-height: 1.58;
-  letter-spacing: -0.015em;
-  color: var(--text-2);
-}
-
-/* Band 1 Intro constrained strictly inside left space (<34.5% Hero laptop corner) */
-.vw-showcase-top {
-  align-items: end;
-}
-
-.vw-showcase-intro {
-  grid-column: 1 / 5;
-  max-width: 21.5rem;
-  display: grid;
-  gap: 0.85rem;
-}
-
-.vw-showcase-intro.is-band-wide {
-  grid-column: 1 / 7;
-  max-width: 34rem;
-}
-
-/* ============================================================
-   BAND 1: MACOS 27 LIQUID GLASS PANEL TOUR GALLERY
-   ============================================================ */
-
-.vw-panel-window {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  border-radius: var(--radius-panel);
-  overflow: hidden;
-  background: rgb(11 16 28 / 78%);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 14%),
-    0 2.25rem 5.5rem rgb(0 0 0 / 56%);
-  min-width: 0;
-}
-
-.vw-panel-toolbar {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.9rem;
-  padding: 0.85rem 1.25rem;
-  background: rgb(15 21 34 / 74%);
-  border-bottom: 1px solid var(--row-divider);
-}
-
-.vw-panel-chrome {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-width: 0;
-}
-
-.vw-mobile-swipe-badge {
-  display: none;
-  align-items: center;
-  padding: 0.22rem 0.58rem;
-  border-radius: var(--radius-pill);
-  background: var(--tinted-bg);
-  color: var(--accent-text);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  white-space: nowrap;
-}
-
-.vw-panel-counter {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.24rem 0.62rem;
-  border-radius: var(--radius-pill);
-  background: rgb(255 255 255 / 7%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%);
-  font-size: 0.7rem;
-  font-weight: 650;
-  letter-spacing: 0.04em;
-  color: var(--text-2);
-  white-space: nowrap;
-}
-
-.vw-segmented-pills.is-panel-nav {
-  justify-self: center;
-  max-width: 100%;
-}
-
-.vw-segmented-pills.is-panel-nav .vw-segment-btn {
-  padding: 0.38rem 0.56rem;
-  font-size: 0.7rem;
-}
-
-.vw-panel-tab-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.34rem;
-}
-
-.vw-panel-controls {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.42rem;
-  justify-self: end;
-}
-
-.vw-glass-icon-btn,
-.vw-glass-pill-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: linear-gradient(180deg, rgb(255 255 255 / 10%) 0%, rgb(255 255 255 / 5%) 100%);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 16%),
-    inset 0 0 0 1px rgb(255 255 255 / 8%);
-  color: var(--text);
-  cursor: pointer;
-  transition: transform 150ms var(--ease-out), background-color 150ms ease, color 150ms ease;
-}
-
-.vw-glass-icon-btn {
-  width: 2rem;
-  height: 2rem;
-  padding: 0;
-}
-
-.vw-glass-pill-btn {
-  gap: 0.38rem;
-  height: 2rem;
-  padding: 0 0.78rem;
-  font-size: 0.72rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.vw-glass-icon-btn:active,
-.vw-glass-pill-btn:active {
-  transform: scale(0.95);
-}
-
-.vw-glass-icon-btn:focus-visible,
-.vw-glass-pill-btn:focus-visible,
-.vw-panel-stage-trigger:focus-visible,
-.vw-pager-dot:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 2px var(--accent);
-}
-
-/* Desktop Side-by-Side Split: Large Interactive Screenshot (Left) + Live Inspector (Right) */
-.vw-panel-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1.56fr) minmax(20rem, 1fr);
-  align-items: stretch;
-  min-width: 0;
-}
-
-.vw-panel-stage-shell {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 1.2rem;
-  min-width: 0;
-  background: radial-gradient(ellipse 74% 68% at 50% 48%, rgb(17 64 130 / 16%), rgb(5 8 15 / 52%));
-}
-
-.vw-panel-stage {
-  position: relative;
-  aspect-ratio: 1024 / 554;
-  width: 100%;
-  border-radius: 0.55rem;
-  overflow: hidden;
-  background: #050810;
-  box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 10%),
-    0 1.4rem 3.2rem rgb(0 0 0 / 55%);
-}
-
-.vw-panel-stage-trigger {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: zoom-in;
-  touch-action: pan-y;
-  user-select: none;
-}
-
-.vw-panel-swipe-track {
-  width: 100%;
-  height: 100%;
-}
-
-.vw-panel-shot {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-  pointer-events: none;
-}
-
-.vw-panel-shot[data-fit="cover"],
-.vw-ql-img[data-fit="cover"] {
-  object-fit: cover;
-}
-
-.vw-mobile-pager {
-  display: none;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-top: 0.85rem;
-}
-
-.vw-pager-dots {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-}
-
-.vw-pager-dot {
-  position: relative;
-  width: 0.48rem;
-  height: 0.48rem;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: rgb(255 255 255 / 24%);
-  cursor: pointer;
-  transition: width 220ms var(--ease-out), background-color 180ms ease;
-}
-
-.vw-pager-dot::after {
-  content: '';
-  position: absolute;
-  inset: -0.55rem -0.22rem;
-}
-
-.vw-pager-dot.is-active {
-  width: 1.55rem;
-  background: var(--accent);
-  box-shadow: 0 0 10px rgb(0 145 255 / 55%);
-}
-
-.vw-panel-inspector {
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  gap: 1.15rem;
-  padding: 1.35rem 1.4rem;
-  background: rgb(8 12 22 / 82%);
-  border-left: 1px solid var(--row-divider);
-  min-width: 0;
-}
-
-.vw-panel-inspector-content {
-  display: grid;
-  align-content: start;
-  gap: 0.55rem;
-  min-width: 0;
-}
-
-.vw-panel-meta-row {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-}
-
-.vw-panel-icon-badge {
-  width: 1.65rem;
-  height: 1.65rem;
-  border-radius: 0.45rem;
-  display: grid;
-  place-items: center;
-  background: var(--tinted-bg);
-  color: var(--accent-text);
-  flex: none;
-}
-
-.vw-panel-tag {
-  font-size: 0.7rem;
-  font-weight: 650;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--accent-text);
-}
-
-.vw-panel-title {
-  margin: 0.1rem 0 0;
-  font-size: 1.28rem;
-  font-weight: 600;
-  line-height: 1.16;
-  letter-spacing: -0.03em;
-  color: #fff;
-}
-
-.vw-panel-summary {
-  margin: 0;
-  font-size: 0.84rem;
-  line-height: 1.54;
-  color: var(--text-2);
-  text-wrap: pretty;
-}
-
-.vw-panel-inspector .vw-ql-hook {
-  min-height: 4.15rem;
-  display: flex;
-  align-items: center;
-}
-
-.vw-panel-inspector .vw-panel-summary {
-  min-height: 6.5rem;
-}
-
-.vw-panel-highlights {
-  list-style: none;
-  margin: 0.35rem 0 0;
-  padding: 0;
-  border-radius: var(--radius-group);
-  background: rgb(255 255 255 / 4%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 8%);
-  overflow: hidden;
-}
-
-.vw-panel-highlight-row {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  padding: 0.64rem 0.88rem;
-  font-size: 0.81rem;
+  font-size: 0.86rem;
   font-weight: 550;
-  color: var(--text);
-}
-
-.vw-panel-highlight-row + .vw-panel-highlight-row {
-  border-top: 1px solid var(--row-divider);
-}
-
-.vw-panel-check {
-  width: 1.2rem;
-  height: 1.2rem;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--tinted-bg);
-  color: var(--accent-text);
-  flex: none;
-}
-
-/* macOS 27 Studio Quick Look Lightbox (Split Theater + Floating HUD + Inspector Rail) */
-.action-dialog.vw-quicklook-dialog {
-  width: min(82rem, calc(100% - 2rem));
-  max-width: none;
-  max-height: calc(100% - 2rem);
-  background: rgb(9 14 25 / 96%);
-  overflow: hidden;
-}
-
-.vw-ql-shell {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 21.5rem;
-  max-height: calc(100vh - 2rem);
-}
-
-.vw-ql-theater {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  padding: 1.35rem;
-  min-width: 0;
-  background: radial-gradient(ellipse 80% 70% at 50% 42%, rgb(20 82 164 / 22%), #04070e 76%);
-}
-
-.vw-ql-frame {
-  width: min(100%, calc(68vh * 1024 / 554));
-  aspect-ratio: 1024 / 554;
-  border-radius: 0.55rem;
-  overflow: hidden;
-  background: #050810;
-  box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 12%),
-    0 1.75rem 4rem rgb(0 0 0 / 70%);
-  touch-action: pan-y;
-  user-select: none;
-}
-
-.vw-ql-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-}
-
-.vw-ql-hud {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.42rem;
-  max-width: 100%;
-  padding: 0.3rem;
-  border-radius: var(--radius-pill);
-  background: rgb(11 17 29 / 84%);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 16%),
-    inset 0 0 0 1px rgb(255 255 255 / 9%),
-    0 1rem 2.5rem rgb(0 0 0 / 55%);
-}
-
-@supports (backdrop-filter: blur(1px)) {
-  .vw-ql-hud {
-    backdrop-filter: blur(22px) saturate(1.3);
-  }
-}
-
-.vw-ql-pill-strip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.16rem;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.vw-ql-pill-strip::-webkit-scrollbar {
-  display: none;
-}
-
-.vw-ql-chip {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 0;
-  border-radius: var(--radius-pill);
-  padding: 0.38rem 0.56rem;
-  background: transparent;
-  color: var(--text-muted);
-  font-size: 0.7rem;
-  font-weight: 650;
-  cursor: pointer;
-  transition: color 150ms ease;
-}
-
-.vw-ql-chip.is-active {
-  color: #fff;
-  padding-inline: 0.78rem;
-}
-
-.vw-ql-chip:focus-visible,
-.vw-ql-nav-card:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 2px var(--accent);
-}
-
-.vw-ql-chip-text {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  white-space: nowrap;
-}
-
-.vw-ql-chip-text small {
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: rgb(255 255 255 / 94%);
-}
-
-.vw-ql-inspector {
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  gap: 1.15rem;
-  padding: 1.35rem;
-  background: rgb(11 16 28 / 92%);
-  border-left: 1px solid var(--row-divider);
-  overflow-y: auto;
-  min-width: 0;
-}
-
-.vw-ql-inspector-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.vw-ql-inspector-top form {
-  display: contents;
-}
-
-.vw-ql-inspector-body {
-  display: grid;
-  align-content: start;
-  gap: 0.65rem;
-}
-
-.vw-ql-title {
-  margin: 0;
-  font-size: 1.32rem;
-  font-weight: 600;
-  line-height: 1.16;
-  letter-spacing: -0.03em;
-  color: #fff;
-}
-
-.vw-ql-hook {
-  margin: 0.2rem 0 0;
-  padding: 0.72rem 0.88rem;
-  border-radius: var(--radius-row);
-  border-left: 2.5px solid var(--accent);
-  background: linear-gradient(135deg, rgb(0 145 255 / 13%) 0%, rgb(255 255 255 / 3%) 100%);
-  font-size: 0.88rem;
-  font-weight: 560;
-  line-height: 1.42;
-  color: #fff;
-}
-
-.vw-ql-summary {
-  margin: 0;
-  font-size: 0.83rem;
-  line-height: 1.54;
-  color: var(--text-2);
-  text-wrap: pretty;
-}
-
-.vw-ql-highlights-wrap {
-  display: grid;
-  gap: 0.45rem;
-  margin-top: 0.25rem;
-}
-
-.vw-ql-group-label {
-  font-size: 0.68rem;
-  font-weight: 650;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.vw-ql-neighbors {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.5rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--row-divider);
-}
-
-.vw-ql-nav-card {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.55rem 0.65rem;
-  border: 0;
-  border-radius: var(--radius-row);
-  background: rgb(255 255 255 / 5%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%);
-  color: var(--text);
-  text-align: left;
-  cursor: pointer;
-  min-width: 0;
-  transition: background-color 150ms ease, transform 150ms var(--ease-out);
-}
-
-.vw-ql-nav-card:active {
-  transform: scale(0.97);
-}
-
-.vw-ql-nav-card.is-next {
-  justify-content: flex-end;
-  text-align: right;
-}
-
-.vw-ql-nav-card span {
-  display: grid;
-  gap: 0.06rem;
-  min-width: 0;
-}
-
-.vw-ql-nav-card small {
-  font-size: 0.64rem;
-  font-weight: 700;
-  color: var(--accent-text);
-}
-
-.vw-ql-nav-card strong {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #fff;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* Unified Split Workspace Window (Sidebar + Toolbar + 3D Stage Pane) */
-.vw-split-window {
-  display: grid;
-  grid-template-columns: 20.5rem minmax(0, 1fr);
-  border-radius: var(--radius-panel);
-  overflow: hidden;
-  background: rgb(11 16 28 / 78%);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 12%),
-    0 2.25rem 5.5rem rgb(0 0 0 / 56%);
-  min-width: 0;
-}
-
-@supports (backdrop-filter: blur(1px)) {
-  .vw-panel-window,
-  .vw-split-window,
-  .vw-spec-sheet,
-  .vw-sheet-surface {
-    backdrop-filter: blur(26px) saturate(1.3);
-  }
-}
-
-.vw-sidebar {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: 1.5rem;
-  padding: 1.25rem 0.875rem;
-  background: rgb(8 12 22 / 72%);
-  border-right: 1px solid var(--row-divider);
-  min-width: 0;
-}
-
-.vw-sidebar-section {
-  display: grid;
-  gap: 0.55rem;
-}
-
-.vw-sidebar-group {
-  display: block;
-  padding: 0 0.625rem;
-  font-size: 0.7rem;
-  font-weight: 650;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.vw-chapter-list {
-  display: grid;
-  gap: 0.25rem;
-}
-
-.vw-chapter-row {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  width: 100%;
-  padding: 0.6875rem 0.75rem;
-  border: 0;
-  border-radius: var(--radius-row);
-  background: transparent;
-  text-align: left;
-  cursor: pointer;
-  transition: background-color 150ms ease, color 150ms ease;
-}
-
-.vw-chapter-num {
-  width: 1.625rem;
-  height: 1.625rem;
-  flex: none;
-  border-radius: 0.4375rem;
-  display: grid;
-  place-items: center;
-  background: var(--control-bg);
-  color: var(--accent-text);
-  font-size: 0.72rem;
-  font-weight: 650;
-}
-
-.vw-chapter-copy {
-  display: grid;
-  gap: 0.1rem;
-  min-width: 0;
-  flex: 1;
-}
-
-.vw-chapter-copy strong {
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: var(--text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.vw-chapter-copy small {
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.vw-row-chevron {
-  color: var(--text-muted);
-  opacity: 0.45;
-  flex: none;
-  transition: opacity 150ms ease, transform 150ms ease;
-}
-
-.vw-chapter-row:focus-visible {
-  outline: none;
-  box-shadow: inset 0 0 0 2px var(--accent);
-}
-
-.vw-chapter-row.is-selected {
-  background: var(--selection-fill);
-}
-
-.vw-chapter-row.is-selected .vw-chapter-num {
-  background: rgb(255 255 255 / 22%);
-  color: #fff;
-}
-
-.vw-chapter-row.is-selected .vw-chapter-copy strong,
-.vw-chapter-row.is-selected .vw-chapter-copy small,
-.vw-chapter-row.is-selected .vw-row-chevron {
-  color: #fff;
-  opacity: 0.9;
-}
-
-.vw-detail-pane {
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  min-width: 0;
-}
-
-.vw-detail-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.85rem 1.35rem;
-  background: rgb(15 21 34 / 72%);
-  border-bottom: 1px solid var(--row-divider);
-}
-
-.vw-toolbar-meta {
-  display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
-  min-width: 0;
-}
-
-.vw-toolbar-meta strong {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #fff;
-}
-
-.vw-toolbar-meta span {
-  font-size: 0.76rem;
-  color: var(--text-muted);
-  white-space: nowrap;
-}
-
-.vw-tilt-perspective {
-  perspective: 1400px;
-  min-width: 0;
-}
-
-.vw-tilt-surface {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  will-change: transform;
-}
-
-.vw-video-canvas {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  height: 100%;
-  width: 100%;
-  overflow: hidden;
-  contain: layout style paint;
-  background: #060a14;
-  display: grid;
-  place-items: center;
-}
-
-.vw-stage-atmosphere {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 68% 65% at 50% 42%, rgb(16 74 148 / 26%), transparent 70%),
-    radial-gradient(ellipse 46% 36% at 50% 84%, rgb(255 255 255 / 5%), transparent 75%),
-    linear-gradient(180deg, rgb(7 11 20 / 60%) 0%, rgb(4 7 14 / 92%) 100%);
-  pointer-events: none;
-}
-
-.vw-youtube-embed {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
-.vw-video-glare {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 280ms ease;
-  background: radial-gradient(
-    32rem circle at var(--mx, 50%) var(--my, 50%),
-    rgb(92 178 255 / 14%),
-    transparent 65%
-  );
-}
-
-.vw-tilt-surface:hover .vw-video-glare {
-  opacity: 1;
-}
-
-.vw-stage-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.44rem;
-  padding: 0.34rem 0.78rem;
-  border-radius: var(--radius-pill);
-  font-size: 0.72rem;
-  font-weight: 600;
-  background: rgb(255 255 255 / 8%);
-  color: var(--text-2);
-  flex: none;
-}
-
-.vw-stage-status i {
-  width: 0.375rem;
-  height: 0.375rem;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-.vw-video-trigger,
-.vw-video-placeholder {
-  position: relative;
-  z-index: 2;
-  transform: translateZ(28px);
-  display: grid;
-  justify-items: center;
-  text-align: center;
-  gap: 0.75rem;
-  padding: 1.5rem;
-  max-width: 31rem;
-}
-
-.vw-video-trigger {
-  border: 0;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-}
-
-.vw-play-circle {
-  width: 4.5rem;
-  height: 4.5rem;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  padding-left: 0.25rem;
-  background: rgb(255 255 255 / 11%);
-  color: #fff;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 24%), 0 1rem 2.5rem rgb(0 0 0 / 50%);
-  transition: transform 200ms var(--ease-out), background-color 180ms ease;
-}
-
-.vw-play-circle svg {
-  width: 1.55rem;
-  height: 1.55rem;
-}
-
-.vw-play-circle.is-live {
-  background: var(--accent);
-}
-
-.vw-video-placeholder h3,
-.vw-stage-title {
-  margin: 0;
-  font-size: 1.2rem;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  color: #fff;
-}
-
-.vw-video-placeholder p,
-.vw-stage-sub {
-  margin: 0;
-  font-size: 0.85rem;
-  line-height: 1.5;
-  color: var(--text-2);
-}
-
-.vw-stage-soon {
-  margin-top: 0.15rem;
-  font-size: 0.68rem;
-  font-weight: 650;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent-text);
-  opacity: 0.9;
-}
-
-/* Band 2: Built With Purpose — Clean Fixed-Height Feature Studio */
-.vw-purpose-head {
-  align-items: end;
-  gap: 1.5rem;
-}
-
-.vw-purpose-title {
-  grid-column: 1 / 7;
-  display: grid;
-  gap: 0.75rem;
-  min-width: 0;
-}
-
-.vw-purpose-summary {
-  grid-column: 8 / 13;
-  display: grid;
-  gap: 1.15rem;
-  min-width: 0;
-}
-
-.vw-purpose-summary .vw-lead {
-  white-space: pre-line;
-}
-
-.vw-highlight-strip {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-radius: var(--radius-group);
-  background: rgb(11 17 29 / 84%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%);
-  overflow: hidden;
-}
-
-.vw-highlight-cell {
-  padding: 0.75rem 0.9rem;
-  display: grid;
-  gap: 0.15rem;
-}
-
-.vw-highlight-cell + .vw-highlight-cell {
-  border-left: 1px solid var(--row-divider);
-}
-
-.vw-highlight-cell span {
-  font-size: 0.68rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
-}
-
-.vw-highlight-cell strong {
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: #fff;
-}
-
-.vw-feature-studio {
-  display: grid;
-  grid-template-columns: 20.5rem minmax(0, 1fr);
-  min-height: 27.5rem;
-  border-radius: var(--radius-panel);
-  background: rgb(10 15 26 / 86%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%), 0 2.25rem 5.5rem rgb(0 0 0 / 54%);
-  overflow: hidden;
-}
-
-.vw-studio-sidebar {
-  padding: 1rem 0.75rem;
-  background: rgb(7 11 20 / 78%);
-  border-right: 1px solid var(--row-divider);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-width: 0;
-}
-
-.vw-studio-list {
-  display: grid;
-  gap: 0.25rem;
-}
-
-.vw-studio-tab {
-  display: flex;
-  align-items: center;
-  gap: 0.72rem;
-  width: 100%;
-  padding: 0.68rem 0.75rem;
-  border: 0;
-  border-radius: var(--radius-row);
-  background: transparent;
-  text-align: left;
-  cursor: pointer;
-  transition: background-color 160ms ease, color 160ms ease;
-}
-
-.vw-studio-tab:focus-visible {
-  outline: none;
-  box-shadow: inset 0 0 0 2px var(--accent);
-}
-
-.vw-studio-tab-icon {
-  color: var(--accent-text);
-  display: grid;
-  place-items: center;
-  flex: none;
-}
-
-.vw-studio-tab-copy {
-  display: grid;
-  gap: 0.1rem;
-  flex: 1;
-  min-width: 0;
-}
-
-.vw-studio-tab-copy strong {
-  font-size: 0.87rem;
-  font-weight: 600;
-  color: var(--text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.vw-studio-tab-copy small {
-  font-size: 0.72rem;
-  color: var(--text-muted);
-}
-
-.vw-studio-tab.is-selected {
-  background: var(--selection-fill);
-}
-
-.vw-studio-tab.is-selected .vw-studio-tab-icon,
-.vw-studio-tab.is-selected .vw-studio-tab-copy strong,
-.vw-studio-tab.is-selected .vw-studio-tab-copy small,
-.vw-studio-tab.is-selected .vw-row-chevron {
-  color: #fff;
-  opacity: 0.94;
-}
-
-.vw-studio-stage {
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  min-width: 0;
-}
-
-.vw-studio-stage.is-expanded {
-  grid-template-rows: auto minmax(0, 1fr);
-}
-
-.vw-studio-stage.is-expanded .vw-studio-canvas {
-  padding: 1.6rem 2rem 1.85rem;
-}
-
-.vw-studio-toolbar-icon {
-  color: var(--accent-text);
-  display: inline-flex;
-  align-items: center;
-}
-
-.vw-studio-canvas {
-  display: grid;
-  place-items: center;
-  padding: 2rem;
-  min-height: 18rem;
-  contain: layout style paint;
-  background: radial-gradient(ellipse 68% 68% at 50% 48%, rgb(17 64 130 / 18%), rgb(6 10 18 / 45%));
-}
-
-/* Studio Visual Previews (Zero Height Shift) */
-.vw-demo-dual,
-.vw-demo-cam,
-.vw-demo-ndi,
-.vw-demo-bible,
-.vw-demo-offline {
-  width: 100%;
-  max-width: 39rem;
-  display: grid;
-  justify-items: center;
-  gap: 1.25rem;
-}
-
-.vw-demo-anim {
-  width: 100%;
-  max-width: 100%;
-  display: grid;
-  justify-items: center;
-  gap: 1.35rem;
-}
-
-.vw-demo-lyric-box {
-  position: relative;
-  width: 100%;
-  max-width: 48rem;
-  height: 13.75rem;
-  container-type: size;
-  border-radius: var(--radius-group);
-  background: radial-gradient(circle at 50% 44%, #1a2d4b 0%, #090e19 100%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 11%), 0 1.25rem 3rem rgb(0 0 0 / 45%);
-  display: grid;
-  place-items: center;
-  padding: 1.5rem;
-  overflow: hidden;
-  --optical-in-ease: cubic-bezier(.16, 1, .3, 1);
-}
-
-.vw-demo-lyric {
-  display: inline-flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  font-size: 2.65rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: #fff;
-  text-align: center;
-  text-shadow: 0 4px 20px rgb(0 0 0 / 60%);
-  animation: vw-lyric-dolly var(--lyric-camera-duration, 20s) linear both;
-}
-
-.vw-demo-lyric.is-camera-scene {
-  perspective: 650px;
-  transform-style: preserve-3d;
-}
-
-.vw-demo-lyric.has-sweep .vw-demo-piece {
-  color: rgb(224 234 252 / 78%);
-}
-
-.vw-demo-char {
-  display: inline-block;
-  white-space: pre;
-}
-
-.vw-demo-lyric.is-camera-scene .vw-demo-char {
-  transform-style: preserve-3d;
-}
-
-.vw-demo-has-accent {
-  position: relative;
-}
-
-.vw-demo-piece {
-  display: inline-block;
-  white-space: pre;
-  animation:
-    var(--lyric-play, none) var(--lyric-duration, 2s) var(--lyric-curve, cubic-bezier(.23, 1, .32, 1)) var(--lyric-stagger, 0s) backwards,
-    var(--lyric-focus-entry, none) var(--lyric-duration, 2s) var(--optical-in-ease, ease-out) var(--lyric-stagger, 0s) backwards;
-}
-
-.vw-demo-piece.is-optical-blur {
-  --blur-peak: min(var(--blur-radius, 5px), var(--blur-max, 8px));
-  backface-visibility: hidden;
-  transform: translate3d(0, 0, 0);
-}
-
-.vw-demo-accent {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  color: #fff;
-  text-shadow: 0 0 14px rgb(255 255 255 / 95%), 0 0 6px rgb(92 184 255 / 80%);
-}
-
-.vw-demo-accent.is-light-sweep-shimmer {
-  animation: vw-lyric-accent-light-sweep-shimmer var(--lyric-duration, 2s) linear var(--lyric-stagger, 0s);
-}
-
-@keyframes vw-lyric-dolly {
-  from { transform: scale(var(--lyric-zoom-start, 0.92)); }
-  to { transform: scale(var(--lyric-zoom-end, 1.06)); }
-}
-
-@keyframes vw-lyric-bounce-snap {
-  from { transform: translateY(.8em) rotate(6deg); opacity: 0; }
-  48% { transform: translateY(-.22em) rotate(-3deg); opacity: 1; }
-  73% { transform: translateY(.05em) rotate(1deg); }
-  to { transform: translateY(0) rotate(0); }
-}
-
-@keyframes vw-lyric-fly-in-from-left {
-  from { transform: translateX(-100cqw); }
-  to { transform: translateX(0); }
-}
-
-@keyframes vw-lyric-light-sweep-shimmer {
-  from { opacity: 0; }
-  40% { opacity: .85; }
-  to { opacity: 1; }
-}
-
-@keyframes vw-lyric-accent-light-sweep-shimmer {
-  from { clip-path: polygon(-20% -10%, -10% -10%, -22% 110%, -32% 110%); opacity: 0; }
-  20%, 78% { opacity: .95; }
-  to { clip-path: polygon(105% -10%, 117% -10%, 105% 110%, 93% 110%); opacity: 0; }
-}
-
-@keyframes vw-lyric-3d-camera-pull-back {
-  from { transform: translate3d(var(--spread-x), var(--spread-y), 420px) scale(2.2) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)); }
-  55% { transform: translate3d(calc(var(--spread-x) * .12), calc(var(--spread-y) * .12), 36px) scale(1.05) rotateX(0deg) rotateY(0deg); }
-  to { transform: translate3d(0, 0, 0) scale(1) rotateX(0deg) rotateY(0deg); }
-}
-
-@keyframes vw-optical-focus-in {
-  from { filter: blur(var(--blur-peak)); opacity: 0; }
-  55% { filter: blur(calc(var(--blur-peak) * .25)); opacity: 1; }
-  82% { filter: blur(min(1px, calc(var(--blur-peak) * .2))); }
-  to { filter: blur(0px); opacity: 1; }
-}
-
-.vw-segmented-pills {
-  display: inline-flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  justify-content: center;
-  padding: 0.25rem;
-  max-width: 100%;
-  border-radius: var(--radius-pill);
-  background: linear-gradient(180deg, rgb(255 255 255 / 9%) 0%, rgb(255 255 255 / 5%) 100%);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 16%),
-    inset 0 0 0 1px rgb(255 255 255 / 8%),
-    0 0.75rem 1.75rem rgb(0 0 0 / 38%);
-}
-
-.vw-segment-btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 0;
-  border-radius: var(--radius-pill);
-  padding: 0.45rem 0.78rem;
-  background: transparent;
-  color: var(--text-2);
-  font-size: 0.73rem;
-  font-weight: 560;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: color 160ms ease;
-}
-
-.vw-segment-btn + .vw-segment-btn::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 26%;
-  bottom: 26%;
-  width: 1px;
-  background: rgb(255 255 255 / 11%);
-  transition: opacity 150ms ease;
-}
-
-.vw-segment-btn.is-active::before,
-.vw-segment-btn.is-active + .vw-segment-btn::before {
-  opacity: 0;
-}
-
-.vw-segment-thumb {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(180deg, #1b9cff 0%, #007ef0 100%);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 38%),
-    0 2px 10px rgb(0 145 255 / 42%);
-  z-index: 0;
-}
-
-.vw-segment-label {
-  position: relative;
-  z-index: 1;
-}
-
-.vw-segment-btn.is-active {
-  color: #fff;
-}
-
-.vw-dual-cards {
-  width: 100%;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  gap: 0.9rem;
-}
-
-.vw-monitor-card {
-  min-height: 7.5rem;
-  padding: 1rem;
-  border-radius: var(--radius-group);
-  background: #0a101d;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%);
-  display: grid;
-  align-content: space-between;
-  gap: 0.75rem;
-}
-
-.vw-monitor-card.is-live {
-  background: radial-gradient(circle at 50% 0%, rgb(255 66 69 / 12%), #0b101b 70%);
-}
-
-.vw-monitor-card strong {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: #fff;
-}
-
-.vw-monitor-tag {
-  justify-self: start;
-  padding: 0.22rem 0.62rem;
-  border-radius: var(--radius-pill);
-  font-size: 0.68rem;
-  font-weight: 650;
-}
-
-.vw-monitor-tag.is-preview { background: var(--tinted-bg); color: var(--accent-text); }
-.vw-monitor-tag.is-onair { background: var(--live-bg); color: var(--live-text); }
-
-.vw-golive-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.55rem 0.95rem;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: var(--accent);
-  color: #fff;
-  font-size: 0.78rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 150ms ease, transform 150ms ease;
-}
-
-.vw-golive-pill:active { transform: scale(0.96); }
-
-.vw-qr-card {
-  width: 100%;
-  padding: 1.35rem 1.5rem;
-  border-radius: var(--radius-group);
-  background: rgb(255 255 255 / 5%);
-  display: flex;
-  align-items: center;
-  gap: 1.15rem;
-  color: var(--accent-text);
-}
-
-.vw-qr-meta {
-  display: grid;
-  gap: 0.2rem;
-}
-
-.vw-qr-meta strong {
-  font-size: 1rem;
-  color: #fff;
-}
-
-.vw-qr-meta span {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-}
-
-.vw-lowerthird-preview {
-  padding: 0.62rem 1.25rem;
-  border-radius: var(--radius-pill);
-  background: rgb(0 0 0 / 55%);
-  color: #fff;
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
-.vw-alpha-grid {
-  width: 100%;
-  min-height: 8.5rem;
-  border-radius: var(--radius-group);
-  background-color: #0b111c;
-  background-image:
-    linear-gradient(45deg, rgb(255 255 255 / 5%) 25%, transparent 25%),
-    linear-gradient(-45deg, rgb(255 255 255 / 5%) 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, rgb(255 255 255 / 5%) 75%),
-    linear-gradient(-45deg, transparent 75%, rgb(255 255 255 / 5%) 75%);
-  background-size: 20px 20px;
-  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
-  display: grid;
-  align-items: end;
-  justify-items: center;
-  padding: 1.25rem;
-}
-
-.vw-ndi-banner {
-  padding: 0.5rem 1.2rem;
-  background: #000;
-  color: #fff;
-  font-size: 0.84rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  border-radius: 4px;
-}
-
-.vw-ndi-badges {
-  display: flex;
-  gap: 0.6rem;
-}
-
-.vw-ndi-badges span {
-  padding: 0.36rem 0.9rem;
-  border-radius: var(--radius-pill);
-  background: rgb(255 255 255 / 7%);
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: var(--text-2);
-}
-
-.vw-verse-preview {
-  width: 100%;
-  padding: 1.35rem 1.5rem;
-  border-radius: var(--radius-group);
-  background: rgb(255 255 255 / 4%);
-  text-align: center;
-  display: grid;
-  gap: 0.55rem;
-}
-
-.vw-verse-preview small {
-  font-size: 0.74rem;
-  font-weight: 650;
-  color: var(--accent-text);
-  letter-spacing: 0.04em;
-}
-
-.vw-verse-preview blockquote {
-  margin: 0;
-  font-size: 1.05rem;
-  font-weight: 500;
-  line-height: 1.48;
-  color: #fff;
-}
-
-.vw-demo-offline {
-  border-radius: var(--radius-group);
-  background: rgb(255 255 255 / 4%);
-  gap: 0;
-  overflow: hidden;
-}
-
-.vw-offline-row {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.95rem 1.25rem;
-  font-size: 0.86rem;
-}
-
-.vw-offline-row + .vw-offline-row {
-  border-top: 1px solid var(--row-divider);
-}
-
-.vw-offline-row span { color: var(--text-muted); }
-.vw-offline-row strong { color: #fff; font-weight: 600; }
-
-.vw-studio-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding: 1rem 1.35rem;
-  border-top: 1px solid var(--row-divider);
-  background: rgb(8 12 22 / 65%);
-}
-
-.vw-studio-footer p {
-  margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.48;
-  color: var(--text-2);
-}
-
-.vw-studio-spec {
-  flex: none;
-  text-align: right;
-  display: grid;
-  gap: 0.1rem;
-}
-
-.vw-studio-spec span {
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
-}
-
-.vw-studio-spec strong {
-  font-size: 0.82rem;
-  color: var(--accent-text);
-}
-
-.vw-spotlight-surface {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--radius-panel);
-  transition: background-color 200ms ease;
-}
-
-.vw-spotlight-surface.vw-cta-panel {
-  background: rgb(10 15 26 / 92%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%), 0 1.75rem 4rem rgb(0 0 0 / 48%);
-}
-
-@supports (backdrop-filter: blur(1px)) {
-  .vw-spotlight-surface.vw-cta-panel {
-    backdrop-filter: blur(22px) saturate(1.2);
-  }
-}
-
-/* Band 3: Full-Width Closing CTA & Edge-to-Edge Footer */
-.vw-cta-panel {
-  padding: 3rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-}
-
-.vw-cta-copy {
-  display: grid;
-  gap: 0.85rem;
-  max-width: 38rem;
-}
-
-.vw-cta-actions {
-  display: inline-grid;
-  grid-template-columns: repeat(2, minmax(11rem, 1fr));
-  gap: 0.875rem;
-}
-
-.vw-cta-actions .button {
-  justify-content: flex-start;
-  gap: 0.6875rem;
-  padding: 0.44rem 1.1rem 0.44rem 0.44rem;
-  min-width: 0;
-  min-height: 3.5rem;
-  border-radius: var(--radius-pill);
-  text-align: left;
-}
-
-.vw-cta-actions .action-icon {
-  border-radius: var(--radius-pill);
-}
-
-.vw-cta-actions .button-support {
-  backdrop-filter: none;
-  background: rgb(255 255 255 / 10%);
-}
-
-/* Band 4: About VanoWorship, Comparison & FAQ */
-.vw-about-head {
-  align-items: center;
-  gap: 2rem;
-}
-
-.vw-about-intro {
-  grid-column: 1 / 7;
-  display: grid;
-  gap: 0.85rem;
-  min-width: 0;
-}
-
-.vw-about-visual {
-  grid-column: 7 / 13;
-  margin: 0;
-  border-radius: var(--radius-panel);
-  background: rgb(10 15 26 / 88%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 13%), 0 2rem 5rem rgb(0 0 0 / 52%);
-  overflow: hidden;
-  min-width: 0;
-}
-
-.vw-about-visual img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1024 / 553;
-  object-fit: cover;
-}
-
-.vw-about-visual figcaption {
-  padding: 0.72rem 1.1rem;
-  border-top: 1px solid var(--row-divider);
-  font-size: 0.76rem;
-  font-weight: 560;
-  color: var(--text-2);
-  background: rgb(7 11 20 / 72%);
-}
-
-.vw-about-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
-}
-
-.vw-about-card,
-.vw-faq-card {
-  padding: 1.5rem;
-  border-radius: var(--radius-panel);
-  background: rgb(10 15 26 / 86%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 11%), 0 1.5rem 4rem rgb(0 0 0 / 42%);
-  display: grid;
-  align-content: start;
-  gap: 0.7rem;
-}
-
-.vw-about-card h3,
-.vw-faq-card h3 {
-  margin: 0;
-  font-size: 1.05rem;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
-  color: #fff;
-}
-
-.vw-about-card p,
-.vw-faq-card p {
-  margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.58;
-  color: var(--text-2);
-  text-wrap: pretty;
-}
-
-.vw-compare-surface {
-  border-radius: var(--radius-panel);
-  background: rgb(10 15 26 / 88%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%), 0 2rem 5rem rgb(0 0 0 / 50%);
-}
-
-.vw-compare-scroll {
-  width: 100%;
-  overflow-x: auto;
-  scrollbar-width: thin;
-}
-
-.vw-compare-table {
-  width: 100%;
-  min-width: 44rem;
-  border-collapse: collapse;
-  text-align: left;
-  font-size: 0.86rem;
-}
-
-.vw-compare-table th,
-.vw-compare-table td {
-  padding: 0.95rem 1.15rem;
-  border-bottom: 1px solid var(--row-divider);
-  vertical-align: top;
-  line-height: 1.45;
-}
-
-.vw-compare-table thead th {
-  font-size: 0.76rem;
-  font-weight: 650;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  background: rgb(7 11 20 / 78%);
-}
-
-.vw-compare-table thead th.is-vano {
-  color: var(--accent-text);
-  background: rgb(0 145 255 / 12%);
-}
-
-.vw-compare-table tbody th {
-  font-weight: 600;
-  color: #fff;
-  width: 24%;
-}
-
-.vw-compare-table tbody td {
-  color: var(--text-2);
-}
-
-.vw-compare-table tbody td.is-vano {
-  color: #fff;
-  font-weight: 560;
-  background: rgb(0 145 255 / 7%);
-}
-
-.vw-compare-table tbody tr:last-child th,
-.vw-compare-table tbody tr:last-child td {
-  border-bottom: 0;
-}
-
-.vw-faq-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.1rem;
-}
-
-.vw-footer {
-  width: 100%;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--row-divider);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem;
-  font-size: 0.82rem;
-  color: var(--text-muted);
-}
-
-.vw-footer-links {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1.25rem;
-}
-
-.vw-portfolio-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  color: var(--accent-text);
   text-decoration: none;
-  font-weight: 550;
+  transition: background-color 160ms ease;
 }
-
-.vw-portfolio-link svg {
-  width: 0.875rem;
-  height: 0.875rem;
-}
-
-/* ============================================================
-   HOVER & RESPONSIVE BREAKPOINTS
-   ============================================================ */
 
 @media (hover: hover) and (pointer: fine) {
-  .button-primary:hover { background: var(--accent-hover); }
-  .button-support:hover,
-  .support-options a:hover,
-  .support-socials a:hover,
-  .dialog-close button:hover,
-  .dialog-footer .button:hover {
-    background-color: var(--control-bg-hover);
-  }
-  .vw-chapter-row:not(.is-selected):hover,
-  .vw-studio-tab:not(.is-selected):hover {
-    background: var(--control-bg);
-  }
-  .vw-glass-icon-btn:hover,
-  .vw-glass-pill-btn:hover {
-    background: linear-gradient(180deg, rgb(255 255 255 / 16%) 0%, rgb(255 255 255 / 9%) 100%);
-  }
-  .vw-ql-chip:not(.is-active):hover {
-    color: #fff;
-  }
-  .vw-ql-nav-card:hover {
-    background: rgb(255 255 255 / 10%);
-  }
-  .vw-segment-btn:not(.is-active):hover {
-    color: #fff;
-  }
-  .vw-segment-btn:not(.is-active):hover::before,
-  .vw-segment-btn:not(.is-active):hover + .vw-segment-btn::before {
-    opacity: 0;
-  }
-  .vw-golive-pill:hover {
-    background: var(--accent-hover);
-  }
-  .vw-video-trigger:hover .vw-play-circle {
-    transform: scale(1.06);
-  }
-  .vw-portfolio-link:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+  .support-socials a:hover {
+    background: rgb(255 255 255 / 13%);
   }
 }
 
-@media (max-width: 1120px) {
-  .vw-panel-toolbar {
-    grid-template-columns: auto auto;
+/* ============================================================
+   RESPONSIVE BREAKPOINTS (TABLET <= 900px, PHONE <= 640px)
+   ============================================================ */
+
+@media (max-width: 1080px), (max-aspect-ratio: 1/1) {
+  .vw-hero-bg-motion {
+    inset: -10% -4% -6%;
+    width: auto;
+    height: auto;
   }
 
-  .vw-segmented-pills.is-panel-nav {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    justify-self: center;
-    max-width: 100%;
-    justify-content: flex-start;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .vw-segmented-pills.is-panel-nav::-webkit-scrollbar {
-    display: none;
+  .vw-hero-bg-img {
+    object-position: 50% 42%;
   }
 }
 
-@media (max-width: 1020px) {
-  .vw-purpose-head,
-  .vw-feature-studio,
-  .vw-split-window,
-  .vw-panel-body {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .vw-showcase-intro,
-  .vw-showcase-intro.is-band-wide,
-  .vw-purpose-title,
-  .vw-purpose-summary {
-    grid-column: 1 / -1;
-    max-width: none;
-    min-width: 0;
-  }
-
-  .vw-panel-inspector {
-    border-left: 0;
-    border-top: 1px solid var(--row-divider);
-  }
-
-  .vw-ql-shell {
-    grid-template-columns: minmax(0, 1fr);
-    overflow-y: auto;
-  }
-
-  .vw-ql-inspector {
-    border-left: 0;
-    border-top: 1px solid var(--row-divider);
-    overflow-y: visible;
-  }
-
-  .vw-sidebar,
-  .vw-studio-sidebar {
-    border-right: 0;
-    border-bottom: 1px solid var(--row-divider);
-  }
-
-  .vw-chapter-list,
-  .vw-studio-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .vw-about-grid,
-  .vw-about-head {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .vw-about-intro,
-  .vw-about-visual {
-    grid-column: 1 / -1;
-    min-width: 0;
-  }
-}
-
-/* Mobile & Portrait: Reset root font-size to 16px and tune portrait spacing */
-@media (max-width: 760px), (max-aspect-ratio: 1/1) {
-  html {
-    font-size: 16px;
-  }
-
+@media (max-width: 980px) {
   :root {
-    --vw-gutter: clamp(20px, 5vw, 40px);
-    --radius-sm: 6px;
-    --radius-row: 10px;
-    --radius-group: 14px;
-    --radius-panel: 20px;
+    --vw-grid-w: min(56rem, 92vw);
   }
 
-  .hero {
-    align-items: center;
+  .vw-features-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.7rem, 1.4vw, 1.05rem);
+  }
+
+  .vw-faq-head-grid,
+  .vw-footer-cta-box {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+  }
+
+  .vw-footer-cta-box {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .vw-footer-copy {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .vw-footer-cta-side,
+  .vw-footer-actions {
+    align-items: flex-start;
     justify-content: flex-start;
-    padding: clamp(44px, 12vw, 105px) 0 0;
-    text-align: center;
   }
 
-  .hero-bg-img {
-    object-position: 62% 38%;
+  .vw-valley-curtain {
+    margin-top: clamp(-30rem, -46vw, -14rem);
   }
 
-  .lang-switcher {
-    top: clamp(14px, 3.8vw, 24px);
-    right: var(--vw-gutter);
+  .vw-ridge-cap {
+    width: 140%;
+    margin-left: -18%;
   }
 
-  .hero-inner {
-    align-items: center;
+  .vw-statement-band {
+    margin-top: clamp(-118rem, -142vw, -44rem);
+    padding: 1rem 0 clamp(9rem, 16vw, 13rem);
   }
+}
 
-  .brand { width: clamp(64px, 17.3vw, 156px); }
-
-  .headline {
-    margin-top: clamp(28px, 7.3vw, 65px);
-    max-width: none;
-    font-size: clamp(30px, 9.95vw, 92px);
-  }
-
-  .description {
-    max-width: min(82vw, 650px);
-    margin-top: clamp(23px, 6.7vw, 60px);
-    font-size: clamp(14px, 2.55vw, 23px);
-    line-height: 1.38;
-    letter-spacing: -0.032em;
-    text-wrap: pretty;
-  }
-
-  .laptop {
-    position: relative;
-    inset: auto;
-    flex: none;
-    align-self: flex-start;
-    width: 164%;
-    max-width: none;
-    margin: clamp(22px, 6.8vw, 64px) 0 0 -33%;
-    --enter-x: 45px;
-  }
-
-  .actions {
-    width: min(82vw, 570px);
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(10px, 3vw, 28px);
-    margin: clamp(-175px, -31vw, -96px) 0 clamp(48px, 14vw, 138px);
-  }
-
-  .button { min-width: 0; min-height: clamp(46px, 8.8vw, 78px); padding-inline: 8px; }
-  .button svg { width: 17px; height: 17px; }
-  .action-dialog { text-align: left; }
-  .actions .button { gap: 8px; padding-inline: 7px; }
-  .actions .action-icon { width: clamp(30px, 9vw, 38px); height: clamp(30px, 9vw, 38px); }
-  .dialog-panel { padding: 22px; }
-
-  .vw-showcase {
-    padding: clamp(3.25rem, 8vw, 4.75rem) 0 clamp(3rem, 7vw, 4.5rem);
-    gap: clamp(4rem, 9vw, 5.5rem);
-  }
-
-  .vw-heading {
-    font-size: clamp(1.95rem, 5.5vw, 2.85rem);
-  }
-
-  .vw-panel-toolbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .vw-segmented-pills.is-panel-nav,
-  .vw-panel-neighbors {
-    display: none;
-  }
-
-  .vw-mobile-swipe-badge,
-  .vw-mobile-pager {
-    display: flex;
-  }
-
-  .vw-panel-inspector .vw-ql-hook {
-    min-height: 4.8rem;
-  }
-
-  .vw-panel-inspector .vw-panel-summary {
-    min-height: 8.2rem;
+@media (max-width: 720px) {
+  .vw-features-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
   }
 }
 
 @media (max-width: 640px) {
-  .vw-panel-toolbar {
-    padding: 0.72rem 0.9rem;
-    gap: 0.6rem;
+  .vw-top-controls {
+    top: 1.05rem;
+    right: 1rem;
+    gap: 0.4rem;
   }
 
-  .vw-panel-stage-shell {
-    padding: 0.75rem 0.75rem 0.7rem;
+  .vw-top-download {
+    padding: 0.48rem 0.78rem;
+    font-size: 0.72rem;
   }
 
-  .vw-panel-inspector {
-    padding: 0.95rem 1rem 1.1rem;
-    gap: 0.85rem;
+  .vw-hero {
+    padding-top: 4.75rem;
+    padding-bottom: 5.75rem;
   }
 
-  .vw-panel-title {
-    font-size: 1.12rem;
+  .vw-hero-bg-motion {
+    inset: -10% -4% -6%;
+    width: auto;
+    height: auto;
   }
 
-  .vw-panel-summary {
-    font-size: 0.81rem;
+  .vw-hero-bg-img {
+    object-position: 50% 42%;
   }
 
-  .vw-ql-theater,
-  .vw-ql-inspector {
-    padding: 0.85rem;
-  }
-
-  .vw-ql-hud {
-    max-width: 100%;
-    gap: 0.3rem;
-  }
-
-  .vw-ql-chip,
-  .vw-ql-chip.is-active {
-    padding: 0.36rem 0.46rem;
-  }
-
-  .vw-ql-chip-text small {
+  .vw-br-desktop {
     display: none;
   }
 
-  .vw-ql-title {
-    font-size: 1.12rem;
+  .vw-hero-headline {
+    font-size: clamp(2.15rem, 9.6vw, 2.95rem);
   }
 
-  .vw-chapter-list,
-  .vw-studio-list {
-    grid-template-columns: minmax(0, 1fr);
+  .vw-hero-subtitle {
+    font-size: 0.88rem;
+    max-width: 26rem;
   }
 
-  .vw-highlight-strip {
-    grid-template-columns: minmax(0, 1fr);
+  .vw-video-panel-main {
+    aspect-ratio: 16 / 10;
   }
 
-  .vw-highlight-cell + .vw-highlight-cell {
-    border-left: 0;
-    border-top: 1px solid var(--row-divider);
+  .vw-video-panel-main .vw-panel-placeholder-content {
+    padding-bottom: 3rem;
   }
 
-  .vw-feature-studio {
-    min-height: 0;
+  .vw-video-panel-output-wrap {
+    left: 3.5%;
+    bottom: -18%;
+    width: 53%;
   }
 
-  .vw-detail-toolbar,
-  .vw-studio-footer {
-    padding: 0.75rem 1rem;
-    flex-wrap: wrap;
+  .vw-placeholder-tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
   }
 
-  .vw-studio-spec {
-    text-align: left;
+  .vw-valley-curtain {
+    margin-top: clamp(-38rem, -122vw, -30rem);
+    margin-bottom: 0;
   }
 
-  .vw-studio-canvas {
-    padding: 1.25rem 1rem;
-    min-height: 14rem;
+  .vw-ridge-cap {
+    width: 225%;
+    margin-left: -46%;
   }
 
-  .vw-studio-stage.is-expanded .vw-studio-canvas {
-    padding: 1.25rem 1rem;
+  .vw-sanctuary-backdrop {
+    inset: clamp(-46rem, -125vw, -28rem) 0 0;
   }
 
-  .vw-demo-lyric-box {
-    height: 11.25rem;
+  .vw-sanctuary-img {
+    object-position: 50% 45%;
+    opacity: 0.94;
   }
 
-  .vw-demo-lyric {
-    font-size: 1.85rem;
+  .vw-statement-band {
+    margin-top: -58.5rem;
+    padding: 0.5rem 0 13.5rem;
   }
 
-  .vw-segmented-pills.is-preset-bar {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 3px;
-    width: 100%;
-    padding: 4px;
-    border-radius: 14px;
+  .vw-statement-copy {
+    font-size: clamp(1.06rem, 4.35vw, 1.3rem);
+    line-height: 1.16;
+    max-width: 19.5rem;
+    margin-inline: auto;
   }
 
-  .vw-segmented-pills.is-preset-bar .vw-segment-btn {
-    border-radius: 10px;
-    padding: 0.52rem 0.5rem;
-    font-size: 0.74rem;
+  .vw-spec-strip {
+    margin-top: 1.25rem;
+    gap: 0.45rem 0.85rem;
   }
 
-  .vw-segmented-pills.is-preset-bar .vw-segment-btn:last-child {
-    grid-column: 1 / -1;
+  .vw-features-band {
+    padding: 1.25rem 0 2.25rem;
   }
 
-  .vw-segmented-pills.is-preset-bar .vw-segment-btn + .vw-segment-btn::before {
-    display: none;
-  }
-
-  .vw-video-placeholder h3,
-  .vw-stage-title {
-    font-size: 1.05rem;
-  }
-
-  .vw-video-placeholder p,
-  .vw-stage-sub {
-    font-size: 0.78rem;
-    line-height: 1.46;
-  }
-
-  .vw-dual-cards {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .vw-golive-pill {
-    justify-self: center;
-  }
-
-  .vw-video-canvas {
-    aspect-ratio: 4 / 3;
-  }
-
-  .vw-stage-status {
-    font-size: 0.65rem;
-    padding: 4px 10px;
-  }
-
-  .vw-video-placeholder,
-  .vw-video-trigger {
-    padding: 1rem;
-    gap: 0.45rem;
-  }
-
-  .vw-play-circle {
-    width: 48px;
-    height: 48px;
-  }
-
-  .vw-cta-panel {
-    padding: 24px 20px;
-  }
-
-  .vw-cta-actions {
-    width: 100%;
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .vw-footer {
-    justify-content: center;
-    text-align: center;
-  }
-
+  .vw-features-grid,
   .vw-faq-grid {
     grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
   }
 
-  .vw-about-card,
-  .vw-faq-card {
-    padding: 1.15rem;
+  .vw-footer-cta-side {
+    width: 100%;
   }
 
-  .vw-compare-table th,
-  .vw-compare-table td {
-    padding: 0.78rem 0.9rem;
-    font-size: 0.8rem;
+  .vw-footer-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .vw-btn-download,
+  .vw-btn-support {
+    justify-content: center;
+  }
+
+  .vw-footer-bar {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.75rem;
+  }
+
+  .vw-footer-brand,
+  .vw-footer-links {
+    justify-content: center;
   }
 }
 
-@media (max-width: 380px) {
-  .actions .button-support { gap: 6px; padding-inline: 7px; }
-  .support-label { font-size: 0.8125rem; }
-}
-
-@media (max-width: 760px), (hover: none) and (pointer: coarse) {
-  .lang-switcher { backdrop-filter: blur(10px); }
-  .button-support { backdrop-filter: blur(10px); }
-  .vw-cta-actions .button-support { backdrop-filter: none; }
-  .vw-ql-hud { backdrop-filter: blur(10px); }
-  .vw-panel-window,
-  .vw-split-window,
-  .vw-feature-studio,
-  .vw-spotlight-surface.vw-cta-panel {
-    backdrop-filter: none;
-  }
-  .vw-panel-window,
-  .vw-split-window { background: rgb(11 16 28 / 90%); }
-  .vw-feature-studio { background: rgb(10 15 26 / 92%); }
-  .vw-spotlight-surface.vw-cta-panel { background: rgb(10 15 26 / 95%); }
-  .vw-sidebar { background: rgb(8 12 22 / 86%); }
-  .vw-studio-sidebar { background: rgb(7 11 20 / 88%); }
-}
+/* ============================================================
+   REDUCED MOTION SUPPORT
+   ============================================================ */
 
 @media (prefers-reduced-motion: reduce) {
-  .enter, .laptop.enter, .vw-demo-lyric, .vw-demo-piece, .vw-demo-accent { animation: none; }
-  .stage-loader, .stage-loader-fill { transition: none; }
-  .hero-bg-motion { transform: none !important; }
-  .button, .action-dialog, .action-dialog[open], .vw-play-circle, .vw-spotlight-surface,
-  .vw-glass-icon-btn, .vw-glass-pill-btn, .vw-pager-dot,
-  .vw-ql-chip, .vw-ql-nav-card {
-    transition: none;
-    transform: none;
+  html {
+    scroll-behavior: auto;
   }
-  .button { transition-property: color, background-color; }
-  .action-dialog { transition-property: opacity, display, overlay; }
-  @starting-style { .action-dialog[open] { transform: none; } }
+
+  .vw-hero-bg-motion,
+  .vw-video-stage,
+  .vw-video-panel-output-wrap,
+  .vw-valley-shift,
+  .vw-ridge-cap {
+    transform: none !important;
+  }
+
+  .vw-valley-curtain {
+    margin-bottom: 0;
+  }
+
+  .vw-brand-logo,
+  .vw-video-panel-main,
+  .vw-video-panel-output,
+  .vw-feature-slot,
+  .vw-faq-arrow,
+  .vw-btn-download,
+  .vw-btn-support {
+    transition-duration: 0.01ms !important;
+  }
 }
