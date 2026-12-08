@@ -527,7 +527,7 @@ button {
   position: relative;
   z-index: 2;
   width: 100%;
-  aspect-ratio: 16 / 9.15;
+  aspect-ratio: 16 / 9;
   border-radius: var(--radius-panel);
   background: linear-gradient(180deg, #060709 0%, #030406 100%);
   box-shadow:
@@ -550,9 +550,9 @@ button {
 .vw-video-panel-output {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   border-radius: clamp(0.7rem, 1.1vw, 0.95rem);
-  background: linear-gradient(180deg, #4b4d51 0%, #3d3f43 100%);
+  background: linear-gradient(180deg, #1b1e24 0%, #0f1217 100%);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 20%),
     0 0 0 1px rgb(255 255 255 / 9%),
@@ -561,9 +561,68 @@ button {
   transition: transform 260ms var(--ease-out), box-shadow 260ms ease;
 }
 
+.vw-panel-video {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #05070b;
+}
+
+.vw-video-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  background: rgb(5 7 11 / 56%);
+  backdrop-filter: blur(8px);
+  opacity: 1;
+  pointer-events: none;
+  transition: opacity 280ms var(--ease-out);
+}
+
+.vw-video-loader.is-hidden {
+  opacity: 0;
+}
+
+.vw-video-spinner {
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 999px;
+  border: 1.5px solid rgb(255 255 255 / 16%);
+  border-top-color: rgb(255 255 255 / 88%);
+  animation: vw-spin 760ms linear infinite;
+}
+
+.vw-video-loader.is-compact .vw-video-spinner {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.vw-video-loader-text {
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(224 234 248 / 72%);
+}
+
+@keyframes vw-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .vw-panel-specular {
   position: absolute;
   inset: 0;
+  z-index: 2;
   pointer-events: none;
   opacity: 0;
   background: radial-gradient(
@@ -1929,17 +1988,13 @@ button {
   }
 
   .vw-video-panel-main {
-    aspect-ratio: 16 / 10;
-  }
-
-  .vw-video-panel-main .vw-panel-placeholder-content {
-    padding-bottom: 3rem;
+    aspect-ratio: 16 / 9;
   }
 
   .vw-video-panel-output-wrap {
     left: 3.5%;
-    bottom: -18%;
-    width: 53%;
+    bottom: -14%;
+    width: 50%;
   }
 
   .vw-placeholder-tag {

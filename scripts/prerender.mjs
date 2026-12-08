@@ -73,14 +73,15 @@ function renderVanoWorshipHtml(lang, isIdRoute) {
           </div>
           <div class="vw-video-stage">
             <div class="vw-video-panel-main">
-              <div class="vw-panel-placeholder-content">
-                <span class="vw-placeholder-tag">${t.hero.mainPanelLines.map(escapeHtml).join(' ')}</span>
+              <div class="vw-video-loader">
+                <span class="vw-video-spinner" aria-hidden="true"></span>
+                <span class="vw-video-loader-text">${escapeHtml(t.hero.videoLoading)}</span>
               </div>
             </div>
             <div class="vw-video-panel-output-wrap">
               <div class="vw-video-panel-output">
-                <div class="vw-panel-placeholder-content">
-                  <span class="vw-placeholder-tag">${t.hero.outputPanelLines.map(escapeHtml).join(' ')}</span>
+                <div class="vw-video-loader is-compact">
+                  <span class="vw-video-spinner" aria-hidden="true"></span>
                 </div>
               </div>
             </div>

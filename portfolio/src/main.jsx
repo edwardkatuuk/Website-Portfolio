@@ -195,7 +195,7 @@ function Portfolio() {
 
           <Lanyard
             className="scene"
-            paused={!siteReady}
+            paused={!siteReady || showsWorks}
             onReady={handleLanyardReady}
             frontImage={portrait}
             cardColor="#eaeaea"

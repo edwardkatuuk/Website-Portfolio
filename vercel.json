@@ -21,6 +21,15 @@
       ]
     },
     {
+      "source": "/(favicon\\.ico|portfolio-favicon\\.ico|vanoworship-favicon\\.ico|(portfolio|vanoworship)-icon-.*\\.png)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, must-revalidate"
+        }
+      ]
+    },
+    {
       "source": "/(sitemap\\.xml|robots\\.txt)",
       "headers": [
         {

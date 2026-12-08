@@ -20,6 +20,9 @@ export const copy = {
       descEm: 'all completely free.',
       mainPanelLines: ['VIDEO PANEL', 'BEKERJA DISINI'],
       outputPanelLines: ['VIDEO PANEL', 'BEKERJA DISINI +', 'OUTPUTNYA'],
+      videoLoading: 'Loading preview',
+      mainVideoAlt: 'VanoWorship workspace showing live Schedule, Preview, Stage View, and lyrics editing',
+      outputVideoAlt: 'Synchronized projector display output showing animated worship lyrics',
     },
     statement: {
       body:
@@ -175,6 +178,9 @@ export const copy = {
       descEm: 'semuanya gratis sepenuhnya.',
       mainPanelLines: ['VIDEO PANEL', 'BEKERJA DISINI'],
       outputPanelLines: ['VIDEO PANEL', 'BEKERJA DISINI +', 'OUTPUTNYA'],
+      videoLoading: 'Memuat pratinjau',
+      mainVideoAlt: 'Tampilan ruang kerja VanoWorship lengkap dengan Schedule, Preview, Live, dan Stage View',
+      outputVideoAlt: 'Output proyektor sinkron menampilkan animasi teks lirik ibadah',
     },
     statement: {
       body:

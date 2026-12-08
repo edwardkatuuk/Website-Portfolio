@@ -17,6 +17,10 @@ import logoNew from '../Assets/logo-vanoworship-new.webp';
 import desktopBg from '../Assets/hero-bg-desktop.webp';
 import mobileBg from '../Assets/hero-bg-mobile.webp';
 import parallaxRidge from '../Assets/RIDGE BARU TAJAM.webp';
+import videoPanel1 from '../Assets/video-panel-1.webm';
+import videoPanelOutput from '../Assets/video-panel-output.webm';
+import videoPoster1 from '../Assets/video-panel-1-poster.webp';
+import videoPosterOutput from '../Assets/video-panel-output-poster.webp';
 import LightRays from './LightRays';
 import './styles.css';
 import { ValleyAndShowcase } from './Showcase';
@@ -93,11 +97,19 @@ function LandingPage() {
   const heroRef = useRef(null);
   const mainPanelRef = useRef(null);
   const outputPanelRef = useRef(null);
+  const video1Ref = useRef(null);
+  const video2Ref = useRef(null);
+  const v1ReadyRef = useRef(false);
+  const v2ReadyRef = useRef(false);
+  const videosStartedRef = useRef(false);
+  const lastSyncCheckRef = useRef(0);
+  const lastV1TimeRef = useRef(0);
   const supportDialog = useRef(null);
   const downloadDialog = useRef(null);
   const mountedAtRef = useRef(performance.now());
 
   const [isIdRoute] = useState(detectIdRoute);
+  const [videosSynced, setVideosSynced] = useState(false);
   const [lang, setLang] = useState(detectInitialLang);
   const [fontsReady, setFontsReady] = useState(false);
   const [imagesReady, setImagesReady] = useState(false);
@@ -140,6 +152,76 @@ function LandingPage() {
   const outTransform = useMotionTemplate`translate3d(0, ${outY}px, 0) scale(${outScale})`;
 
   const handleRaysReady = useCallback(() => setRaysReady(true), []);
+
+  // Synchronized lockstep start for Video 1 (Operator Studio) & Video 2 (Live Projector Output)
+  const tryStartSyncedVideos = useCallback((forceIfBuffered = false) => {
+    if (videosStartedRef.current) return;
+    const v1 = video1Ref.current;
+    const v2 = video2Ref.current;
+    if (!v1 || !v2) return;
+
+    const minState = forceIfBuffered ? 2 : 3;
+    const bothBuffered = v1.readyState >= minState && v2.readyState >= minState;
+    const bothMarkedReady = v1ReadyRef.current && v2ReadyRef.current;
+    if (!bothBuffered && !(forceIfBuffered && (v1.readyState >= 1 || v2.readyState >= 1))) return;
+    if (!forceIfBuffered && !bothMarkedReady && !bothBuffered) return;
+
+    videosStartedRef.current = true;
+    try {
+      v1.currentTime = 0;
+      v2.currentTime = 0;
+    } catch {}
+    lastV1TimeRef.current = 0;
+
+    Promise.allSettled([v1.play(), v2.play()]).then(() => {
+      setVideosSynced(true);
+    });
+  }, []);
+
+  const handleVideo1Ready = useCallback(() => {
+    v1ReadyRef.current = true;
+    tryStartSyncedVideos(false);
+  }, [tryStartSyncedVideos]);
+
+  const handleVideo2Ready = useCallback(() => {
+    v2ReadyRef.current = true;
+    tryStartSyncedVideos(false);
+  }, [tryStartSyncedVideos]);
+
+  const handleVideo1TimeUpdate = useCallback(() => {
+    const v1 = video1Ref.current;
+    const v2 = video2Ref.current;
+    if (!v1 || !v2 || !videosStartedRef.current || v1.paused) return;
+
+    const now = performance.now();
+    const t1 = v1.currentTime;
+    const looped = t1 + 1.5 < lastV1TimeRef.current;
+    lastV1TimeRef.current = t1;
+
+    if (looped) {
+      if (v2.currentTime > 0.6) {
+        try { v2.currentTime = t1; } catch {}
+      }
+      if (v2.paused) v2.play().catch(() => {});
+      lastSyncCheckRef.current = now;
+      return;
+    }
+
+    if (now - lastSyncCheckRef.current < 900) return;
+    lastSyncCheckRef.current = now;
+
+    // Resync only if noticeable drift occurs away from the loop wrap edge
+    if (t1 > 0.35 && t1 < 59.4) {
+      const drift = Math.abs(v2.currentTime - t1);
+      if (drift > 0.14) {
+        try { v2.currentTime = t1; } catch {}
+      }
+      if (v2.paused && heroInView && !document.hidden) {
+        v2.play().catch(() => {});
+      }
+    }
+  }, [heroInView]);
+
   const handleSelectLang = useCallback(
     nextLang => {
       if (nextLang === lang) return;
@@ -203,7 +285,7 @@ function LandingPage() {
   useEffect(() => {
     let active = true;
     const isMobile = window.matchMedia?.('(max-width: 760px), (max-aspect-ratio: 1/1)').matches;
-    const criticalImages = [logoNew, isMobile ? mobileBg : desktopBg, parallaxRidge];
+    const criticalImages = [logoNew, isMobile ? mobileBg : desktopBg];
 
     (document.fonts?.ready || Promise.resolve()).then(
       () => {
@@ -217,6 +299,8 @@ function LandingPage() {
     Promise.all(criticalImages.map(preloadImage)).then(
       () => {
         if (active) setImagesReady(true);
+        // Warm parallax ridge in the background after Hero above-the-fold assets are settled
+        preloadImage(parallaxRidge);
       },
       () => {
         if (active) setImagesReady(true);
@@ -225,13 +309,50 @@ function LandingPage() {
 
     const fallbackTimer = setTimeout(() => {
       if (active) setSiteReady(true);
-    }, 1200);
+    }, 950);
 
     return () => {
       active = false;
       clearTimeout(fallbackTimer);
     };
   }, []);
+
+  // Trigger synchronized start if already buffered on mount, plus soft safety fallback
+  useEffect(() => {
+    const v1 = video1Ref.current;
+    const v2 = video2Ref.current;
+    if (v1 && v1.readyState >= 3) v1ReadyRef.current = true;
+    if (v2 && v2.readyState >= 3) v2ReadyRef.current = true;
+    tryStartSyncedVideos(false);
+
+    const forceTimer = setTimeout(() => {
+      tryStartSyncedVideos(true);
+    }, 5500);
+    return () => clearTimeout(forceTimer);
+  }, [tryStartSyncedVideos]);
+
+  // Pause video decoders when Hero scrolls out of view or tab hides, and resync on return
+  useEffect(() => {
+    const syncPlaybackState = () => {
+      const v1 = video1Ref.current;
+      const v2 = video2Ref.current;
+      if (!v1 || !v2 || !videosStartedRef.current) return;
+      const shouldPlay = heroInView && document.visibilityState !== 'hidden';
+      if (shouldPlay) {
+        if (Math.abs(v2.currentTime - v1.currentTime) > 0.1) {
+          try { v2.currentTime = v1.currentTime; } catch {}
+        }
+        Promise.allSettled([v1.play(), v2.play()]);
+      } else {
+        v1.pause();
+        v2.pause();
+      }
+    };
+
+    syncPlaybackState();
+    document.addEventListener('visibilitychange', syncPlaybackState);
+    return () => document.removeEventListener('visibilitychange', syncPlaybackState);
+  }, [heroInView, videosSynced]);
 
   useEffect(() => {
     if (siteReady || !(fontsReady && imagesReady && raysReady)) return;
@@ -469,10 +590,10 @@ function LandingPage() {
           >
             <div className="vw-video-ambient-bloom" aria-hidden="true" />
 
-            {/* Main Dark Video Panel Placeholder */}
+            {/* Main Operator Studio Video Panel (Video 1) */}
             <m.div
               ref={mainPanelRef}
-              className="vw-video-panel-main"
+              className={`vw-video-panel-main${videosSynced ? ' is-playing' : ' is-loading'}`}
               onPointerMove={e => trackPanelSpotlight(mainPanelRef, e)}
               initial={
                 prefersReducedMotion
@@ -486,24 +607,36 @@ function LandingPage() {
               }
               transition={{ duration: 0.92, delay: 0.42, ease: EASE_OUT }}
             >
-              <div className="vw-panel-specular" aria-hidden="true" />
-              <div className="vw-panel-placeholder-content">
-                <span className="vw-placeholder-tag is-multiline">
-                  {t.hero.mainPanelLines.map(line => (
-                    <span key={line}>{line}</span>
-                  ))}
-                </span>
+              <video
+                ref={video1Ref}
+                className="vw-panel-video"
+                src={videoPanel1}
+                poster={videoPoster1}
+                muted
+                loop
+                playsInline
+                preload="auto"
+                aria-label={t.hero.mainVideoAlt}
+                onLoadedData={handleVideo1Ready}
+                onCanPlay={handleVideo1Ready}
+                onCanPlayThrough={handleVideo1Ready}
+                onTimeUpdate={handleVideo1TimeUpdate}
+              />
+              <div className={`vw-video-loader${videosSynced ? ' is-hidden' : ''}`} aria-hidden={videosSynced}>
+                <span className="vw-video-spinner" aria-hidden="true" />
+                <span className="vw-video-loader-text">{t.hero.videoLoading}</span>
               </div>
+              <div className="vw-panel-specular" aria-hidden="true" />
             </m.div>
 
-            {/* Secondary Floating Output Video Panel Placeholder (Bottom-Left) */}
+            {/* Secondary Floating Synchronized Projector Output Video Panel (Video 2) */}
             <m.div
               className="vw-video-panel-output-wrap"
               style={prefersReducedMotion ? undefined : { transform: outTransform }}
             >
               <m.div
                 ref={outputPanelRef}
-                className="vw-video-panel-output"
+                className={`vw-video-panel-output${videosSynced ? ' is-playing' : ' is-loading'}`}
                 onPointerMove={e => trackPanelSpotlight(outputPanelRef, e)}
                 initial={
                   prefersReducedMotion
@@ -517,14 +650,24 @@ function LandingPage() {
                 }
                 transition={{ duration: 0.95, delay: 0.54, ease: EASE_OUT }}
               >
-                <div className="vw-panel-specular" aria-hidden="true" />
-                <div className="vw-panel-placeholder-content">
-                  <span className="vw-placeholder-tag is-multiline">
-                    {t.hero.outputPanelLines.map(line => (
-                      <span key={line}>{line}</span>
-                    ))}
-                  </span>
+                <video
+                  ref={video2Ref}
+                  className="vw-panel-video"
+                  src={videoPanelOutput}
+                  poster={videoPosterOutput}
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  aria-label={t.hero.outputVideoAlt}
+                  onLoadedData={handleVideo2Ready}
+                  onCanPlay={handleVideo2Ready}
+                  onCanPlayThrough={handleVideo2Ready}
+                />
+                <div className={`vw-video-loader is-compact${videosSynced ? ' is-hidden' : ''}`} aria-hidden={videosSynced}>
+                  <span className="vw-video-spinner" aria-hidden="true" />
                 </div>
+                <div className="vw-panel-specular" aria-hidden="true" />
               </m.div>
             </m.div>
           </m.div>
