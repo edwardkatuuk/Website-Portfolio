@@ -26,15 +26,29 @@ function renderVanoWorshipHtml(lang, isIdRoute) {
     .map(spec => `<li class="vw-spec-item"><span>${escapeHtml(spec.label)}</span></li>`)
     .join('');
 
+  const bentoSpanBySlot = {
+    'alpha-ndi': 'is-span-7',
+    'lyric-animations': 'is-span-5',
+    'vj-studio': 'is-span-4',
+    'offline-bible': 'is-span-4',
+    'qr-phone-cam': 'is-span-4',
+    'stage-presets': 'is-span-6',
+    'split-cam': 'is-span-6',
+    'dual-display': 'is-span-6',
+    'profile-packs': 'is-span-6',
+  };
+
   const slotsHtml = t.features.slots
     .map(
       slot => `
-        <article class="vw-bloom-card vw-feature-card">
+        <article class="vw-bloom-card vw-feature-card ${bentoSpanBySlot[slot.id] || ''}">
+          <div class="vw-feature-media-wrap">
+            <div class="vw-feature-media" role="img" aria-label="${escapeHtml(slot.label || slot.title)}"></div>
+          </div>
           <div class="vw-feature-copy">
             <h3 class="vw-feature-title">${escapeHtml(slot.title)}</h3>
             <p class="vw-feature-desc">${escapeHtml(slot.desc)}</p>
           </div>
-          <div class="vw-feature-media" role="img" aria-label="${escapeHtml(slot.label || slot.title)}"></div>
         </article>`
     )
     .join('');
@@ -97,9 +111,14 @@ function renderVanoWorshipHtml(lang, isIdRoute) {
             </div>
           </div>
           <div class="vw-post-ridge-stage">
-            <div class="vw-features-band">
+            <section class="vw-features-band" aria-labelledby="features-heading">
+              <header class="vw-features-head">
+                <span class="vw-features-eyebrow">${escapeHtml(t.features.eyebrow)}</span>
+                <h2 id="features-heading" class="vw-features-title">${escapeHtml(t.features.titleStart)} <em class="vw-serif-bloom">${escapeHtml(t.features.titleEm)}</em></h2>
+                <p class="vw-features-lead">${escapeHtml(t.features.lead)}</p>
+              </header>
               <div class="vw-features-grid">${slotsHtml}</div>
-            </div>
+            </section>
             <section id="faq" class="vw-faq-band" aria-labelledby="faq-heading">
               <div class="vw-faq-head">
                 <div class="vw-faq-head-grid">

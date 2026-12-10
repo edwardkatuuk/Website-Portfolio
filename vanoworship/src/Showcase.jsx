@@ -15,6 +15,7 @@ import {
   BookOpen,
   Download,
   Heart,
+  Maximize2,
   Monitor,
   QrCode,
   Radio,
@@ -35,16 +36,16 @@ import featSplitCam from '../Assets/features/feat-07-split-cam.webp';
 import featDualDisplay from '../Assets/features/feat-08-dual-display.webp';
 import featProfilePacks from '../Assets/features/feat-09-profile-packs.webp';
 
-const FEATURE_SCREENSHOTS = {
-  'alpha-ndi': featAlphaNdi,
-  'lyric-animations': featTextAnimations,
-  'vj-studio': featVjStudio,
-  'offline-bible': featOfflineBible,
-  'stage-presets': featStagePresets,
-  'qr-phone-cam': featQrPhoneCam,
-  'split-cam': featSplitCam,
-  'dual-display': featDualDisplay,
-  'profile-packs': featProfilePacks,
+const FEATURE_MEDIA = {
+  'alpha-ndi': { src: featAlphaNdi, width: 1434, height: 806, span: 'is-span-7' },
+  'lyric-animations': { src: featTextAnimations, width: 1400, height: 1145, span: 'is-span-5' },
+  'vj-studio': { src: featVjStudio, width: 1426, height: 1070, span: 'is-span-4' },
+  'offline-bible': { src: featOfflineBible, width: 1426, height: 1070, span: 'is-span-4' },
+  'qr-phone-cam': { src: featQrPhoneCam, width: 1276, height: 957, span: 'is-span-4' },
+  'stage-presets': { src: featStagePresets, width: 1434, height: 806, span: 'is-span-6' },
+  'split-cam': { src: featSplitCam, width: 1600, height: 900, span: 'is-span-6' },
+  'dual-display': { src: featDualDisplay, width: 1434, height: 806, span: 'is-span-6' },
+  'profile-packs': { src: featProfilePacks, width: 1434, height: 806, span: 'is-span-6' },
 };
 
 const EASE_OUT = [0.23, 1, 0.32, 1];
@@ -221,8 +222,7 @@ function BloomCard({ children, className = '', delay = 0 }) {
           ? { opacity: 0 }
           : {
               opacity: 0,
-              transform: 'translate3d(0, 26px, 0) scale(0.965)',
-              filter: 'blur(4px)',
+              transform: 'translate3d(0, 22px, 0) scale(0.97)',
             }
       }
       whileInView={
@@ -231,13 +231,12 @@ function BloomCard({ children, className = '', delay = 0 }) {
           : {
               opacity: 1,
               transform: 'translate3d(0, 0px, 0) scale(1)',
-              filter: 'blur(0px)',
             }
       }
       viewport={{ once: false, amount: 0.08 }}
       transition={{
-        duration: reduceMotion ? 0.25 : 0.7,
-        delay: reduceMotion ? 0 : delay,
+        duration: reduceMotion ? 0.22 : 0.62,
+        delay: reduceMotion ? 0 : Math.min(delay, 0.32),
         ease: EASE_OUT,
       }}
     >
@@ -247,7 +246,7 @@ function BloomCard({ children, className = '', delay = 0 }) {
 }
 
 /**
- * Editorial worship-team feature card: explanation text above + crisp 16:9 media slot below.
+ * Editorial Bento feature card: framed VanoWorship screenshot above + concise copy anchored below.
  */
 function FeatureRoleCard({
   slot,
@@ -258,7 +257,8 @@ function FeatureRoleCard({
   onTouchHoldCancel,
   onPinnedOpen,
 }) {
-  const screenshot = FEATURE_SCREENSHOTS[slot.id];
+  const media = FEATURE_MEDIA[slot.id];
+  const screenshot = media?.src;
   const holdTimerRef = useRef(null);
   const pointerOriginRef = useRef(null);
   const holdFiredRef = useRef(false);
@@ -274,11 +274,11 @@ function FeatureRoleCard({
 
   const handlePointerEnter = useCallback(
     e => {
-      if (screenshot && e.pointerType === 'mouse') {
-        onHoverStart(slot, screenshot);
+      if (media && e.pointerType === 'mouse') {
+        onHoverStart(slot, media);
       }
     },
-    [screenshot, slot, onHoverStart]
+    [media, slot, onHoverStart]
   );
 
   const handlePointerLeave = useCallback(
@@ -293,16 +293,16 @@ function FeatureRoleCard({
 
   const handlePointerDown = useCallback(
     e => {
-      if (!screenshot || e.pointerType === 'mouse') return;
+      if (!media || e.pointerType === 'mouse') return;
       clearHoldTimer();
       holdFiredRef.current = false;
       pointerOriginRef.current = { x: e.clientX, y: e.clientY };
       holdTimerRef.current = window.setTimeout(() => {
         holdFiredRef.current = true;
-        onTouchHoldStart(slot, screenshot);
+        onTouchHoldStart(slot, media);
       }, 210);
     },
-    [screenshot, slot, onTouchHoldStart, clearHoldTimer]
+    [media, slot, onTouchHoldStart, clearHoldTimer]
   );
 
   const handlePointerMove = useCallback(
@@ -325,66 +325,76 @@ function FeatureRoleCard({
       holdFiredRef.current = false;
       if (wasHeld) {
         onTouchHoldCancel();
-      } else if (e.type === 'pointerup' && pointerOriginRef.current && screenshot) {
+      } else if (e.type === 'pointerup' && pointerOriginRef.current && media) {
         const dx = e.clientX - pointerOriginRef.current.x;
         const dy = e.clientY - pointerOriginRef.current.y;
         if (dx * dx + dy * dy <= 100) {
-          onPinnedOpen(slot, screenshot);
+          onPinnedOpen(slot, media);
         }
       }
       pointerOriginRef.current = null;
     },
-    [clearHoldTimer, onTouchHoldCancel, onPinnedOpen, slot, screenshot]
+    [clearHoldTimer, onTouchHoldCancel, onPinnedOpen, slot, media]
   );
 
   const handleKeyDown = useCallback(
     e => {
-      if (!screenshot) return;
+      if (!media) return;
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        onPinnedOpen(slot, screenshot);
+        onPinnedOpen(slot, media);
       }
     },
-    [screenshot, slot, onPinnedOpen]
+    [media, slot, onPinnedOpen]
   );
 
   return (
-    <BloomCard className="vw-feature-card" delay={index * 0.04}>
+    <BloomCard
+      className={`vw-feature-card ${media?.span || ''}`.trim()}
+      delay={index * 0.045}
+    >
       <div className="vw-feature-slot-rim" aria-hidden="true" />
+      <div className="vw-feature-media-wrap">
+        <div
+          className={`vw-feature-media${screenshot ? ' is-zoomable' : ''}`}
+          role={screenshot ? 'button' : undefined}
+          tabIndex={screenshot ? 0 : undefined}
+          aria-label={screenshot ? slot.title : undefined}
+          onPointerEnter={handlePointerEnter}
+          onPointerLeave={handlePointerLeave}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUpOrCancel}
+          onPointerCancel={handlePointerUpOrCancel}
+          onKeyDown={handleKeyDown}
+          onContextMenu={e => {
+            if (screenshot) e.preventDefault();
+          }}
+        >
+          {screenshot ? (
+            <>
+              <img
+                className="vw-feature-img"
+                src={screenshot}
+                alt={slot.label || slot.title}
+                width={media.width}
+                height={media.height}
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+              />
+              <span className="vw-feature-zoom-badge" aria-hidden="true">
+                <Maximize2 size={12} strokeWidth={2} />
+              </span>
+            </>
+          ) : (
+            <span className="vw-placeholder-tag">{slot.label}</span>
+          )}
+        </div>
+      </div>
       <div className="vw-feature-copy">
         <h3 className="vw-feature-title">{slot.title}</h3>
         <p className="vw-feature-desc">{slot.desc}</p>
-      </div>
-      <div
-        className={`vw-feature-media${screenshot ? ' is-zoomable' : ''}`}
-        role={screenshot ? 'button' : undefined}
-        tabIndex={screenshot ? 0 : undefined}
-        aria-label={screenshot ? slot.title : undefined}
-        onPointerEnter={handlePointerEnter}
-        onPointerLeave={handlePointerLeave}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUpOrCancel}
-        onPointerCancel={handlePointerUpOrCancel}
-        onKeyDown={handleKeyDown}
-        onContextMenu={e => {
-          if (screenshot) e.preventDefault();
-        }}
-      >
-        {screenshot ? (
-          <img
-            className="vw-feature-img"
-            src={screenshot}
-            alt={slot.label || slot.title}
-            width={1280}
-            height={720}
-            loading="lazy"
-            decoding="async"
-            draggable={false}
-          />
-        ) : (
-          <span className="vw-placeholder-tag">{slot.label}</span>
-        )}
       </div>
     </BloomCard>
   );
@@ -397,6 +407,13 @@ function FeatureRoleCard({
 function FeatureLightbox({ active, reduceMotion, onDismiss }) {
   if (typeof document === 'undefined') return null;
   const isInteractive = active?.mode === 'pinned';
+  const media = active?.media;
+  const aspectStyle = media
+    ? {
+        aspectRatio: `${media.width} / ${media.height}`,
+        width: `min(94vw, 66rem, calc(78vh * ${media.width} / ${media.height}))`,
+      }
+    : undefined;
 
   return createPortal(
     <AnimatePresence>
@@ -413,7 +430,7 @@ function FeatureLightbox({ active, reduceMotion, onDismiss }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.24, ease: EASE_OUT }}
+            transition={{ duration: 0.22, ease: EASE_OUT }}
             onClick={isInteractive ? onDismiss : undefined}
           />
           <div
@@ -423,10 +440,11 @@ function FeatureLightbox({ active, reduceMotion, onDismiss }) {
             <m.figure
               key={`vw-lightbox-${active.slot.id}`}
               className="vw-lightbox-figure"
+              style={aspectStyle ? { width: aspectStyle.width } : undefined}
               initial={
                 reduceMotion
                   ? { opacity: 0 }
-                  : { opacity: 0, transform: 'translate3d(0, 12px, 0) scale(0.93)' }
+                  : { opacity: 0, transform: 'translate3d(0, 12px, 0) scale(0.94)' }
               }
               animate={
                 reduceMotion
@@ -438,16 +456,19 @@ function FeatureLightbox({ active, reduceMotion, onDismiss }) {
                   ? { opacity: 0 }
                   : { opacity: 0, transform: 'translate3d(0, 8px, 0) scale(0.95)' }
               }
-              transition={{ duration: 0.26, ease: EASE_OUT }}
+              transition={{ duration: 0.24, ease: EASE_OUT }}
               onClick={isInteractive ? e => e.stopPropagation() : undefined}
             >
-              <div className="vw-lightbox-media">
+              <div
+                className="vw-lightbox-media"
+                style={aspectStyle ? { aspectRatio: aspectStyle.aspectRatio } : undefined}
+              >
                 <img
                   className="vw-lightbox-img"
-                  src={active.screenshot}
+                  src={media?.src}
                   alt={active.slot.label || active.slot.title}
-                  width={1280}
-                  height={720}
+                  width={media?.width || 1280}
+                  height={media?.height || 720}
                   draggable={false}
                 />
                 {isInteractive && (
@@ -497,12 +518,12 @@ export const ValleyAndShowcase = memo(function ValleyAndShowcase({
   }, []);
 
   const handleFeatureHoverStart = useCallback(
-    (slot, screenshot) => {
+    (slot, media) => {
       clearHoverIntent();
       hoverIntentRef.current = window.setTimeout(() => {
         setActivePreview(curr => {
           if (curr?.mode === 'pinned') return curr;
-          return { slot, screenshot, mode: 'hover' };
+          return { slot, media, mode: 'hover' };
         });
       }, 95);
     },
@@ -521,9 +542,9 @@ export const ValleyAndShowcase = memo(function ValleyAndShowcase({
   );
 
   const handleTouchHoldStart = useCallback(
-    (slot, screenshot) => {
+    (slot, media) => {
       clearHoverIntent();
-      setActivePreview({ slot, screenshot, mode: 'touch-hold' });
+      setActivePreview({ slot, media, mode: 'touch-hold' });
     },
     [clearHoverIntent]
   );
@@ -533,9 +554,9 @@ export const ValleyAndShowcase = memo(function ValleyAndShowcase({
   }, []);
 
   const handlePinnedOpen = useCallback(
-    (slot, screenshot) => {
+    (slot, media) => {
       clearHoverIntent();
-      setActivePreview({ slot, screenshot, mode: 'pinned' });
+      setActivePreview({ slot, media, mode: 'pinned' });
     },
     [clearHoverIntent]
   );
@@ -786,16 +807,36 @@ export const ValleyAndShowcase = memo(function ValleyAndShowcase({
               <div className="vw-sanctuary-top-fade" />
             </div>
 
-            {/* 6 Core Feature Cards (3x2 grid on desktop, 16:9 "FOTO FITUR" frames below copy) */}
-            <div className="vw-features-band">
+            {/* Built for Sunday. Nothing locked. Header + 9-Card Bento Feature Showcase */}
+            <section className="vw-features-band" aria-labelledby="features-heading">
+              <InOutReveal as="header" className="vw-features-head" distance={20} scale={0.985}>
+                <AnimatePresence mode="wait">
+                  <m.div
+                    key={`feat-head-${lang}`}
+                    className="vw-features-head-inner"
+                    initial={reduceMotion ? { opacity: 0 } : { opacity: 0, filter: 'blur(4px)' }}
+                    animate={{ opacity: 1, filter: 'blur(0px)' }}
+                    exit={reduceMotion ? { opacity: 0 } : { opacity: 0, filter: 'blur(4px)' }}
+                    transition={{ duration: 0.3, ease: EASE_OUT }}
+                  >
+                    <span className="vw-features-eyebrow">{t.features.eyebrow}</span>
+                    <h2 id="features-heading" className="vw-features-title">
+                      {t.features.titleStart}{' '}
+                      <em className="vw-serif-bloom">{t.features.titleEm}</em>
+                    </h2>
+                    <p className="vw-features-lead">{t.features.lead}</p>
+                  </m.div>
+                </AnimatePresence>
+              </InOutReveal>
+
               <AnimatePresence mode="wait">
                 <m.div
                   key={`feat-${lang}`}
                   className="vw-features-grid"
-                  initial={reduceMotion ? { opacity: 0 } : { opacity: 0, filter: 'blur(4px)' }}
-                  animate={{ opacity: 1, filter: 'blur(0px)' }}
-                  exit={reduceMotion ? { opacity: 0 } : { opacity: 0, filter: 'blur(4px)' }}
-                  transition={{ duration: 0.3, ease: EASE_OUT }}
+                  initial={reduceMotion ? { opacity: 0 } : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={reduceMotion ? { opacity: 0 } : { opacity: 0 }}
+                  transition={{ duration: 0.24, ease: EASE_OUT }}
                 >
                   {t.features.slots.map((slot, idx) => (
                     <FeatureRoleCard
@@ -811,7 +852,7 @@ export const ValleyAndShowcase = memo(function ValleyAndShowcase({
                   ))}
                 </m.div>
               </AnimatePresence>
-            </div>
+            </section>
 
           {/* 2-Column Split Header + 2-Column Interactive FAQ Cards */}
           <section id="faq" className="vw-faq-band" aria-labelledby="faq-heading">
