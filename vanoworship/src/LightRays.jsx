@@ -482,10 +482,7 @@ const LightRays = ({
       last = performance.now();
       raf = requestAnimationFrame(frame);
     };
-    wakeRef.current = () => {
-      resize();
-      wake();
-    };
+    wakeRef.current = resize;
 
     const locate = event => {
       const rect = container.getBoundingClientRect();
@@ -501,7 +498,8 @@ const LightRays = ({
     };
 
     const onPointerMove = event => {
-    if (reduced || event.pointerType === 'touch') return;
+      const { follow, cursorShadow } = settingsRef.current;
+      if (reduced || !activeRef.current || !visible || event.pointerType === 'touch' || (!follow && !cursorShadow)) return;
       const spot = locate(event);
       if (!pointer.inside && spot.inside) {
         shade.x = spot.x;
@@ -515,8 +513,7 @@ const LightRays = ({
     };
     const onPointerDown = event => {
       const s = settingsRef.current;
-      const spot = locate(event);
-      if (!spot.inside || !s.clickPulse || reduced) return;
+      if (!s.clickPulse || reduced || !activeRef.current || !visible || !locate(event).inside) return;
       pulses.push({ age: 0 });
       if (pulses.length > MAX_PULSES) pulses.shift();
       wake();
@@ -544,10 +541,7 @@ const LightRays = ({
     canvas.addEventListener('webglcontextlost', onLost);
     canvas.addEventListener('webglcontextrestored', onRestored);
 
-    const resizeObserver = new ResizeObserver(() => {
-      resize();
-      wake();
-    });
+    const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(container);
 
     const intersection = new IntersectionObserver(entries => {

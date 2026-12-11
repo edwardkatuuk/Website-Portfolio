@@ -67,7 +67,7 @@ function renderVanoWorshipHtml(lang, isIdRoute) {
     )
     .join('');
 
-  return `<div class="vanoworship-page">
+  return `<div class="vanoworship-page" data-prerendered>
       <div class="vw-top-controls" data-ready="true">
         <nav class="lang-switcher" aria-label="${escapeHtml(t.switcherAria)}">
           <a class="lang-btn${lang === 'en' ? ' is-active' : ''}" href="${isIdRoute ? '../' : './'}">ENG</a>
@@ -178,7 +178,7 @@ function renderPortfolioHtml(portfolioData, contacts) {
     })
     .join('');
 
-  return `<main class="portfolio-stage" style="padding:2rem;max-width:56rem;margin:0 auto;color:#f4f4f6;">
+  return `<main class="portfolio-stage" data-prerendered style="padding:2rem;max-width:56rem;margin:0 auto;color:#f4f4f6;">
       <section aria-labelledby="card-about-name">
         <h1 id="card-about-name">Estevano E. Katuuk (Edward Katuuk)</h1>
         <p>Designer, photographer, video editor from Indonesia, and creator of VanoWorship — a free, offline worship presentation software for Windows.</p>

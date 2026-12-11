@@ -116,44 +116,6 @@ button {
 }
 
 /* ============================================================
-   STAGE LOADER
-   ============================================================ */
-
-.stage-loader {
-  position: fixed;
-  inset: 0;
-  z-index: 120;
-  display: grid;
-  place-items: center;
-  background: var(--bg-obsidian);
-  pointer-events: auto;
-  transition: opacity 360ms var(--ease-out);
-}
-
-.stage-loader[data-ready="true"] {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.stage-loader-track {
-  width: min(9.5rem, 42vw);
-  height: 3px;
-  border-radius: var(--radius-pill);
-  background: rgb(255 255 255 / 10%);
-  overflow: hidden;
-}
-
-.stage-loader-fill {
-  width: 100%;
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, #5ea7ff 0%, #c8e2ff 100%);
-  transform-origin: left center;
-  transform: scaleX(var(--boot-progress, 0.2));
-  transition: transform 280ms var(--ease-out);
-}
-
-/* ============================================================
    TOP-RIGHT LANGUAGE SWITCHER + QUICK DOWNLOAD PILL
    ============================================================ */
 
@@ -589,6 +551,8 @@ button {
 
 .vw-video-loader.is-hidden {
   opacity: 0;
+  visibility: hidden;
+  transition: opacity 280ms var(--ease-out), visibility 0s 280ms;
 }
 
 .vw-video-spinner {
@@ -693,7 +657,6 @@ button {
     #05070b 172vw,
     #05070b 100%
   );
-  will-change: transform;
   pointer-events: none;
 }
 
@@ -953,6 +916,14 @@ button {
   overflow: clip;
 }
 
+@media (hover: none) and (pointer: coarse) {
+  .vw-sanctuary-sticky {
+    /* Keep the sticky backdrop fully covered without resizing it with the browser toolbar. */
+    height: 100vh;
+    height: 100lvh;
+  }
+}
+
 .vw-sanctuary-top-fade {
   position: absolute;
   top: 0;
@@ -1120,7 +1091,7 @@ button {
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
 }
 
 .vw-feature-card.is-span-5 .vw-feature-media {

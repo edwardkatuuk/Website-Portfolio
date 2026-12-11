@@ -6,6 +6,7 @@ import GradientASCII from './components/GradientASCII';
 import Lanyard from './components/Lanyard';
 import portrait from '../Assets/edward-badge.webp';
 import contacts from './contacts.json';
+import { useStageLoader } from '../../shared/useStageLoader';
 import './styles.css';
 
 const loadWorks = () => import('./components/Works');
@@ -27,6 +28,7 @@ function Portfolio() {
   const [asciiReady, setAsciiReady] = useState(false);
   const [lanyardReady, setLanyardReady] = useState(false);
   const [siteReady, setSiteReady] = useState(false);
+  useStageLoader(siteReady);
   const handleAsciiReady = useCallback(() => setAsciiReady(true), []);
   const handleLanyardReady = useCallback(() => setLanyardReady(true), []);
   const turn = useRef(null);
@@ -164,9 +166,6 @@ function Portfolio() {
 
   return (
     <main className="portfolio-stage" data-works={showsWorks} onKeyDown={handleEscape}>
-      <div className="stage-loader" data-ready={siteReady} aria-hidden={siteReady}>
-        <div className="stage-loader-bar" />
-      </div>
       <div className="portfolio-slide">
         <div className="portfolio" data-ready={siteReady} data-back={flipped} data-resumed={returnedFromVano} inert={showsWorks || !siteReady}>
           <GradientASCII

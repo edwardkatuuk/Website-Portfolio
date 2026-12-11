@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
   AnimatePresence,
@@ -59,60 +59,52 @@ const specIcons = {
   ndi: Radio,
 };
 
-/**
- * Single character driven directly by a scroll MotionValue (zero React re-renders per scroll frame).
- */
-function ScrubChar({ char, progress, start, end, minOpacity = 0.2, maxOpacity = 1 }) {
-  const opacity = useTransform(progress, [start, end], [minOpacity, maxOpacity]);
-  return (
-    <m.span className="vw-scrub-char" style={{ opacity }}>
-      {char}
-    </m.span>
-  );
-}
-
-/**
- * Splits a string into non-breaking word groups of individually scroll-scrubbed characters.
- */
 function ScrubTextRun({ text, progress, charOffset, totalChars, startSpan = 0, endSpan = 0.78, minOpacity = 0.2, maxOpacity = 1 }) {
-  const words = useMemo(() => text.split(' '), [text]);
+  const runRef = useRef(null);
   const span = Math.max(0.01, endSpan - startSpan);
   const charWindow = Math.min(0.18, span * 0.24);
-  let cursor = charOffset;
 
-  return words.map((word, wIdx) => {
-    const chars = Array.from(word);
-    const wordEl = (
-      <span key={`${wIdx}-${word}`} className="vw-scrub-word">
-        {chars.map((ch, cIdx) => {
-          const idx = cursor++;
-          const ratio = totalChars > 1 ? idx / (totalChars - 1) : 0;
-          const start = startSpan + ratio * Math.max(0.01, span - charWindow);
-          const end = Math.min(1, start + charWindow);
-          return (
-            <ScrubChar
-              key={cIdx}
-              char={ch}
-              progress={progress}
-              start={start}
-              end={end}
-              minOpacity={minOpacity}
-              maxOpacity={maxOpacity}
-            />
-          );
-        })}
-      </span>
-    );
-    if (wIdx < words.length - 1) {
-      cursor++; // account for space
-      return (
-        <span key={`w-${wIdx}`}>
-          {wordEl}{' '}
-        </span>
-      );
-    }
-    return wordEl;
-  });
+  useLayoutEffect(() => {
+    const letters = Array.from(runRef.current.querySelectorAll('.vw-scrub-char'), element => {
+      const index = charOffset + Number(element.dataset.charIndex);
+      const ratio = totalChars > 1 ? index / (totalChars - 1) : 0;
+      const start = startSpan + ratio * Math.max(0.01, span - charWindow);
+      const end = Math.min(1, start + charWindow);
+      return { element, start, range: end - start, opacity: undefined };
+    });
+
+    // Keep the same stagger and spring with one subscription per text run.
+    const paint = value => {
+      for (const letter of letters) {
+        const position = Math.min(1, Math.max(0, (value - letter.start) / letter.range));
+        const opacity = minOpacity + (maxOpacity - minOpacity) * position;
+        if (opacity === letter.opacity) continue;
+        letter.opacity = opacity;
+        letter.element.style.opacity = opacity;
+      }
+    };
+    paint(progress.get());
+    return progress.on('change', paint);
+  }, [text, progress, charOffset, totalChars, startSpan, span, charWindow, minOpacity, maxOpacity]);
+
+  const words = text.split(' ');
+  let index = 0;
+  return (
+    <span ref={runRef} style={{ display: 'contents' }}>
+      {words.map((word, wordIndex) => {
+        const wordElement = (
+          <span key={wordIndex} className="vw-scrub-word">
+            {Array.from(word, (char, charIndex) => (
+              <span key={charIndex} className="vw-scrub-char" data-char-index={index++}>{char}</span>
+            ))}
+          </span>
+        );
+        if (wordIndex === words.length - 1) return wordElement;
+        index++; // Include the space in the original stagger.
+        return <span key={wordIndex}>{wordElement}{' '}</span>;
+      })}
+    </span>
+  );
 }
 
 function ScrubSpecItem({ icon: Icon, label, progress, charOffset, totalChars }) {
@@ -253,6 +245,7 @@ function FeatureRoleCard({
   index,
   onHoverStart,
   onHoverEnd,
+  onHoverMove,
   onTouchHoldStart,
   onTouchHoldCancel,
   onPinnedOpen,
@@ -307,14 +300,23 @@ function FeatureRoleCard({
 
   const handlePointerMove = useCallback(
     e => {
-      if (!holdTimerRef.current || !pointerOriginRef.current || e.pointerType === 'mouse') return;
+      if (e.pointerType === 'mouse') {
+        if (media) onHoverMove(slot, media);
+        return;
+      }
+      if (!pointerOriginRef.current) return;
       const dx = e.clientX - pointerOriginRef.current.x;
       const dy = e.clientY - pointerOriginRef.current.y;
       if (dx * dx + dy * dy > 100) {
         clearHoldTimer();
+        pointerOriginRef.current = null;
+        if (holdFiredRef.current) {
+          holdFiredRef.current = false;
+          onTouchHoldCancel();
+        }
       }
     },
-    [clearHoldTimer]
+    [clearHoldTimer, media, onHoverMove, onTouchHoldCancel, slot]
   );
 
   const handlePointerUpOrCancel = useCallback(
@@ -509,6 +511,7 @@ export const ValleyAndShowcase = memo(function ValleyAndShowcase({
   const [openFaqId, setOpenFaqId] = useState(null);
   const [activePreview, setActivePreview] = useState(null);
   const hoverIntentRef = useRef(null);
+  const hoverPausedRef = useRef(false);
 
   const clearHoverIntent = useCallback(() => {
     if (hoverIntentRef.current) {
@@ -519,6 +522,7 @@ export const ValleyAndShowcase = memo(function ValleyAndShowcase({
 
   const handleFeatureHoverStart = useCallback(
     (slot, media) => {
+      if (hoverPausedRef.current) return;
       clearHoverIntent();
       hoverIntentRef.current = window.setTimeout(() => {
         setActivePreview(curr => {
@@ -529,6 +533,12 @@ export const ValleyAndShowcase = memo(function ValleyAndShowcase({
     },
     [clearHoverIntent]
   );
+
+  const handleFeatureHoverMove = useCallback((slot, media) => {
+    if (!hoverPausedRef.current) return;
+    hoverPausedRef.current = false;
+    handleFeatureHoverStart(slot, media);
+  }, [handleFeatureHoverStart]);
 
   const handleFeatureHoverEnd = useCallback(
     slotId => {
@@ -574,22 +584,30 @@ export const ValleyAndShowcase = memo(function ValleyAndShowcase({
     const onTouchRelease = () => {
       setActivePreview(curr => (curr?.mode === 'touch-hold' ? null : curr));
     };
-    const onWheelDismissHover = () => {
-      setActivePreview(curr => (curr?.mode === 'hover' ? null : curr));
-    };
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('pointerup', onTouchRelease, { passive: true });
     window.addEventListener('pointercancel', onTouchRelease, { passive: true });
-    window.addEventListener('wheel', onWheelDismissHover, { passive: true });
     return () => {
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('pointerup', onTouchRelease);
       window.removeEventListener('pointercancel', onTouchRelease);
-      window.removeEventListener('wheel', onWheelDismissHover);
     };
   }, [activePreview, handleDismissPreview]);
 
-  useEffect(() => () => clearHoverIntent(), [clearHoverIntent]);
+  useEffect(() => {
+    const onWheel = () => {
+      // Scrolling a new card under a stationary pointer should not reopen the preview.
+      if (hoverPausedRef.current) return;
+      hoverPausedRef.current = true;
+      clearHoverIntent();
+      setActivePreview(curr => (curr?.mode === 'hover' ? null : curr));
+    };
+    window.addEventListener('wheel', onWheel, { passive: true });
+    return () => {
+      window.removeEventListener('wheel', onWheel);
+      clearHoverIntent();
+    };
+  }, [clearHoverIntent]);
 
   // Continuous Dolly In + gentle vertical parallax across Ridge exit -> Features -> FAQ -> Footer
   const { scrollYProgress: sanctuaryRaw } = useScroll({
@@ -685,7 +703,6 @@ export const ValleyAndShowcase = memo(function ValleyAndShowcase({
             height="6416"
             alt=""
             decoding="async"
-            fetchPriority="high"
           />
         </m.div>
 
@@ -845,6 +862,7 @@ export const ValleyAndShowcase = memo(function ValleyAndShowcase({
                       index={idx}
                       onHoverStart={handleFeatureHoverStart}
                       onHoverEnd={handleFeatureHoverEnd}
+                      onHoverMove={handleFeatureHoverMove}
                       onTouchHoldStart={handleTouchHoldStart}
                       onTouchHoldCancel={handleTouchHoldCancel}
                       onPinnedOpen={handlePinnedOpen}
