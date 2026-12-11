@@ -50,6 +50,12 @@ const FEATURE_MEDIA = {
 
 const EASE_OUT = [0.23, 1, 0.32, 1];
 const EASE_IN_OUT = [0.77, 0, 0.175, 1];
+const touchScroll = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+const nativeTouchReveal = touchScroll &&
+  window.CSS?.supports('animation-timeline: view()') &&
+  window.CSS?.supports('animation-range: entry');
+const touchRevealViewport = { once: false, amount: 0.01, margin: '180px 0px' };
+const revealViewport = touchScroll ? touchRevealViewport : { once: false, amount: 0.08 };
 
 const specIcons = {
   anim: Sparkles,
@@ -146,13 +152,25 @@ function InOutReveal({
   const reduceMotion = useReducedMotion();
   const MotionEl = m[as] || m.div;
 
+  if (nativeTouchReveal && !reduceMotion) {
+    const Element = as;
+    return (
+      <Element
+        className={`vw-touch-scroll-reveal ${className}`.trim()}
+        style={{ '--reveal-distance': `${distance}px`, '--reveal-scale': scale }}
+      >
+        {children}
+      </Element>
+    );
+  }
+
   if (reduceMotion) {
     return (
       <MotionEl
         className={className}
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
-        viewport={{ once: false, amount: 'some' }}
+        viewport={touchScroll ? touchRevealViewport : { once: false, amount: 'some' }}
         transition={{ duration: 0.25, delay: Math.min(delay, 0.12) }}
       >
         {children}
@@ -173,7 +191,7 @@ function InOutReveal({
         transform: 'translate3d(0, 0px, 0) scale(1)',
         filter: 'blur(0px)',
       }}
-      viewport={{ once: false, amount: 0.08 }}
+      viewport={revealViewport}
       transition={{
         duration: 0.72,
         delay,
@@ -204,10 +222,19 @@ function BloomCard({ children, className = '', delay = 0 }) {
     el.style.setProperty('--my', `${y.toFixed(1)}%`);
   }, []);
 
+  const cardClass = `vw-bloom-card ${className}`.trim();
+  if (nativeTouchReveal && !reduceMotion) {
+    return (
+      <article ref={cardRef} className={`vw-touch-scroll-reveal ${cardClass}`} onPointerMove={handlePointerMove}>
+        {children}
+      </article>
+    );
+  }
+
   return (
     <m.article
       ref={cardRef}
-      className={`vw-bloom-card ${className}`.trim()}
+      className={cardClass}
       onPointerMove={handlePointerMove}
       initial={
         reduceMotion
@@ -225,7 +252,7 @@ function BloomCard({ children, className = '', delay = 0 }) {
               transform: 'translate3d(0, 0px, 0) scale(1)',
             }
       }
-      viewport={{ once: false, amount: 0.08 }}
+      viewport={revealViewport}
       transition={{
         duration: reduceMotion ? 0.22 : 0.62,
         delay: reduceMotion ? 0 : Math.min(delay, 0.32),

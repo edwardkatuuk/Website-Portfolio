@@ -774,7 +774,6 @@ button {
 
 .vw-scrub-char {
   display: inline-block;
-  will-change: opacity;
 }
 
 .vw-scrub-accent {
@@ -989,6 +988,36 @@ button {
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: clamp(0.9rem, 1.45vw, 1.2rem);
   align-items: stretch;
+}
+
+.vw-touch-scroll-reveal {
+  animation: vw-touch-scroll-reveal auto var(--ease-out) both;
+  animation-timeline: view();
+}
+
+.vw-touch-scroll-reveal.vw-bloom-card {
+  --reveal-distance: 22px;
+  --reveal-scale: 0.97;
+  --reveal-blur: none;
+  --reveal-sharp: none;
+}
+
+.vw-touch-scroll-reveal:has(:focus-visible) {
+  animation: none;
+}
+
+@keyframes vw-touch-scroll-reveal {
+  entry 0%, exit 100% {
+    opacity: 0;
+    transform: translate3d(0, var(--reveal-distance), 0) scale(var(--reveal-scale));
+    filter: var(--reveal-blur, blur(4px));
+  }
+
+  entry 32%, exit 68% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: var(--reveal-sharp, blur(0));
+  }
 }
 
 .vw-bloom-card {
