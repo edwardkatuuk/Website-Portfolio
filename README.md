@@ -1,21 +1,259 @@
-# Edward Katuuk Portfolio + VanoWorship
+<div align="center">
 
-Jalankan perintah ini dari folder gabungan. Gunakan Node.js 22.12 atau lebih baru.
+# Edward Katuuk & VanoWorship
 
-```powershell
+**Creative portfolio of Estevano Edward Katuuk and the official home of VanoWorship — studio-grade church presentation software for Windows, free forever.**
+
+<p>
+  <a href="https://www.edwardkatuuk.my.id/"><img src="https://img.shields.io/badge/Portfolio-edwardkatuuk.my.id-0ea5e9?style=for-the-badge" alt="Live Portfolio" /></a>
+  <a href="https://www.edwardkatuuk.my.id/vanoworship/"><img src="https://img.shields.io/badge/VanoWorship-Official_Page-2563eb?style=for-the-badge" alt="VanoWorship Official Page" /></a>
+  <a href="https://github.com/edwardkatuuk/Website-Portfolio/releases/download/Installer_VanoWorship/VanoWorship-1.0.0-Setup.exe"><img src="https://img.shields.io/badge/Download-Windows_v1.0.0-16a34a?style=for-the-badge&logo=windows&logoColor=white" alt="Download VanoWorship v1.0.0 for Windows" /></a>
+  <img src="https://img.shields.io/badge/Price-%240_Free_Forever-111827?style=for-the-badge" alt="Free Forever" />
+</p>
+
+<p>
+  <a href="#about-edward-katuuk">About Edward Katuuk</a> ·
+  <a href="#vanoworship">VanoWorship</a> ·
+  <a href="#core-capabilities">Core Capabilities</a> ·
+  <a href="#inside-this-repository">Repository &amp; Stack</a> ·
+  <a href="#local-development">Local Development</a> ·
+  <a href="#connect--support">Connect &amp; Support</a>
+</p>
+
+</div>
+
+---
+
+## About Edward Katuuk
+
+<p align="center">
+  <img src="./public/og/portfolio-og.jpg" alt="Edward Katuuk — Designer, Photographer, Video Editor, and Creator of VanoWorship" width="100%" />
+</p>
+
+**Estevano Edward Katuuk** (**Edward Katuuk**) is a designer, photographer, videographer, video editor, and software creator from North Sulawesi, Indonesia. His work bridges visual storytelling and practical software engineering — combining creative media production with interactive web experiences and purpose-built desktop tools.
+
+At [`edwardkatuuk.my.id`](https://www.edwardkatuuk.my.id/), visitors are greeted by an interactive **3D physics-simulated lanyard badge** built with Three.js over an animated **Gradient ASCII** horizon canvas. Clicking or flipping the lanyard reveals his bio, creative archive, and direct gateway to **VanoWorship**.
+
+### Featured Creative Portfolio
+
+| Collection | Scope & Roles | Highlights |
+| :--- | :--- | :--- |
+| **Creators** | Photography, Videography, Video Editing, Graphic Design | Event photography for *Padelfluencer 2026* in North Sulawesi; cultural & historical video/design collaborations with *Dirrel Lukye* |
+| **Bank Indonesia** | Event Photography & Videography | Official photography for *Festival Pesona Selat Lembeh (FPSL) 2024* in Bitung and video production for *HijrahFest 2026* |
+| **The IMPK Journey** | Videography, Video Editing, Thumbnail Design | Multi-episode video podcast production and promotional video for the *IMPK Community* |
+| **Malesung Project** | Short-Form Editing & Social Graphic Design | Reels/Shorts editing and visual feed design concepts for a North Sulawesi news, education, and media platform |
+| **Bitcoin Goceng** | Thumbnail Design | Custom YouTube and social thumbnail systems for crypto & Web3 online media |
+| **Community Projects** | Documentary Video & Videotron Motion Graphics | *YTC 2025* & *GPVICTAL* church documentaries, *Pesta Rakyat Talawaan*, and *Sendratasik 2026 — Magnum Opus* videotron loops |
+
+---
+
+## VanoWorship
+
+<p align="center">
+  <img src="./public/og/vanoworship-og.jpg" alt="VanoWorship — Studio-Grade Church Presentation Software for Windows" width="100%" />
+</p>
+
+> **Studio-grade church presentation. Free forever.**  
+> Official Page: **[English](https://www.edwardkatuuk.my.id/vanoworship/)** · **[Bahasa Indonesia](https://www.edwardkatuuk.my.id/vanoworship/id/)** · Direct Installer: **[VanoWorship-1.0.0-Setup.exe](https://github.com/edwardkatuuk/Website-Portfolio/releases/download/Installer_VanoWorship/VanoWorship-1.0.0-Setup.exe)**
+
+Church worship and multimedia teams should never be locked out of reliable sanctuary tools by annual seat licenses, watermarks, or internet dependencies. **VanoWorship** is a native **Windows 10 & Windows 11 (64-bit)** church presentation application created by Edward Katuuk that unlocks every studio capability on volunteer laptops from day one — **$0 permanently, with no accounts, no subscriptions, and 100% offline reliability**.
+
+### Why Churches Choose VanoWorship
+
+- **Native Speed on Volunteer Laptops** — Engineered natively with **Rust** and **Tauri** rather than heavy browser runtimes, keeping RAM and GPU usage light during live services.
+- **100% Offline SQLite Engine** — Songs, service schedules, media backgrounds, portable profiles, and **31,102+ Bible verses** are stored locally so Sunday worship never relies on Wi-Fi or cloud logins.
+- **Familiar Three-Column Control Room** — Built around an intuitive **Schedule · Preview · Live** layout with dedicated `Songs`, `Scriptures`, `Media`, and `PPT` libraries plus one-click `Logo`, `Black`, `Clear`, and `LIVE` output overrides.
+- **Built for Both Sanctuary & Livestream** — Designed to drive sanctuary projectors, stage confidence monitors, wireless phone cameras, and transparent OBS/vMix broadcast feeds from one unified app.
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./public/og/vanoworship-workspace.jpg" alt="VanoWorship Three-Column Workspace with Schedule, Preview, Live, and NDI" width="100%" />
+      <sub><strong>Main Broadcast Workspace</strong> — Schedule, Preview, Live, Stage Preview, and NDI status</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="./public/og/vanoworship-preview.jpg" alt="VanoWorship Canvas Motion Studio and 3D Lyric Animation Presets" width="100%" />
+      <sub><strong>Canvas Motion Studio</strong> — Multi-layer slide editor with 40+ text animation presets</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+### Core Capabilities
+
+| Category | Feature | What It Delivers |
+| :--- | :--- | :--- |
+| **Broadcast & Live** | **60 FPS Alpha NDI®** | Streams razor-sharp transparent lyric overlays and lower-thirds over local LAN straight into **OBS Studio** or **vMix** without green screens, plus a local Transparent Browser Source URL. |
+| **Broadcast & Live** | **Instant VJ Mode & Studio** | Switches folder-organized worship video loops on the fly mid-song while Schedule, Preview, Live, and Stage View stay in lockstep. |
+| **Broadcast & Live** | **Live Split-Cam & Switcher** | Composites speaker or sanctuary cameras beside lyrics or PowerPoint slides with adjustable split ratios (e.g. `40:60`), zoom, mirror, and one-click `Split Cam` / `Full Cam` controls. |
+| **Design & Lyrics** | **Canvas & 40+ Animations** | Visual multi-layer slide designer featuring separate **In / Out** animation previews across *Written Effect*, *Kinetic & Masking*, *3D Perspective*, *Cinematic & Worship*, *Impact & Praise*, *Editorial & Glitch*, and *Classic* styles. |
+| **Scripture** | **KJV & TB Offline Bible** | Instant full-text search and one-click projection for both **King James Version (KJV)** and **Indonesian Terjemahan Baru (TB)** Bibles completely offline. |
+| **Camera & Stage** | **Wireless QR Phone Camera** | Scan a QR code from any smartphone browser on your church Wi-Fi to stream live camera video wirelessly with certificate export and automatic lower-third overlays. |
+| **Camera & Stage** | **5 Stage Display Presets** | Dedicated high-contrast confidence monitor feed with *Essentials*, *Stage Clock*, *Scripture Focus*, *Split Panel*, and *Current Only* layouts, plus custom verse sizing and Chords view. |
+| **Display Routing** | **Multi-Display & Safe Margin** | Automatically detects sanctuary displays (`Identify Screens`, `Test Screen`), sets output resolution, and adjusts edge safe margins without interrupting the operator view. |
+| **Service Sync** | **Profiles & `.vwpack` Sync** | Isolates songs and settings across Sunday services, youth events, or campuses into clean profiles and exports everything into one portable `.vwpack` bundle. |
+
+<details>
+<summary><strong>Explore All 9 Feature Screenshots</strong> (click to expand)</summary>
+<br />
+
+<table>
+  <tr>
+    <td width="33%" align="center">
+      <img src="./vanoworship/Assets/features/feat-01-alpha-ndi.webp" alt="60 FPS Alpha NDI Output Settings" width="100%" />
+      <sub><strong>60 FPS Alpha NDI®</strong></sub>
+    </td>
+    <td width="33%" align="center">
+      <img src="./vanoworship/Assets/features/feat-02-text-animations.webp" alt="Canvas & 40+ Text Animations" width="100%" />
+      <sub><strong>Canvas &amp; 40+ Animations</strong></sub>
+    </td>
+    <td width="33%" align="center">
+      <img src="./vanoworship/Assets/features/feat-03-vj-studio.webp" alt="Instant VJ Mode & Live Studio" width="100%" />
+      <sub><strong>Instant VJ Mode &amp; Studio</strong></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="center">
+      <img src="./vanoworship/Assets/features/feat-04-offline-bible.webp" alt="Offline KJV and TB Bible Projection" width="100%" />
+      <sub><strong>KJV &amp; TB Offline Bible</strong></sub>
+    </td>
+    <td width="33%" align="center">
+      <img src="./vanoworship/Assets/features/feat-05-stage-presets.webp" alt="5 Stage Display Confidence Monitor Presets" width="100%" />
+      <sub><strong>5 Stage Display Presets</strong></sub>
+    </td>
+    <td width="33%" align="center">
+      <img src="./vanoworship/Assets/features/feat-06-qr-phone-cam.webp" alt="Wireless QR Phone Camera Setup" width="100%" />
+      <sub><strong>Wireless QR Phone Camera</strong></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="center">
+      <img src="./vanoworship/Assets/features/feat-07-split-cam.webp" alt="Live Split-Cam and Switcher Dock" width="100%" />
+      <sub><strong>Live Split-Cam &amp; Switcher</strong></sub>
+    </td>
+    <td width="33%" align="center">
+      <img src="./vanoworship/Assets/features/feat-08-dual-display.webp" alt="Multi-Display Output Routing and Safe Margin" width="100%" />
+      <sub><strong>Multi-Display &amp; Safe Margin</strong></sub>
+    </td>
+    <td width="33%" align="center">
+      <img src="./vanoworship/Assets/features/feat-09-profile-packs.webp" alt="Manage Profiles and Portable .vwpack Export" width="100%" />
+      <sub><strong>Profiles &amp; .vwpack Sync</strong></sub>
+    </td>
+  </tr>
+</table>
+
+</details>
+
+### VanoWorship Desktop Technical Summary
+
+| Specification | Details |
+| :--- | :--- |
+| **Platform** | Windows 10 & Windows 11 (64-bit) via offline installer (`VanoWorship-1.0.0-Setup.exe`) |
+| **Desktop Stack** | **Rust** + **Tauri** native shell with local **SQLite** database |
+| **Pricing & Licensing** | 100% Freeware (`$0` forever) — zero subscriptions, accounts, or paywalled features |
+| **Website Languages** | English (`/vanoworship/`) & Bahasa Indonesia (`/vanoworship/id/`) |
+
+---
+
+## Inside This Repository
+
+This repository hosts the multi-page web application powering both **Edward Katuuk's Portfolio** and the **VanoWorship** official website, deployed on **Vercel**.
+
+### Site Routes
+
+| Route | Purpose |
+| :--- | :--- |
+| `/` | Interactive 3D Lanyard & Gradient ASCII portfolio for Edward Katuuk (`About Me`, `My Works`, and navigation to VanoWorship) |
+| `/vanoworship/` | VanoWorship official product showcase in **English** with synchronized VP9 hero previews, Bento feature gallery, FAQ, and Windows download |
+| `/vanoworship/id/` | VanoWorship official product showcase in **Bahasa Indonesia** |
+
+### Web Tech Stack
+
+- **Core:** React 19 (`19.3.1`), Vite 8 (`8.3.8` MPA build)
+- **3D & Shaders:** Three.js (`0.187.0`) for the interactive 3D Lanyard physics scene; custom WebGL/Canvas components (`GradientASCII`, `LightRays`, `Topography`)
+- **Motion & UI:** Motion (`motion/react`), Lucide React, Fontsource Inter
+- **SEO & Hosting:** Build-time static HTML prerendering (`scripts/prerender.mjs`), structured JSON-LD schemas (`Person`, `ProfilePage`, `SoftwareApplication`, `FAQPage`), Open Graph imagery, and Vercel immutable caching rules (`vercel.json`)
+
+### Directory Layout
+
+```text
+Website-Portfolio/
+├── index.html                  # Portfolio entry point (/)
+├── vite.config.js              # Multi-page Vite configuration & boot loader injection
+├── vercel.json                 # Trailing slashes & cache headers for Vercel
+├── .env.example                # Reference environment variables (VITE_DOWNLOAD_URL)
+├── portfolio/
+│   ├── Assets/                 # Optimized WebP badge portrait & favicon
+│   └── src/
+│       ├── main.jsx            # Portfolio entry, 3D flip card & navigation
+│       ├── portfolio-data.json # Curated project collections & media items
+│       ├── contacts.json       # Contact & social metadata
+│       └── components/         # Lanyard, GradientASCII, Works gallery, AnimatedDialog
+├── vanoworship/
+│   ├── index.html              # English VanoWorship entry (/vanoworship/)
+│   ├── id/index.html           # Indonesian VanoWorship entry (/vanoworship/id/)
+│   ├── Assets/                 # WebP graphics, VP9 hero videos & 9 feature screenshots
+│   └── src/
+│       ├── main.jsx            # Hero stage, language switcher, download & support modals
+│       ├── Showcase.jsx        # Scroll-linked Bento showcase, FAQ & download footer
+│       ├── locales.js          # Bilingual EN / ID copy & SEO metadata
+│       └── ...                 # LightRays, Topography, TiltedStage, useHeroVideos
+├── shared/                     # Shared initial boot stage loader CSS & hook
+├── scripts/
+│   └── prerender.mjs           # Post-build static HTML SEO prerenderer into dist/
+└── public/                     # Favicons, robots.txt, sitemap.xml & Open Graph cards
+```
+
+---
+
+## Local Development
+
+### Prerequisites
+
+- **Node.js `22.12`** or newer
+- **npm** (included with Node.js)
+
+### Run Locally
+
+```bash
 npm ci
 npm run dev
 ```
 
-Buka alamat yang ditampilkan Vite. Portfolio ada di `/` dan halaman VanoWorship ada di `/vanoworship/`. Klik lanyard, lalu pilih **VanoWorship** untuk membukanya di tab yang sama.
+Open the local URL printed by Vite in your browser:
+- Portfolio is served at `/`
+- VanoWorship (English) is served at `/vanoworship/`
+- VanoWorship (Bahasa Indonesia) is served at `/vanoworship/id/`
 
-```powershell
+On the Portfolio page, click the 3D lanyard and select **VanoWorship** to jump directly between pages in the same tab.
+
+### Production Build & Preview
+
+```bash
 npm run build
 npm run preview
 ```
 
-Folder `dist/` memuat kedua halaman siap hosting untuk Vercel.
+`npm run build` bundles all three entry pages with Vite and runs `scripts/prerender.mjs` to output static SEO-ready HTML into `dist/` for Vercel hosting.
 
-Untuk tautan download installer Windows (Google Drive, GitHub Releases, dll.), salin `.env.example` menjadi `.env.local` dan isi `VITE_DOWNLOAD_URL` dengan tautan direct download Anda. Pada dashboard Vercel, masukkan variabel `VITE_DOWNLOAD_URL` di menu **Settings > Environment Variables**. Tombol Download akan otomatis menampilkan dialog informasi jika tautan belum diisi.
+### Windows Installer URL Configuration
 
-Sumber Portfolio ada di `portfolio/` dan sumber VanoWorship ada di `vanoworship/`. Aset visual badge dan logo tersedia dalam format WebP yang dioptimalkan di folder `Assets/` masing-masing.
+Both the website and prerender script read `VITE_DOWNLOAD_URL`, defaulting to the official GitHub Release installer URL (with a fallback notice dialog if no URL is configured):
+
+1. **Local environment:** Copy `.env.example` to `.env.local` and set `VITE_DOWNLOAD_URL` to your direct download link (GitHub Releases, Google Drive, etc.).
+2. **Vercel deployment:** Add `VITE_DOWNLOAD_URL` under **Project Settings > Environment Variables**.
+
+---
+
+## Connect & Support
+
+| Channel | Link |
+| :--- | :--- |
+| **Portfolio Website** | [edwardkatuuk.my.id](https://www.edwardkatuuk.my.id/) |
+| **VanoWorship (EN / ID)** | [edwardkatuuk.my.id/vanoworship](https://www.edwardkatuuk.my.id/vanoworship/) · [Bahasa Indonesia](https://www.edwardkatuuk.my.id/vanoworship/id/) |
+| **VanoWorship Installer** | [Download v1.0.0 for Windows (`Setup.exe`)](https://github.com/edwardkatuuk/Website-Portfolio/releases/download/Installer_VanoWorship/VanoWorship-1.0.0-Setup.exe) |
+| **Instagram** | [@edwardkatuuk](https://www.instagram.com/edwardkatuuk/) |
+| **GitHub** | [github.com/edwardkatuuk](https://github.com/edwardkatuuk) |
+| **Email** | [edward.katuuk@gmail.com](mailto:edward.katuuk@gmail.com) |
+| **Support VanoWorship** | [Saweria (QRIS & Indonesian e-wallets)](https://saweria.co/EdwardKatuuk) · [Ko-fi (PayPal & International Cards)](https://ko-fi.com/edwardkatuuk) |
