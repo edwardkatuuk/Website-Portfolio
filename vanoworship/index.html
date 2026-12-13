@@ -3,15 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#05070b" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="image" href="./Assets/logo-vanoworship-new.webp" fetchpriority="high" />
-    <link rel="preload" as="image" href="./Assets/hero-bg-mobile.webp" media="(max-width: 760px), (max-aspect-ratio: 1/1)" fetchpriority="high" />
-    <link rel="preload" as="image" href="./Assets/hero-bg-desktop.webp" media="(width > 760px) and (aspect-ratio > 1/1)" fetchpriority="high" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@1&display=swap" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@1&display=swap" /></noscript>
-    <title>VanoWorship — Free Worship &amp; Church Presentation Software for Windows</title>
+    <meta name="theme-color" content="#060606" />
+    <title>VanoWorship — Studio-Grade Church Presentation. Free Forever.</title>
     <meta name="description" content="VanoWorship is a free, 100% offline worship &amp; church presentation software for Windows with 40+ lyric animations, QR phone camera, Alpha NDI &amp; KJV/TB Bible." />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="author" content="Edward Katuuk" />
@@ -86,12 +79,13 @@
             "featureList": [
               "Three-column Schedule, Preview, and Live control workspace",
               "Quick Song & Style Editor with automatic stanza splitting",
-              "Canvas Motion Studio with 40+ built-in 3D, kinetic, and optical blur text animations",
+              "Canvas Motion Studio with 40+ text animations and shareable .vwcanvas song export",
               "Instant VJ Mode live video loop background switcher",
-              "Stage Confidence Display with 5 layout presets",
+              "Customizable Stage Display, Stage Scriptures, and dedicated Chords Display with QR remote editor",
               "Wireless QR phone camera connection over local Wi-Fi with automatic lower-thirds",
               "Fluid Split Screen Camera + PowerPoint mode",
               "60 FPS transparent Alpha NDI output for OBS Studio and vMix",
+              "Adaptive aspect ratios (Fit, Stretch, Fill) across multi-display projectors and LED walls",
               "Built-in offline KJV and Indonesian Terjemahan Baru (TB) Bibles",
               "Native Rust and Tauri performance with local SQLite storage"
             ],
@@ -197,7 +191,7 @@
       }
     </script>
   </head>
-  <body>
+  <body style="margin:0;background:#060606;color:#fafafa">
     <div id="root"></div>
     <script type="module" src="./src/main.jsx"></script>
   </body>

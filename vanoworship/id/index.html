@@ -3,15 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#05070b" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="image" href="../Assets/logo-vanoworship-new.webp" fetchpriority="high" />
-    <link rel="preload" as="image" href="../Assets/hero-bg-mobile.webp" media="(max-width: 760px), (max-aspect-ratio: 1/1)" fetchpriority="high" />
-    <link rel="preload" as="image" href="../Assets/hero-bg-desktop.webp" media="(width > 760px) and (aspect-ratio > 1/1)" fetchpriority="high" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@1&display=swap" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@1&display=swap" /></noscript>
-    <title>VanoWorship — Software Presentasi Gereja Gratis untuk Windows</title>
+    <meta name="theme-color" content="#060606" />
+    <title>VanoWorship — Presentasi Gereja Kelas Studio. Gratis Selamanya.</title>
     <meta name="description" content="VanoWorship adalah software presentasi ibadah &amp; gereja gratis 100% offline untuk Windows dengan 40+ animasi lirik, kamera HP QR, Alpha NDI &amp; Alkitab TB/KJV." />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="author" content="Edward Katuuk" />
@@ -86,12 +79,13 @@
             "featureList": [
               "Ruang kontrol tiga kolom Jadwal, Preview, dan Live",
               "Editor Lagu praktis dengan pemisah bait otomatis",
-              "Mode Kanvas dengan 40+ animasi teks 3D, kinetik, dan blur sinematik",
+              "Mode Kanvas dengan 40+ animasi teks dan ekspor lagu .vwcanvas untuk dibagikan",
               "Mode VJ instan untuk mengganti latar video loop secara langsung",
-              "Stage Display (monitor panggung) dengan 5 preset tata letak",
+              "Stage Display kustom, ayat panggung, dan Chords Display khusus pemusik dengan QR remote editor",
               "Kamera HP nirkabel lewat QR Wi-Fi lokal dengan auto lower-third",
               "Mode Split Screen Kamera + slide PowerPoint",
               "Siaran Alpha NDI 60 FPS transparan untuk OBS Studio dan vMix",
+              "Rasio layar adaptif (Fit, Stretch, Fill) untuk berbagai proyektor dan videotron",
               "Alkitab Terjemahan Baru (TB) dan KJV lengkap offline",
               "Performa native Rust & Tauri dengan penyimpanan SQLite lokal"
             ],
@@ -203,7 +197,7 @@
       }
     </script>
   </head>
-  <body>
+  <body style="margin:0;background:#060606;color:#fafafa">
     <div id="root"></div>
     <script type="module" src="../src/main.jsx"></script>
   </body>

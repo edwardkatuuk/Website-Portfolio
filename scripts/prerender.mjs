@@ -1,6 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { copy } from '../vanoworship/src/locales.js';
+import { content } from '../vanoworship/src/content.js';
 
 const ROOT_DIR = resolve(import.meta.dirname, '..');
 const DIST_DIR = resolve(ROOT_DIR, 'dist');
@@ -18,7 +18,7 @@ function escapeHtml(value) {
 }
 
 function renderVanoWorshipHtml(lang, isIdRoute) {
-  const t = copy[lang] || copy.en;
+  const t = content[lang] || content.en;
   const portfolioHref = isIdRoute ? '../../' : '../';
   const altLangHref = isIdRoute ? '../' : './id/';
 

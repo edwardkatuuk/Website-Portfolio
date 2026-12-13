@@ -1,0 +1,140 @@
+@media (max-height: 810px) and (min-width: 901px) {
+  .billboard { padding-block: 112px 103px }
+  .billboard p { margin: 20px 0 28px }
+  h1 { font-size: min(5.16vw,9.6vh) }
+  .cue { bottom: 26px }
+  .bar { height: 82px }
+}
+@media (max-width: 1090px) {
+  :root { --gutter: 4.6vw }
+  .bar { grid-template-columns: auto 1fr auto }
+  nav { justify-self:center; gap: 20px; font-size:13px }
+  .brand { font-size:18px }
+  .utilities { gap: 12px }
+  .pill { font-size:14px; min-height: 50px; padding-inline:20px }
+  .compact { font-size:13px; min-height: 39px; padding-inline: 15px }
+  .link { font-size:14px }
+  .billboard p { max-width: min(40vw,25em) }
+  .catalog { grid-template-columns: 1fr 1.15fr; gap:4vw }
+  .faq { gap:4vw }
+  .credits { font-size:12px }
+}
+@media (max-width: 900px) {
+  .bar { display:flex; justify-content:space-between; height:74px }
+  .solid .bar { height:64px }
+  .menu { display:grid; width:36px; height:42px }
+  nav { display:none; position:absolute; top:100%; left:0; right:0; justify-self:stretch; max-height:calc(100dvh - 75px); overflow:auto; padding: 4px var(--gutter) 28px; background:#080808; box-shadow:0 28px 52px #0009 }
+  .open nav { display:grid; gap:0 }
+  .open nav :is(a,button) { border-top:1px solid var(--rule); padding-block:12px; justify-content:flex-start; font-size:20px }
+  nav :is(a,button)::before { display:none }
+  .open nav [aria-current]::after { content:''; width:6px; height:6px; border-radius:50%; background: white; margin-left:auto }
+  .hero { min-height:max(100svh,600px) }
+  .billboard { padding-block:112px }
+  h1 { font-size: 5.22vw }
+  .statement li { width: 28% }
+  .section-head { align-items: start; flex-direction: column; gap: 20px }
+  .section-head p { max-width: none }
+  .catalog { grid-template-columns:1fr 1fr }
+  .choice > button { gap: 12px }
+  .choice p { margin-left: 28px }
+  .faq { grid-template-columns: 1fr; gap:42px }
+  .faq h2 br { display: none }
+  .faq h2 em { margin-left: .18em }
+  .credits { display:grid; grid-template-columns:1fr auto; justify-items:start; text-align:left; gap: 6px 14px }
+  .credits :nth-child(even) { justify-self:end }
+}
+@media (max-width: 760px), (max-aspect-ratio: 9/10) {
+  :root { --gutter:5.2vw }
+  .hero {
+    --space: clamp(302px,45svh,55vw);
+    min-height: max(100svh,640px); display:flex; align-items:center; justify-content: center;
+    padding-top: var(--space); padding-bottom:100px;
+  }
+  .object {
+    top: calc(50% - 20px);
+    left: 50%;
+    width: min(73vw,calc(var(--space) * .92));
+  }
+  .stage-art { height: calc(var(--space) + 85px); overflow: clip }
+  .stage-art .light { width: 100%; height: 100%; left: 0 }
+  .stage-art:not(.shader-ready):after { background: linear-gradient(#060606,transparent 32% 65%,#060606) }
+  .stage-art:not(.shader-ready) .light { width: 165%; left: -56%; mask-image:linear-gradient(transparent 2%,black 25%,black 80%,transparent) }
+  .stage-art:not(.shader-ready) .haze { background:radial-gradient(ellipse 54% 46% at 53% 44%,#424242,transparent 74%),radial-gradient(ellipse 30% 4% at 50% 69%,#ffffff36,transparent) }
+  .billboard { text-align:center; padding:0; width: calc(100% - 2 * var(--gutter)) }
+  .line { margin-inline:auto; padding-inline:.08em }
+  h1 { font-size: min(9.6vw,72px); margin:0; line-height:1.065 }
+  h1 em { font-size:1.22em }
+  .billboard p { margin: 18px auto 25px; max-width: min(25em,94%); text-wrap:balance; line-height:1.5 }
+  .actions { justify-content:center }
+  .cue { bottom:20px }
+  .cue a { font-size:10px; gap:9px }
+  .screens { grid-template-columns: 1fr; gap:22px; padding-block: 44px }
+  .screens figure { padding:16px }
+  .statement { padding-block: 64px 82px }
+  .statement ul { justify-content:flex-start; gap:18px 6px; margin-top: 40px }
+  .statement li { width: calc(50% - 3px); gap:8px; font-size:13px }
+  .statement li:last-child { width: 100% }
+  .statement em { white-space: normal }
+  .catalog { display:block }
+  .slide-stage { position: relative; top: auto; margin: 0 0 24px }
+  .choice p { font-size:15px; margin-left:28px }
+  .choice > button { font-size:18px; padding: 17px 0 }
+  .choice:last-child { border-bottom: 1px solid var(--rule) }
+  .section-head { margin-bottom: 10px }
+  .section-head p { max-width: 28em }
+  footer h2 { font-size:clamp(43px,10vw,76px) }
+  footer p { font-size:12px; text-wrap:balance }
+  .credits { gap: 8px 14px; font-size:12px }
+}
+@media (max-width: 540px) {
+  .bar { height: 66px }
+  .brand { font-size: 16px; gap:.45em }
+  .brand .mark { width:1.85em }
+  .utilities { gap: 9px }
+  .menu { width:29px }
+  .menu svg { width:21px }
+  .langs { gap:5px; font-size:11px }
+  .langs button:first-child::after { right:-3px }
+  .compact { padding:0; width:35px; min-height:35px }
+  .compact span { display:none }
+  .hero { --space: clamp(270px,40svh,90vw) }
+  .object { width: min(76vw,calc(var(--space) * .93)); top: calc(50% - 12px) }
+  .hero { padding-bottom:96px }
+  .billboard p { font-size:15px }
+  .actions { gap: 17px }
+  .actions .pill { min-height:48px; font-size:13px; padding-inline:16px; gap:8px }
+  .actions .pill svg { width:15px }
+  .actions .link { font-size:13px; gap: 5px }
+  .link svg { width:16px }
+  h2, .faq h2 { font-size: 11.6vw }
+  .faq h2 br { display:block }
+  .faq h2 em { margin-left:0 }
+  .faq { padding-block: 85px }
+  .answer p { padding-right: 10px; font-size:15px }
+  .answer button { gap:16px }
+  .statement h2 { font-size: 8vw }
+  .credits { grid-template-columns:1fr auto }
+  .credits :nth-child(2) { grid-area:2/1; justify-self:start }
+  .credits :nth-child(3) { grid-area:1/2; justify-self:end }
+  .social { gap:14px }
+  dialog > div { padding:46px 20px 22px }
+  dialog h2 { margin-right:0; font-size:24px }
+}
+@media (max-width: 370px) {
+  .actions { flex-direction:column; gap:2px }
+  .hero { --space: 254px; padding-bottom:76px }
+  .cue { bottom:12px }
+  .billboard p { margin-block: 10px 17px }
+  .actions .pill { padding-inline:26px }
+  .actions .link { min-height:36px }
+  .statement li { font-size:12px }
+  .statement svg { width:16px }
+  .credits { display:flex; flex-direction:column; align-items:center }
+  .brand { font-size:15px }
+  .utilities { gap:5px }
+  .billboard p { font-size:14px }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { transition-duration:0s!important; animation:none!important }
+}
+.still *, .still *::before, .still *::after { transition-duration:0s; animation:none }
