@@ -1,12 +1,12 @@
 {
-  "version": "2.0.0",
-  "publishedAt": "2026-12-14",
+  "version": "2.5.0",
+  "publishedAt": "2026-12-15",
   "url": {
     "en": "https://www.edwardkatuuk.my.id/vanoworship/",
     "id": "https://www.edwardkatuuk.my.id/vanoworship/id/"
   },
   "notes": {
-    "en": "Background Fit (Fit, Stretch, Fill Zoom), full ultrawide canvas, Split Cam from slot 02 with Fill Zoom, Stage timer/messages, mobile chord editor improvements, EasyWorship import, and Windows x64 updater.",
-    "id": "Background Fit (Fit, Stretch, Fill Zoom), kanvas penuh videotron ultrawide, Split Cam mulai slot 02 dengan Fill Zoom, timer/pesan Stage, peningkatan editor chord ponsel, impor EasyWorship, dan installer Windows x64 dengan tombol Perbarui."
+    "en": "Canvas .mov motion layers (with bundled FFmpeg alpha WebM/.mp4 conversion and 0–500% Size control), separate lyric & .mov transition fade speeds (1 ms lyric default) without background resets, smooth Split Cam exit animations, improved Stage Scriptures defaults & Settings previews, automatic update notifications, and Windows x64 installer/shutdown fixes.",
+    "id": "Dukungan video .mov di Kanvas (dengan konversi FFmpeg alpha WebM/.mp4 & kontrol Ukuran 0–500%), kecepatan transisi terpisah untuk lirik & .mov (default lirik 1 ms) tanpa reset latar, animasi keluar Split Cam yang mulus, peningkatan default ayat Stage & pratinjau Pengaturan, notifikasi pembaruan otomatis, serta perbaikan installer dan penutupan aplikasi Windows x64."
   }
 }

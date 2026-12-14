@@ -1,7 +1,7 @@
 import { copy } from './locales.js'
 
 export const download = import.meta.env?.VITE_DOWNLOAD_URL ||
-  'https://github.com/edwardkatuuk/Website-Portfolio/releases/download/v2.0.0/VanoWorship-2.0.0-Setup.exe'
+  'https://github.com/edwardkatuuk/Website-Portfolio/releases/download/v2.5.0/VanoWorship-2.5.0-Setup.exe'
 export const profileHref = () => {
   if (typeof window === 'undefined') return '../'
   if (/\/vanoworship\/id(?:\/|$)/i.test(location.pathname)) return '../../'
@@ -25,7 +25,7 @@ export const content = {
     vj: 'Switch background loops mid-song without interrupting the lyrics on the projector or the stage monitor.',
     pause: 'Pause videos', play: 'Play videos',
     message: 'Every volunteer can run the full service from a single laptop. No account, subscription, or annual license.',
-    about: 'VanoWorship is a free Windows app by Edward Katuuk for presenting lyrics, Bible verses, slides, and live video. Operators can send separate views to the congregation, stage confidence & Chords displays, and a livestream.',
+    about: 'VanoWorship is a free Windows app for presenting lyrics, Bible verses, slides, and live video. Operators can send separate views to the congregation, stage confidence & Chords displays, and a livestream.',
     promise: 'Free for every church.',
     featuresTitle: ['Built for Sunday.', 'Everything included.'],
     lead: 'Select a tool to see how it works during a service.',
@@ -92,7 +92,7 @@ export const content = {
     vj: 'Ganti video latar di tengah lagu tanpa mengganggu lirik di proyektor atau monitor panggung.',
     pause: 'Jeda video', play: 'Putar video',
     message: 'Setiap anggota tim bisa menjalankan seluruh presentasi ibadah dari satu laptop. Tanpa akun, biaya langganan, atau lisensi tahunan.',
-    about: 'VanoWorship adalah aplikasi Windows gratis buatan Edward Katuuk untuk menampilkan lirik, ayat Alkitab, slide, dan video langsung. Operator bisa mengatur tampilan terpisah untuk jemaat, Stage Display & Chords untuk tim panggung, serta siaran langsung.',
+    about: 'VanoWorship adalah aplikasi Windows gratis untuk menampilkan lirik, ayat Alkitab, slide, dan video langsung. Operator bisa mengatur tampilan terpisah untuk jemaat, Stage Display & Chords untuk tim panggung, serta siaran langsung.',
     promise: 'Gratis untuk setiap gereja.',
     featuresTitle: ['Untuk ibadah.', 'Semua fitur terbuka.'],
     lead: 'Pilih fitur untuk melihat kegunaannya selama ibadah.',
