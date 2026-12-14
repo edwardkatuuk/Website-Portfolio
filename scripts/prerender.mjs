@@ -6,7 +6,7 @@ const ROOT_DIR = resolve(import.meta.dirname, '..');
 const DIST_DIR = resolve(ROOT_DIR, 'dist');
 const DOWNLOAD_URL =
   process.env.VITE_DOWNLOAD_URL ||
-  'https://github.com/edwardkatuuk/Website-Portfolio/releases/download/Installer_VanoWorship/VanoWorship-1.0.0-Setup.exe';
+  'https://github.com/edwardkatuuk/Website-Portfolio/releases/download/v2.0.0/VanoWorship-2.0.0-Setup.exe';
 
 function escapeHtml(value) {
   return String(value ?? '')

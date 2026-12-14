@@ -1,7 +1,7 @@
 import { copy } from './locales.js'
 
 export const download = import.meta.env?.VITE_DOWNLOAD_URL ||
-  'https://github.com/edwardkatuuk/Website-Portfolio/releases/download/Installer_VanoWorship/VanoWorship-1.0.0-Setup.exe'
+  'https://github.com/edwardkatuuk/Website-Portfolio/releases/download/v2.0.0/VanoWorship-2.0.0-Setup.exe'
 export const profileHref = () => {
   if (typeof window === 'undefined') return '../'
   if (/\/vanoworship\/id(?:\/|$)/i.test(location.pathname)) return '../../'
