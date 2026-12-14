@@ -1,0 +1,232 @@
+/* Blackout around the house. The back wall and the camera occupy the same viewport. */
+.fallback { padding-block:12svh }
+.fallback p { max-width:56ch;margin-block:2rem }
+.walk { position:relative; --view:max(100svh,630px); height:var(--view) }
+/* Increase the scroll distance only during the camera move. */
+.live .walk { height:calc(var(--view) + 280svh) }
+.walk .hero {
+  height:var(--view); width:100%; position:sticky; inset:min(0px,100svh - var(--view)) auto auto;
+  min-height:0; padding:0; overflow:clip; display:block; background:#040404;
+}
+header.in-hall:not(.open) {
+  background:linear-gradient(#030303ee,#03030388 48%,transparent);
+  backdrop-filter:none; -webkit-backdrop-filter:none; box-shadow:none
+}
+header .bar::after { display:none }
+.auditorium,.audience,.vignette { position:absolute;inset:0;pointer-events:none }
+.auditorium { overflow:clip; isolation:isolate }
+.auditorium::after {
+  content:'';position:absolute;inset:auto 0 0;height:21%;
+  background:linear-gradient(transparent,#06060618 22%,#06060680 51%,#060606eb 82%,var(--ground) 98%)
+}
+.set,.row { position:absolute;top:0;left:0;transform-origin:0 0;aspect-ratio:1672 / 941 }
+.set { width:clamp(109vw,202svh,136vw);container-type:inline-size }
+.hall,.row img { display:block;width:100%;height:100%;user-select:none }
+.hall { mask-image:linear-gradient(transparent,#000 12% 86%, transparent 100%) }
+.videotron {
+  position:absolute;left:26.64%;top:38%;width:46.82%;height:35.84%;isolation:isolate;
+  display:grid;place-items:center;overflow:hidden;
+  background:linear-gradient(180deg,#010101b8,#02020277 55%,transparent 88%);
+}
+.videotron::after {
+  content:''; position:absolute;inset:0;
+  background:radial-gradient(#0005 .45px,transparent .8px) 50% 50%/2.4px 2.4px;
+  opacity:.36;mask-image:linear-gradient(#000 70%,transparent 91%)
+}
+.videotron h1 {
+  position:absolute;inset:0 0 17%;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;margin:0;width:100%;text-align:center;
+  font-size:4.21cqw;font-weight:520;letter-spacing:-.06em;line-height:1.014;
+  text-shadow:0 0 .5em #fff2;
+}
+.videotron .line { padding-inline:.16em;max-width:100%; margin-block:-.157em }
+.videotron h1 em {
+  color:white;background:none;letter-spacing:-.035em;
+  font-size:1.225em;line-height:1.025; text-shadow:0 0 .45em #fff4
+}
+.cross-light {
+  position:absolute;inset:0;opacity:0;overflow:hidden;mix-blend-mode:screen;
+  background:
+    radial-gradient(ellipse 17% 42% at 50% 30%,#fff9,#ffffff20 48%,transparent),
+    radial-gradient(ellipse 80% 105% at 50% 30%,#ffffff50,#ffffff23 44%,#ffffff06 90%);
+  mask-image:linear-gradient(black 60%,#000e 72%,transparent 89%);
+}
+/* Overscan the beams so their edges stay beyond the LED wall as they turn. */
+.cross-light::before {
+  content:'';position:absolute;inset:-12%;transform-origin:50% 30%;
+  transform:rotate(var(--sweep,0deg));
+  background:
+    repeating-conic-gradient(from 2deg at 50% 30%,#fff0,#ffffff17 6deg,#fff0 9deg 21deg,
+      #ffffff0b 24deg,#fff0 30deg,#ffffff21 37deg,#fff0 39deg 56deg,#ffffff0a 63deg,#fff0 72deg),
+    repeating-conic-gradient(from 18deg at 50% 30%,#fff0,#ffffff10 7deg,#fff0 16deg 27deg,
+      #ffffff14 30deg,#fff0 35deg 45deg);
+  mask-image:radial-gradient(ellipse 61% 91% at 50% 30%,black 4%,#000b 44%,#0002 100%);
+}
+.cross-light::after {
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 72% 1.1% at 50% 30%,#fffc,#ffffff40 45%,transparent),
+    radial-gradient(ellipse 83% 8% at 50% 30%,#ffffff70,#ffffff12 55%,transparent),
+    radial-gradient(ellipse 3% 72% at 50% 30%,#fff8,transparent);
+}
+.cross-light svg {
+  position:absolute;height:64%;left:50%;top:11.4%;translate:-50% 0;
+  transform-origin:50% 29%;transition:none;
+  filter:drop-shadow(0 0 .5cqw #fffa) drop-shadow(0 0 1.9cqw #fff8)
+}
+.projection {
+  --reveal:0;
+  position:absolute;top:41%;left:50%;translate:-50% -50%;
+  width:40cqw;max-width:95%;text-align:center;
+  font-size:1.86cqw;letter-spacing:-.043em;
+  line-height:1.14;font-weight:470;color:white;text-shadow:0 .025em .26em #0009
+}
+.verse { display:block; text-wrap:balance }
+.verse:last-child {
+  font:italic 400 1.34em/1.12 'Instrument Serif',serif;
+  letter-spacing:-.025em;margin-top:.12em
+}
+.verse > span {
+  --visibility:clamp(0,calc(4 * var(--reveal) - 3 * var(--at)),1);
+  display:inline-block;opacity:var(--visibility);
+  transform:translateY(calc((1 - var(--visibility)) * .24em))
+}
+.rig { position:absolute;inset:0;overflow:hidden;mix-blend-mode:screen }
+.rig i { position:absolute;bottom:64.1%;height:54%;width:15%;translate:-50% 0;transform-origin:50% 100%;rotate:var(--azimuth) }
+.rig i::before {
+  position:absolute;content:'';inset:0;
+  background:conic-gradient(from -12deg at 50% 100%,transparent 0deg,#ffffff14 6deg,#ffffff6b 12deg,#fff2 15deg,transparent 24deg);
+  mask-image:linear-gradient(transparent,#0004 40%,black);
+}
+.rig i::after {
+  content:'';position:absolute;top:100%;left:50%;translate:-50% -50%;width:60%;aspect-ratio:1;
+  background:radial-gradient(#fff 1%,#fff8 5%,#ffffff26 19%, transparent 64%)
+}
+.live .rig i { animation:light-show 9s ease-in-out var(--phase) infinite alternate }
+@keyframes light-show {
+  0% { transform:rotate(-17deg);opacity:.62 }
+  50% { transform:rotate(3deg);opacity:.9 }
+  100% { transform:rotate(19deg);opacity:.45 }
+}
+/* Each row occupies a different plane. Leave the central sightline clear. */
+.row { width:100%;pointer-events:none }
+.row::after { content:'';display:block;width:100%;height:90%;background:#040404 }
+.tier-0 img { transform:scaleX(-1); opacity:.89 }
+.tier-1 { mask-image:linear-gradient(90deg,black 30%,transparent 40% 59%,black 68%) }
+.tier-1 img { transform:scaleX(-1) }
+.tier-2 { mask-image:linear-gradient(90deg,black 31%,transparent 42% 58%,black 67%) }
+.tier-3 { mask-image:linear-gradient(90deg,black 28%,transparent 39% 61%,black 71%) }
+.tier-3 img + img { display:none }
+.vignette {
+  background:linear-gradient(180deg,#000b,transparent 20% 54%,#04040418 60%,#040404bc 82%,#060606 100%),
+    radial-gradient(ellipse 72% 76% at 50% 44%,transparent 52%,#0008 94%,#040404 100%);
+}
+.walk .billboard { position:absolute;top:74%;inset-inline:0;padding:0;text-align:center;width:auto }
+.walk .billboard p {
+  margin:0 auto clamp(17px,2.7svh,32px);font-weight:420;color:#eee;
+  font-size:clamp(15px,min(1.25vw,2.1svh),21px);line-height:1.48;
+  max-width:30em;text-wrap:balance;text-shadow:0 2px 6px #000,0 0 16px #000
+}
+.walk .actions { justify-content:center }
+.walk .cue { justify-content:space-between;bottom:clamp(22px,4.2svh,65px) }
+.scroll-hint {
+  display:inline-flex;align-items:center;gap:12px;margin-left:-10px;pointer-events:none;
+  font-size:10px;font-weight:510;letter-spacing:.19em;text-transform:uppercase;color:#dadada
+}
+.scroll-hint > span {
+  display:grid;place-items:center;width:40px;height:40px;border:1px solid #ffffff3d;border-radius:50%
+}
+.live .scroll-hint svg { animation:cue 2.8s var(--ease) infinite }
+.cue a.version-tag { margin:0;gap:12px;font-size:11px;letter-spacing:.12em;position:relative;align-self:center }
+.cue a.version-tag::before { position:static;width:6px;height:6px }
+.live .hero.outside .rig i,.live .hero.outside .cue svg { animation-play-state:paused }
+.screens { padding-bottom:40px }
+.screens::before { background:radial-gradient(ellipse 48% 42% at 50% 54%,#555,transparent) }
+.still-message { padding-top:clamp(24px,4vw,60px);text-align:center;font-size:clamp(22px,3vw,46px);text-wrap:balance }
+.statement { padding-block:clamp(34px,4vw,76px) clamp(48px,5vw,94px) }
+.statement ul { margin-top:0 }
+/* The housing stays still. Only the image and its caption change. */
+.live .slide,.live .slide::after { animation:none }
+.slide { transform:translateZ(0);isolation:isolate }
+.slide button { display:block;aspect-ratio:16/9 }
+.slide button img { position:absolute;inset:0;height:100%;pointer-events:none }
+.slide button svg { pointer-events:none }
+.live .slide img.incoming { opacity:0 }
+.live .slide img.incoming[data-ready] { animation:project-frame .56s cubic-bezier(.22,.7,.23,1) both }
+.live .slide figcaption { animation:caption-in .38s var(--ease) both }
+@keyframes project-frame {
+  from { opacity:0;transform:translate3d(0,1.4%,0) scale(1.045) }
+  74% { opacity:1 }
+  to { opacity:1;transform:none }
+}
+@keyframes caption-in {
+  from { opacity:0;transform:translateY(5px) }
+  to { opacity:1;transform:none }
+}
+.encore { position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden }
+.encore img { position:absolute;display:block;left:50%;width:100%;min-width:115vh;translate:-50% 0;bottom:0 }
+.encore img:first-child { height:100%;object-fit:cover;opacity:.62;mask-image:linear-gradient(transparent 0%,#000 32%,#000 77%,transparent) }
+.encore img:last-child { bottom:-27%; mask-image:linear-gradient(black 60%,transparent 80%) }
+.encore::after {
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 39% 57% at center,#040404be 45%,transparent 100%),linear-gradient(transparent 65%,#060606 91%)
+}
+footer h2 { font-size:clamp(58px,7vw,128px) }
+footer p { color:#ddd }
+@media(max-width:1090px){
+  .walk .cue { bottom:18px }
+  .walk .billboard { top:72% }
+}
+@media(max-width:760px), (max-aspect-ratio:9/10) {
+  .walk { --view:max(100svh,640px) }
+  .live .walk { height:calc(var(--view) + 210svh) }
+  .set { width:clamp(120vw, max(145svh,900px), 199vw) }
+  .hall { mask-image:linear-gradient(transparent,black 16% 81%,transparent) }
+  .videotron h1 { font-size:4.55cqw }
+  .projection { width:36.6vw;font-size:min(2.49vw,1.65cqw,3.4svh) }
+  .tier-3 { mask-image:none }
+  .tier-3 img:first-child {
+    translate:calc(25% - 31vw) 0;
+    mask-image:linear-gradient(90deg,black 27%,transparent 33%)
+  }
+  .tier-3 img + img {
+    display:block;position:absolute;inset:0;translate:calc(34vw - 31%) 0;
+    mask-image:linear-gradient(90deg,transparent 68%,black 72%)
+  }
+  .tier-0 img { mask-image:linear-gradient(black 84%,transparent) }
+  .vignette { background:linear-gradient(#040404aa,transparent 18% 47%,#04040411 54%,#040404d9 74%,#060606 100%) }
+  .walk .billboard { top:69% }
+  .walk .billboard p { max-width:min(27em,96%);line-height:1.5 }
+  .walk .cue { bottom:14px }
+  .walk .cue :is(a,.scroll-hint) { font-size:9px;gap:10px;letter-spacing:.105em }
+  .walk .version-tag span { gap:8px }
+  .walk .version-tag span::before { width:16px }
+  .scroll-hint { margin-left:-1px }
+  .scroll-hint > span { width:34px;height:34px }
+  .encore img:last-child { bottom:-16% }
+  footer h2 { font-size:11.2vw }
+  .expanded > div { padding:24px 16px 16px }
+  .expanded h2 { margin-right:46px }
+  .expanded .inspect { overflow:auto;overscroll-behavior:contain;max-height:68svh }
+  .expanded .inspect img { display:block;width:max(100%,min(970px,95svh));max-width:none;max-height:none }
+}
+@media(max-width:540px) {
+  .walk .billboard { top:67% }
+  .walk .billboard p { max-width:23em }
+}
+@media(max-width:370px), (max-height:700px) and (max-width:540px) {
+  .walk .billboard { top:63.4% }
+  .walk .billboard p { font-size:14px;line-height:1.36;margin-bottom:12px }
+  .walk .cue { bottom:6px }
+  .walk .cue :is(a,.scroll-hint) { font-size:8px;letter-spacing:.04em }
+  .walk .cue a.version-tag { gap:6px }
+  .walk .version-tag span::before { width:10px }
+}
+@media(min-width:901px) and (max-height:740px) {
+  .walk .billboard { top:72% }
+  .walk .actions .pill { min-height:50px }
+  .walk .cue { bottom:10px }
+}
+@media(prefers-reduced-motion:reduce) {
+  .walk .hero { position:relative }
+}

@@ -59,14 +59,6 @@ header.open { background: #060606; box-shadow: 0 1px #ffffff14 }
 .brand { justify-self: start; gap: .54em; font-weight: 610; font-size: clamp(19px,1.55vw,25px); letter-spacing: -.056em }
 .brand .mark { width: 1.95em }
 .brand:hover svg { transform: rotate(-9deg) }
-.brand-ver {
-  font-size: 11px; font-weight: 520; letter-spacing: .01em; line-height: 1;
-  font-variant-numeric: tabular-nums; color: #d8d8d8;
-  background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.18);
-  border-radius: 100px; padding: 4px 8px; margin-left: .12em;
-  transition: color .3s, border-color .3s, background-color .3s;
-}
-.brand:hover .brand-ver { color: var(--ink); border-color: rgba(255,255,255,.34); background: rgba(255,255,255,.09) }
 nav, .utilities, .langs, .actions, .cue, .credits, .social { display:flex; align-items:center }
 nav { gap: clamp(24px,2.55vw,54px); font-size: 14px; font-weight: 470; letter-spacing: -.02em }
 nav a, nav button { position: relative; color: #ccc; min-height: 40px; gap: 4px }
@@ -132,19 +124,6 @@ nav button:hover svg, .choice button:hover svg { transform: translate(2px,-2px) 
 }
 .chrome.ready + .mark { opacity: 0 }
 .billboard { position:relative; padding-block: 142px 126px }
-.version-tag {
-  display: inline-flex; align-items: center; gap: 9px;
-  margin-bottom: clamp(18px,1.7vw,26px); padding: 6px 14px 6px 11px;
-  border-radius: 100px; background: rgba(255,255,255,.045);
-  border: 1px solid rgba(255,255,255,.17);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  font-size: 12.5px; font-weight: 470; letter-spacing: -.01em; line-height: 1;
-  color: var(--soft); white-space: nowrap;
-}
-.version-tag strong { font-weight: 590; font-variant-numeric: tabular-nums; color: var(--ink); letter-spacing: -.02em }
-.version-dot { width: 6px; height: 6px; border-radius: 50%; flex: none; background: var(--ink); box-shadow: 0 0 8px rgba(250,250,250,.65) }
-.version-sep { width: 1px; height: 11px; background: rgba(255,255,255,.2) }
-.version-tag:hover { color: var(--ink); border-color: rgba(255,255,255,.36); background: rgba(255,255,255,.08); transform: translateY(-2px) }
 h1 { font-size: clamp(48px,5.16vw,98px); margin-left: -.045em; line-height: 1.045; font-weight: 530 }
 .line { display:block; width: max-content; padding: .11em .15em .16em 0; margin-block: -.135em; overflow: clip; white-space: nowrap }
 .line > span { display: block }

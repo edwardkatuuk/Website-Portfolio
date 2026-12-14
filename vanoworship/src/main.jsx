@@ -1,11 +1,9 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
   ArrowDown, ArrowDownRight, ArrowUp, ArrowUpRight, BookOpen, Camera,
   Coffee, Download, Film, Heart, Image, Instagram, Layers3, Mail, Menu, Monitor,
-  Pause, Play, Plus, QrCode, Radio, X, ZoomIn,
+  Plus, QrCode, Radio, X, ZoomIn,
 } from 'lucide-react'
 import { content, download, profileHref, providers } from './content'
 import { recordings, posters, images } from './media'
@@ -15,6 +13,11 @@ import '@fontsource/instrument-serif/latin-400-italic.css'
 import 'lenis/dist/lenis.css'
 import './style.css'
 import './responsive.css'
+import './eclipse.css'
+import './arena.css'
+import hall from '../Assets/arena/stage.webp'
+import front from '../Assets/arena/front.webp'
+import middle from '../Assets/arena/middle.webp'
 
 const mediaQuery = matchMedia('(prefers-reduced-motion: reduce)')
 const singleColumn = matchMedia('(max-width: 760px), (max-aspect-ratio: 9/10)')
@@ -26,13 +29,8 @@ const initialLanguage = () => {
 const specIcons = [Layers3, BookOpen, Monitor, Camera, Radio]
 const sections = ['overview','features','faq']
 
-function Mark({metal}) {
-  return <svg aria-hidden="true" className="mark" viewBox="0 0 6 4" fill={metal?'url(#silver)':'currentColor'}>
-    {metal && <defs><linearGradient id="silver" x2="85%" y2="90%">
-      <stop stopColor="#888"/><stop offset=".32" stopColor="white"/>
-      <stop offset=".44" stopColor="#eee"/><stop offset=".84" stopColor="#222"/>
-      <stop offset="1" stopColor="#999"/>
-    </linearGradient></defs>}
+function Mark() {
+  return <svg aria-hidden="true" className="mark" viewBox="0 0 6 4" fill="currentColor">
     <path d="M0 0Q.42 0 .71.29T1 1V2.5a.5.5 0 0 0 1 0V1a1 1 0 0 1 1-1v.5c0 .64.92.67 1 .07C4.08 1.17 5 1.14 5 .5V0h1v3a1 1 0 0 1-1 1 1 1 0 0 0-2 0H1a1 1 0 0 1-1-1Z"/>
   </svg>
 }
@@ -89,15 +87,51 @@ function Header({t, changeLanguage, support}) {
   </header>
 }
 
-function StageArt() {
-  return <div className="stage-art" aria-hidden="true">
-    <div className="haze"/>
-    <canvas className="light"/>
-    <div className="object">
-      <div className="object-scroll">
-        <div className="sculpture"><canvas className="chrome"/><Mark metal/></div>
+function Projection({t}) {
+  const sentences = [...t.message.split(/(?<=\.) /), t.promise]
+  const count = sentences.join(' ').split(' ').length
+  let index = 0
+  return <>
+    <div className="cross-light" aria-hidden="true">
+      <svg viewBox="0 0 124 200" role="img" focusable="false">
+        <path fill="#999" d="M54 0h16l4 4v48h50v18H74v130H58l-4-4V70H4l-4-4V50h54Z"/>
+        <path fill="white" d="M54 0h16v50h50v16H70v130H54V66H0V50h54Z"/>
+      </svg>
+    </div>
+    <p className="projection">
+      {sentences.map((sentence,i) => <span className="verse" key={i}>
+        {sentence.split(' ').map((word,j) =>
+          <React.Fragment key={j}>
+            <span style={{'--at':index++ / (count-1)}}>{word}</span>{' '}
+          </React.Fragment>)}
+      </span>)}
+    </p>
+  </>
+}
+
+function StageArt({t,moving}) {
+  const {hero} = t
+  return <div className="auditorium">
+    <div className="set">
+      <img className="hall" src={hall} alt="" fetchPriority="high" />
+      <div className="rig" aria-hidden="true">
+        {[27.4,33.6,39.3,45.4,54.8,61,66.8,72.7].map((x,i) =>
+          <i key={x} style={{left:x+'%', '--azimuth':(x-50)*1.8+'deg','--phase':(-i*.64)+'s'}}/>)}
+      </div>
+      <div className="videotron">
+        <h1 id="title">{[hero.line1,hero.line2,hero.line3Em].map((line,i) =>
+          <span className="line" key={i}><span>{i===2 ? <em>{line}</em> : line}</span>{' '}</span>)}</h1>
+        {moving && <Projection t={t}/>}
       </div>
     </div>
+    <div className="audience" aria-hidden="true">
+      {[middle,front,middle,front].map((src,i) =>
+        <div className={'row tier-'+i} key={i}>
+          <img src={src} alt="" draggable="false"/>
+          {i===3 && <img src={src} alt="" draggable="false"/>}
+        </div>)}
+    </div>
+    <div className="vignette" aria-hidden="true"/>
   </div>
 }
 
@@ -110,21 +144,35 @@ function Empty({label, video}) {
 
 function Screens({t, moving}) {
   const pair = useRef(null)
-  const [playing,play] = useState(false)
-  const hasMedia = Object.values(recordings).some(Boolean)
+  const [visible,setVisible] = useState(false)
+  const playing = moving && visible
   useEffect(() => {
     const videos = [...pair.current.querySelectorAll('video')]
     if (!videos.length) return
-    const observer = new IntersectionObserver(([entry]) => play(entry.isIntersecting && moving))
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.intersectionRatio >= .08), {threshold:.08})
     observer.observe(pair.current)
     return () => observer.disconnect()
-  },[moving])
+  },[])
   useEffect(() => {
     const videos = [...pair.current.querySelectorAll('video')]
-    const update = () => videos.forEach(v => playing && !document.hidden ? v.play().catch(() => play(false)) : v.pause())
+    const [master, output] = videos
+    const align = () => {
+      if (!output || output.seeking || output.readyState < 2 || master.readyState < 2) return
+      if (Math.abs(output.currentTime - master.currentTime) > .16) output.currentTime = master.currentTime
+    }
+    const update = () => videos.forEach(v => {
+      if (!playing || document.hidden) return v.pause()
+      v.play().catch(error => {
+        if (error.name !== 'AbortError') videos.forEach(video => video.pause())
+      })
+    })
     update()
+    master?.addEventListener('timeupdate',align)
     document.addEventListener('visibilitychange', update)
-    return () => document.removeEventListener('visibilitychange',update)
+    return () => {
+      master?.removeEventListener('timeupdate',align)
+      document.removeEventListener('visibilitychange',update)
+    }
   },[playing])
   return <div id="screens" className="screens wrap" ref={pair}>
     {Object.entries(recordings).map(([id,src],i) => <figure key={id}>
@@ -133,97 +181,35 @@ function Screens({t, moving}) {
         : <Empty label={t.video+' 0'+(i+1)} video/>}
       <p>{t.cues[i]}</p>
     </figure>)}
-    {hasMedia && <button className="round playback" aria-label={playing?t.pause:t.play}
-      onClick={() => play(!playing)}>{playing ? <Pause/> : <Play/>}</button>}
   </div>
 }
 
 function Hero({t, moving}) {
-  const {hero} = t
   return <section id="overview" aria-labelledby="title">
+    <div className="walk">
     <div className="hero">
-      <StageArt/>
+      <StageArt t={t} moving={moving}/>
       <div className="wrap billboard">
-        <a className="version-tag" href="#download">
-          <span className="version-dot" aria-hidden="true"/>
-          <strong>v2.0.0</strong>
-          <span className="version-sep" aria-hidden="true"/>
-          <span>{t.versionTag}</span>
-        </a>
-        <h1 id="title">{[hero.line1,hero.line2,hero.line3Em].map((line,i) =>
-          <span className="line" key={i}><span>{i===2 ? <em>{line}</em> : line}</span>{' '}</span>)}</h1>
         <p>{t.intro}</p>
         <div className="actions"><Install t={t}/>
           <a href="#features" className="link">{t.explore}<ArrowDownRight size={19}/></a>
         </div>
       </div>
       <div className="cue wrap">
-        <a href="#screens"><ArrowDown size={19}/>{t.scroll}</a>
+        <span className="scroll-hint"><span aria-hidden="true"><ArrowDown size={19}/></span>{t.scroll}</span>
+        <a className="version-tag" href="#download">
+          <strong>v2.0.0</strong><span>{t.versionTag}</span>
+        </a>
       </div>
     </div>
+    </div>
+    {!moving && <p className="still-message wrap">{t.message} <em>{t.promise}</em></p>}
     <Screens t={t} moving={moving}/>
   </section>
 }
 
-function ScrubRun({text, offset}) {
-  const words = text.split(' ')
-  let index = offset
-  return <span style={{display:'contents'}}>
-    {words.map((word,wi) => {
-      const el = <span key={wi} className="scrub-word">
-        {Array.from(word, (ch,ci) => <span key={ci} className="scrub-char" data-idx={index++}>{ch}</span>)}
-      </span>
-      if (wi === words.length - 1) return el
-      index++
-      return <React.Fragment key={wi}>{el}{' '}</React.Fragment>
-    })}
-  </span>
-}
-
-function Statement({t, moving}) {
-  const headingRef = useRef(null)
-  const totalChars = t.message.length + 1 + t.promise.length
-
-  useLayoutEffect(() => {
-    const el = headingRef.current
-    if (!el) return
-    const chars = [...el.querySelectorAll('.scrub-char')]
-    if (!moving) {
-      chars.forEach(c => { c.style.opacity = '1' })
-      return
-    }
-    const minOp = 0.22
-    const charWindow = 0.22
-    const span = 1 - charWindow
-    const paint = p => {
-      for (const c of chars) {
-        const idx = Number(c.dataset.idx)
-        const ratio = totalChars > 1 ? idx / (totalChars - 1) : 0
-        const start = ratio * span
-        const pos = Math.min(1, Math.max(0, (p - start) / charWindow))
-        c.style.opacity = (minOp + (1 - minOp) * pos).toFixed(3)
-      }
-    }
-    paint(0)
-    const st = ScrollTrigger.create({
-      trigger: el,
-      start: 'top 84%',
-      end: 'bottom 48%',
-      scrub: 0.35,
-      onUpdate: self => paint(self.progress),
-      onRefresh: self => paint(self.progress),
-    })
-    return () => st.kill()
-  },[moving, t.message, t.promise, totalChars])
-
+function Specs({t}) {
   return <section className="statement wrap" aria-label="VanoWorship">
-    <h2 ref={headingRef}>
-      <span className="sr-only">{t.message} {t.promise}</span>
-      <span aria-hidden="true">
-        <ScrubRun text={t.message} offset={0}/>{' '}
-        <em><ScrubRun text={t.promise} offset={t.message.length + 1}/></em>
-      </span>
-    </h2>
     <ul>{t.statement.specs.map(({id,label},i) => {
       const Icon=specIcons[i]
       return <li key={id}><Icon size={20} strokeWidth={1.55}/>{label}</li>
@@ -233,8 +219,24 @@ function Statement({t, moving}) {
 
 function Features({t,inspect}) {
   const [stacked,setStacked] = useState(singleColumn.matches)
-  const [selected, select] = useState(0)
+  const [frames,setFrames] = useState([{index:0,key:0}])
+  const selected = frames.at(-1).index
   const chosen = useRef(null)
+  function select(index) {
+    setFrames(current => {
+      const last = current.at(-1)
+      const frame = {index,key:last.key+1}
+      return mediaQuery.matches ? [frame] : [...current,frame]
+    })
+  }
+  // Keep the previous pixels underneath until the incoming image is opaque.
+  // A slow load or a second click may finish out of order.
+  function settle(key) {
+    setFrames(current => {
+      const i = current.findIndex(frame=>frame.key===key)
+      return i>0 ? current.slice(i) : current
+    })
+  }
   useEffect(() => {
     const update = () => setStacked(singleColumn.matches)
     singleColumn.addEventListener('change',update)
@@ -244,16 +246,25 @@ function Features({t,inspect}) {
     const row = chosen.current
     if (!row) return
     const rect = row.getBoundingClientRect()
-    if (rect.top < 82 || rect.bottom > innerHeight) row.scrollIntoView({block:'start'})
+    if (rect.top < 78 || rect.bottom > innerHeight) {
+      row.scrollIntoView({block:stacked ? 'start' : 'nearest',behavior:mediaQuery.matches ? 'instant' : 'smooth'})
+    }
     chosen.current = null
-  },[selected])
+  },[selected,stacked])
   const feature = t.features.slots[selected]
   const src = images[feature.id]
-  const preview = <div className="slide-stage"><figure className="slide" key={selected}>
-    {src ? <button onClick={() => inspect(feature)}><img src={src} alt={feature.label}/><ZoomIn/></button>
+  const preview = <div className="slide-stage"><div className="plate-stack"><figure className="slide">
+    {src ? <button onClick={() => inspect(feature)} aria-label={feature.label}>
+      {frames.map(({index,key},i) => <img key={key}
+        src={images[t.features.slots[index].id]} alt="" loading={key===0?'lazy':'eager'}
+        className={i>0?'incoming':''}
+        onLoad={event=>event.currentTarget.dataset.ready='true'}
+        onAnimationEnd={()=>settle(key)}/>)}
+      <ZoomIn/>
+    </button>
       : <Empty label={t.image+' 0'+(selected+1)}/>}
-    <figcaption><span>{feature.title}</span><span>0{selected+1} / 09</span></figcaption>
-  </figure></div>
+    <figcaption key={selected}><span>{feature.title}</span><span>0{selected+1} / 09</span></figcaption>
+  </figure></div></div>
   return <section className="features" id="features" aria-labelledby="features-title">
     <div className="wrap">
       <div className="section-head">
@@ -300,7 +311,7 @@ function FAQ({t}) {
 function Footer({t,changeLanguage,support}) {
   const f = t.footer
   return <footer id="download">
-    <canvas className="light" aria-hidden="true"/>
+    <div className="encore" aria-hidden="true"><img src={hall} alt=""/><img src={middle} alt=""/></div>
     <div className="wrap">
       <h2>{f.titleStart}<br/><em>{f.titleEm}</em></h2>
       <div className="actions">
@@ -324,6 +335,8 @@ function Modal({t,detail,close}) {
   useEffect(() => {
     const dialog = node.current
     dialog.showModal()
+    const inspect = dialog.querySelector('.inspect')
+    if (inspect) inspect.scrollLeft = (inspect.scrollWidth-inspect.clientWidth)/2
     return () => dialog.close()
   },[])
   return <dialog ref={node} className={detail.id ? 'expanded' : 'support'} aria-labelledby="modal-title"
@@ -331,7 +344,9 @@ function Modal({t,detail,close}) {
     <div>
       <button className="round dismiss" onClick={() => node.current.close()} aria-label={d.dismiss}><X size={20}/></button>
       <h2 id="modal-title">{detail.label || d.supportTitle}</h2>
-      {detail.id ? <img src={images[detail.id]} alt={detail.label}/> : <>
+      {detail.id ? <div className="inspect" tabIndex={0} role="region" aria-label={detail.label}>
+        <img src={images[detail.id]} alt={detail.label}/>
+      </div> : <>
         <p>{d.supportBody}</p>
         {providers.map(([name,url,key],i) => <a key={name} href={url} target="_blank" rel="noreferrer">
           {i ? <Coffee/> : <QrCode/>}<span>{name}<small>{d[key]}</small></span><ArrowUpRight/>
@@ -367,7 +382,12 @@ function App() {
   useEffect(() => {
     document.documentElement.lang = lang
     document.title = t.seo.title
-    document.querySelector('[name=description]').content = t.seo.description
+    const desc = document.querySelector('[name=description]')
+    if (desc) desc.content = t.seo.description
+    const ogTitle = document.querySelector('[property="og:title"]')
+    if (ogTitle) ogTitle.content = t.seo.title
+    const ogDesc = document.querySelector('[property="og:description"]')
+    if (ogDesc) ogDesc.content = t.seo.description
   },[lang,t])
   useEffect(() => {
     const reset = () => setMoving(!mediaQuery.matches)
@@ -380,7 +400,7 @@ function App() {
     <Header {...{t,changeLanguage,support}}/>
     <main id="main">
       <Hero t={t} moving={moving}/>
-      <Statement t={t} moving={moving}/>
+      <Specs t={t}/>
       <Features t={t} inspect={setModal}/>
       <FAQ t={t}/>
     </main>
