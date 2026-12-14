@@ -17,6 +17,7 @@ export const content = {
   en: {
     ...copy.en,
     skip: 'Skip to content', nav: ['Overview','Features','FAQ','Support'], menu: 'Menu',
+    versionTag: 'Latest Update',
     intro: 'Present lyrics, Scripture, and live video from one offline app built for worship teams.',
     install: 'Download for Windows', explore: 'Explore features', scroll: 'Scroll to explore',
     views: ['Operator view','Projector output'], video: 'Video', image: 'Image',
@@ -83,6 +84,7 @@ export const content = {
   id: {
     ...copy.id,
     skip: 'Langsung ke konten', nav: ['Beranda','Fitur','FAQ','Dukungan'], menu: 'Menu',
+    versionTag: 'Pembaruan Terbaru',
     intro: 'Tampilkan lirik, ayat Alkitab, dan video langsung dari satu aplikasi offline untuk tim ibadah.',
     install: 'Unduh untuk Windows', explore: 'Jelajahi fitur', scroll: 'Gulir ke bawah',
     views: ['Layar operator','Output proyektor'], video: 'Video', image: 'Gambar',

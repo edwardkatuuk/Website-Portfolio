@@ -71,7 +71,7 @@ function Header({t, changeLanguage, support}) {
     if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false)
   }}>
     <div className="bar wrap">
-      <a href="#overview" className="brand" onClick={() => setOpen(false)}><Mark/>VanoWorship</a>
+      <a href="#overview" className="brand" onClick={() => setOpen(false)}><Mark/>VanoWorship<span className="brand-ver">v2.0.0</span></a>
       <nav id="nav" aria-label={t.menu} onClick={() => setOpen(false)}>
         {sections.map((s,i) => <a key={s} href={'#'+s}>{t.nav[i]}</a>)}
         <button onClick={support}>{t.nav[3]}<ArrowUpRight size={14}/></button>
@@ -144,6 +144,12 @@ function Hero({t, moving}) {
     <div className="hero">
       <StageArt/>
       <div className="wrap billboard">
+        <a className="version-tag" href="#download">
+          <span className="version-dot" aria-hidden="true"/>
+          <strong>v2.0.0</strong>
+          <span className="version-sep" aria-hidden="true"/>
+          <span>{t.versionTag}</span>
+        </a>
         <h1 id="title">{[hero.line1,hero.line2,hero.line3Em].map((line,i) =>
           <span className="line" key={i}><span>{i===2 ? <em>{line}</em> : line}</span>{' '}</span>)}</h1>
         <p>{t.intro}</p>

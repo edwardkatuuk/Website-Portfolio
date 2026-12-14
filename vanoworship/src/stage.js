@@ -105,6 +105,7 @@ export function useStage(moving) {
           .fromTo('.sculpture',
             { scale: .84, rotation: -8, opacity: 0 },
             { scale: 1, rotation: 0, opacity: 1, duration: 1.45, clearProps: 'transform' }, .06)
+          .from('.billboard .version-tag', { opacity: 0, y: 12, duration: .85, clearProps: 'transform,opacity' }, .08)
           .from('.line > span', { yPercent: 105, opacity: 0, stagger: .1, duration: 1.05, clearProps: 'transform,opacity' }, .12)
           .from('.billboard p, .billboard .actions', { opacity: 0, y: 20, stagger: .1, duration: .9, clearProps: 'transform,opacity' }, .42)
           .from('.cue', { opacity: 0, y: 14, duration: .85, clearProps: 'transform,opacity' }, .62)

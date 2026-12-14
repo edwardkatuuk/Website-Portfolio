@@ -8,6 +8,14 @@ html[data-boot-page="vanoworship"] {
   --stage-background: #060606;
   --stage-fade: 360ms;
   background: var(--stage-background);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html[data-boot-page="vanoworship"]::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 #stage-loader {
