@@ -1,12 +1,12 @@
 {
-  "version": "2.5.0",
-  "publishedAt": "2026-12-15",
+  "version": "2.8.0",
+  "publishedAt": "2026-12-16",
   "url": {
     "en": "https://www.edwardkatuuk.my.id/vanoworship/",
     "id": "https://www.edwardkatuuk.my.id/vanoworship/id/"
   },
   "notes": {
-    "en": "Canvas .mov motion layers (with bundled FFmpeg alpha WebM/.mp4 conversion and 0–500% Size control), separate lyric & .mov transition fade speeds (1 ms lyric default) without background resets, smooth Split Cam exit animations, improved Stage Scriptures defaults & Settings previews, automatic update notifications, and Windows x64 installer/shutdown fixes.",
-    "id": "Dukungan video .mov di Kanvas (dengan konversi FFmpeg alpha WebM/.mp4 & kontrol Ukuran 0–500%), kecepatan transisi terpisah untuk lirik & .mov (default lirik 1 ms) tanpa reset latar, animasi keluar Split Cam yang mulus, peningkatan default ayat Stage & pratinjau Pengaturan, notifikasi pembaruan otomatis, serta perbaikan installer dan penutupan aplikasi Windows x64."
+    "en": "Up to 5 independent NDI outputs (with Text in Box, Black/Logo/Media content controls, immediate Browser Source URLs, and toolbar popover), whole-slide Canvas presets & unified Enter Delay, descender/ascender clearance on tight line spacing, independent Song Transition & Scriptures fade speeds (1 ms default), and Canvas Clear motion continuity.",
+    "id": "Hingga 5 output NDI independen (dengan Text in Box, kontrol konten Black/Logo/Media, Browser Source URL instan, dan popover toolbar), preset seluruh slide Kanvas & penyatuan Enter Delay, jarak baris rapat tanpa memotong huruf, kecepatan transisi terpisah untuk Perpindahan Lagu & Alkitab (default 1 ms), serta kontinuitas animasi saat Clear."
   }
 }

@@ -69,7 +69,7 @@ function Header({t, changeLanguage, support}) {
     if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false)
   }}>
     <div className="bar wrap">
-      <a href="#overview" className="brand" onClick={() => setOpen(false)}><Mark/>VanoWorship<span className="brand-ver">v2.5.0</span></a>
+      <a href="#overview" className="brand" onClick={() => setOpen(false)}><Mark/>VanoWorship<span className="brand-ver">v2.8.0</span></a>
       <nav id="nav" aria-label={t.menu} onClick={() => setOpen(false)}>
         {sections.map((s,i) => <a key={s} href={'#'+s}>{t.nav[i]}</a>)}
         <button onClick={support}>{t.nav[3]}<ArrowUpRight size={14}/></button>
@@ -198,7 +198,7 @@ function Hero({t, moving}) {
       <div className="cue wrap">
         <span className="scroll-hint"><span aria-hidden="true"><ArrowDown size={19}/></span>{t.scroll}</span>
         <a className="version-tag" href="#download">
-          <strong>v2.5.0</strong><span>{t.versionTag}</span>
+          <strong>v2.8.0</strong><span>{t.versionTag}</span>
         </a>
       </div>
     </div>
