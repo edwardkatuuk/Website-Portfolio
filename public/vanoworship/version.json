@@ -1,12 +1,15 @@
 {
-  "version": "2.8.0",
-  "publishedAt": "2026-12-16",
+  "version": "3.0.0",
+  "publishedAt": "2026-12-19",
   "url": {
     "en": "https://www.edwardkatuuk.my.id/vanoworship/",
     "id": "https://www.edwardkatuuk.my.id/vanoworship/id/"
   },
+  "downloadUrl": "https://github.com/edwardkatuuk/Website-Portfolio/releases/download/v3.0.0/VanoWorship-3.0.0-Setup.exe",
+  "downloadSize": 365668352,
+  "sha256": "fb0ac6fc7816aad4ec36f227cbbb7b71e75db0a9e569171f08c8538b1fef9094",
   "notes": {
-    "en": "Up to 5 independent NDI outputs (with Text in Box, Black/Logo/Media content controls, immediate Browser Source URLs, and toolbar popover), whole-slide Canvas presets & unified Enter Delay, descender/ascender clearance on tight line spacing, independent Song Transition & Scriptures fade speeds (1 ms default), and Canvas Clear motion continuity.",
-    "id": "Hingga 5 output NDI independen (dengan Text in Box, kontrol konten Black/Logo/Media, Browser Source URL instan, dan popover toolbar), preset seluruh slide Kanvas & penyatuan Enter Delay, jarak baris rapat tanpa memotong huruf, kecepatan transisi terpisah untuk Perpindahan Lagu & Alkitab (default 1 ms), serta kontinuitas animasi saat Clear."
+    "en": "Slide Grid View with Section Jump Pills, Quick Search (Ctrl+F), Audio Smooth Fade-Out & playlist queue, Standard Song Reflow mode, Canvas Alignment Tools (Rulers, Smart Guides, Grid) & difference blend mode, customizable Text in Box styling + bulk apply, Audience Countdown (5 presets & corner positions), Custom XML Bible import + FTS5 phrase search, ProPresenter & EasyWorship importers, synchronized Live video playback, in-app auto-updater, hardened Windows x64 installer, and 500 ms default Song Transition.",
+    "id": "Tampilan Grid Slide dengan Section Jump Pills, Quick Search (Ctrl+F), Audio Smooth Fade-Out & playlist, mode Reflow Lagu Standar, Alignment Tools Kanvas (Rulers, Smart Guides, Grid) & blend difference, kustomisasi Text in Box + terapkan massal, Audience Countdown (5 preset & 4 sudut), impor Alkitab XML kustom + pencarian frasa FTS5, impor ProPresenter & EasyWorship, sinkronisasi playback video Live, auto-updater di aplikasi, perbaikan installer Windows x64, serta default Song Transition 500 ms."
   }
 }
