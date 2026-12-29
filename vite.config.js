@@ -1,8 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
+import { storePlugin, storePages } from './vanoworship/store/pages.js';
 
 const loaderStyles = readFileSync(new URL('./shared/stage-loader.css', import.meta.url), 'utf8');
+const storeTransitions = readFileSync(new URL('./vanoworship/store/transitions.css', import.meta.url), 'utf8');
 const loaderBars = {
   portfolio: '<div class="stage-loader-bar"></div>',
   vanoworship: '<div class="stage-loader-track"><div class="stage-loader-fill"></div></div>',
@@ -11,12 +13,16 @@ const loaderBars = {
 export default defineConfig({
   appType: 'mpa',
   base: './',
-  plugins: [{
+  plugins: [storePlugin(), {
     name: 'stage-loader',
     transformIndexHtml: {
       order: 'pre',
-      handler(html) {
+      handler(html, context) {
         const page = html.match(/data-boot-page="(portfolio|vanoworship)"/)?.[1];
+        // Opt in before the destination stylesheet or React bundle loads.
+        if (context.path.startsWith('/vanoworship/')) {
+          html = html.replace(/<meta charset=[^>]+>/i, `$&\n    <style>${storeTransitions}</style>`);
+        }
         if (!page) return html;
 
         return html
@@ -46,6 +52,7 @@ export default defineConfig({
         portfolio: resolve(import.meta.dirname, 'index.html'),
         vanoworship: resolve(import.meta.dirname, 'vanoworship/index.html'),
         vanoworshipId: resolve(import.meta.dirname, 'vanoworship/id/index.html'),
+        ...storePages,
       },
       output: {
         codeSplitting: {

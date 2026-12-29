@@ -1,0 +1,38 @@
+/* Opt in only on VanoWorship and its store. Keep normal links and history. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root) {
+    animation: store-leave 240ms cubic-bezier(.4,0,.7,1) both;
+  }
+  ::view-transition-new(root) {
+    animation: store-enter 420ms cubic-bezier(.2,.75,.22,1) 80ms both;
+  }
+
+  /* Reverse the movement when returning to the arena. */
+  html[data-boot-page="vanoworship"]::view-transition-old(root) {
+    animation-name: arena-leave-store;
+  }
+  html[data-boot-page="vanoworship"]::view-transition-new(root) {
+    animation-name: arena-return;
+  }
+
+  @keyframes store-leave {
+    to { opacity:0; transform:translateY(-22px) scale(.985) }
+  }
+  @keyframes store-enter {
+    from { opacity:0; transform:translateY(28px) }
+  }
+  @keyframes arena-leave-store {
+    to { opacity:0; transform:translateY(22px) }
+  }
+  @keyframes arena-return {
+    from { opacity:0; transform:translateY(-28px) scale(.985) }
+  }
+
+  /* Also bring in the title and trailer on a direct visit. */
+  .store .premiere h1 { animation:store-enter 520ms cubic-bezier(.2,.75,.22,1) both }
+  .store .premiere .watch { animation:store-enter 460ms cubic-bezier(.2,.75,.22,1) 100ms both }
+}

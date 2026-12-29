@@ -3,11 +3,12 @@ import { createRoot } from 'react-dom/client'
 import {
   ArrowDown, ArrowDownRight, ArrowUp, ArrowUpRight, BookOpen, Camera,
   Coffee, Download, Film, Heart, Image, Instagram, Layers3, Mail, Menu, Monitor,
-  Plus, QrCode, Radio, X, ZoomIn,
+  Plus, QrCode, Radio, ShoppingBag, X, ZoomIn,
 } from 'lucide-react'
 import { content, download, profileHref, providers } from './content'
 import { recordings, posters, images } from './media'
 import { useStage } from './stage'
+import { storePath } from '../store/bloom'
 import { useStageLoader } from '../../shared/useStageLoader'
 import '@fontsource/instrument-serif/latin-400-italic.css'
 import 'lenis/dist/lenis.css'
@@ -15,6 +16,7 @@ import './style.css'
 import './responsive.css'
 import './eclipse.css'
 import './arena.css'
+import './store-panel.css'
 import hall from '../Assets/arena/stage.webp'
 import front from '../Assets/arena/front.webp'
 import middle from '../Assets/arena/middle.webp'
@@ -27,7 +29,6 @@ const initialLanguage = () => {
   return new URLSearchParams(location.search).get('lang') === 'id' ? 'id' : 'en'
 }
 const specIcons = [Layers3, BookOpen, Monitor, Camera, Radio]
-const sections = ['overview','features','faq']
 
 function Mark() {
   return <svg aria-hidden="true" className="mark" viewBox="0 0 6 4" fill="currentColor">
@@ -71,7 +72,10 @@ function Header({t, changeLanguage, support}) {
     <div className="bar wrap">
       <a href="#overview" className="brand" onClick={() => setOpen(false)}><Mark/>VanoWorship<span className="brand-ver">v3.5.0</span></a>
       <nav id="nav" aria-label={t.menu} onClick={() => setOpen(false)}>
-        {sections.map((s,i) => <a key={s} href={'#'+s}>{t.nav[i]}</a>)}
+        <a href="#overview">{t.nav[0]}</a>
+        <a href="#features">{t.nav[1]}</a>
+        <a href={storePath(t.langCode)} data-section="#store"><ShoppingBag size={15}/> Store</a>
+        <a href="#faq">{t.nav[2]}</a>
         <button onClick={support}>{t.nav[3]}<ArrowUpRight size={14}/></button>
       </nav>
       <div className="utilities">
@@ -294,6 +298,43 @@ function Features({t,inspect}) {
   </section>
 }
 
+function StorePanel({t}) {
+  const id = t.langCode === 'id'
+  const bloom = storePath(t.langCode) + '#midnight-bloom'
+  const panel = useRef(null)
+  function rememberPanel(event) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    history.replaceState({...history.state, panelTop: panel.current.getBoundingClientRect().top}, '')
+  }
+  useLayoutEffect(() => {
+    // On a cold Back navigation React replaces the shorter prerendered document.
+    const {panelTop, ...state} = history.state || {}
+    if (panelTop == null) return
+    history.replaceState(state, '')
+    if (performance.getEntriesByType('navigation')[0]?.type === 'back_forward') {
+      window.scrollBy({top: panel.current.getBoundingClientRect().top - panelTop, behavior:'instant'})
+    }
+  }, [])
+  return <section id="store" ref={panel} aria-labelledby="store-title">
+    <div className="wrap store-panel">
+      <a className="pack-cover" href={bloom} onClick={rememberPanel}>
+        <img src="/vanoworship/bloom/cover-768.webp" alt="Midnight Bloom"
+          srcSet="/vanoworship/bloom/cover-768.webp 768w, /vanoworship/bloom/cover-1440.webp 1440w"
+          sizes="(max-width:850px) 90vw, 46vw" width="1440" height="810" loading="lazy" decoding="async"/>
+      </a>
+      <div>
+        <span className="store-name"><ShoppingBag size={17}/> VanoWorship Store</span>
+        <h2 id="store-title">Midnight Bloom</h2>
+        <p>{id ? 'Dari langit berbintang hingga pesta kembang api. Empat latar video untuk ibadah Tahun Baru, dari Full HD hingga ultrawide.' :
+          'From a quiet starry sky to a sky full of fireworks. Four looping backgrounds for New Year services, from Full HD to ultrawide.'}</p>
+        <div className="actions">
+          <a className="pill" href={bloom} onClick={rememberPanel}>{id ? 'Lihat di Store' : 'Explore in Store'}<ArrowUpRight size={18}/></a>
+        </div>
+      </div>
+    </div>
+  </section>
+}
+
 function FAQ({t}) {
   const [active, setActive] = useState(null)
   return <section id="faq" className="faq wrap" aria-labelledby="faq-title">
@@ -375,6 +416,10 @@ function App() {
       if (next === 'id') url.searchParams.set('lang','id')
       else url.searchParams.delete('lang')
     }
+    // The two language routes have different depths. Preserve Vite's relative icon URLs.
+    document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach(icon => {
+      icon.setAttribute('href', icon.href)
+    })
     history.replaceState(null,'',url)
     setLang(next)
   }
@@ -402,6 +447,7 @@ function App() {
       <Hero t={t} moving={moving}/>
       <Specs t={t}/>
       <Features t={t} inspect={setModal}/>
+      <StorePanel t={t}/>
       <FAQ t={t}/>
     </main>
     <Footer {...{t,changeLanguage,support}}/>

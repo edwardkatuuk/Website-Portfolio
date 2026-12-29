@@ -68,11 +68,11 @@ Church worship and multimedia teams should never be locked out of reliable sanct
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="./public/og/vanoworship-workspace.jpg" alt="VanoWorship Three-Column Workspace with Schedule, Preview, Live, and NDI" width="100%" />
+      <img src="./public/og/vanoworship-v350.jpg" alt="VanoWorship Three-Column Workspace with Schedule, Preview, Live, and NDI" width="100%" />
       <sub><strong>Main Broadcast Workspace</strong> — Schedule, Preview, Live, Stage Preview, and NDI status</sub>
     </td>
     <td width="50%" align="center">
-      <img src="./public/og/vanoworship-preview.jpg" alt="VanoWorship Canvas Motion Studio and 3D Lyric Animation Presets" width="100%" />
+      <img src="./public/vanoworship/screens/canvas.webp" alt="VanoWorship Canvas Motion Studio and 3D Lyric Animation Presets" width="100%" />
       <sub><strong>Canvas Motion Studio</strong> — Multi-layer slide editor with 40+ text animation presets</sub>
     </td>
   </tr>
@@ -101,43 +101,43 @@ Church worship and multimedia teams should never be locked out of reliable sanct
 <table>
   <tr>
     <td width="33%" align="center">
-      <img src="./vanoworship/Assets/features/feat-01-alpha-ndi.webp" alt="60 FPS Alpha NDI Output Settings" width="100%" />
+      <img src="./public/vanoworship/screens/ndi.webp" alt="60 FPS Alpha NDI Output Settings" width="100%" />
       <sub><strong>60 FPS Alpha NDI®</strong></sub>
     </td>
     <td width="33%" align="center">
-      <img src="./vanoworship/Assets/features/feat-02-text-animations.webp" alt="Canvas & 40+ Text Animations" width="100%" />
+      <img src="./public/vanoworship/screens/canvas.webp" alt="Canvas & 40+ Text Animations" width="100%" />
       <sub><strong>Canvas &amp; 40+ Animations</strong></sub>
     </td>
     <td width="33%" align="center">
-      <img src="./vanoworship/Assets/features/feat-03-vj-studio.webp" alt="Instant VJ Mode & Live Studio" width="100%" />
+      <img src="./public/vanoworship/screens/vj.webp" alt="Instant VJ Mode & Live Studio" width="100%" />
       <sub><strong>Instant VJ Mode &amp; Studio</strong></sub>
     </td>
   </tr>
   <tr>
     <td width="33%" align="center">
-      <img src="./vanoworship/Assets/features/feat-04-offline-bible.webp" alt="Offline KJV and TB Bible Projection" width="100%" />
+      <img src="./public/vanoworship/screens/bible.webp" alt="Offline KJV and TB Bible Projection" width="100%" />
       <sub><strong>KJV &amp; TB Offline Bible</strong></sub>
     </td>
     <td width="33%" align="center">
-      <img src="./vanoworship/Assets/features/feat-05-stage-presets.webp" alt="5 Stage Display Confidence Monitor Presets" width="100%" />
+      <img src="./public/vanoworship/screens/stage.webp" alt="5 Stage Display Confidence Monitor Presets" width="100%" />
       <sub><strong>5 Stage Display Presets</strong></sub>
     </td>
     <td width="33%" align="center">
-      <img src="./vanoworship/Assets/features/feat-06-qr-phone-cam.webp" alt="Wireless QR Phone Camera Setup" width="100%" />
+      <img src="./public/vanoworship/screens/camera.webp" alt="Wireless QR Phone Camera Setup" width="100%" />
       <sub><strong>Wireless QR Phone Camera</strong></sub>
     </td>
   </tr>
   <tr>
     <td width="33%" align="center">
-      <img src="./vanoworship/Assets/features/feat-07-split-cam.webp" alt="Live Split-Cam and Switcher Dock" width="100%" />
+      <img src="./public/vanoworship/screens/split.webp" alt="Live Split-Cam and Switcher Dock" width="100%" />
       <sub><strong>Live Split-Cam &amp; Switcher</strong></sub>
     </td>
     <td width="33%" align="center">
-      <img src="./vanoworship/Assets/features/feat-08-dual-display.webp" alt="Multi-Display Output Routing and Safe Margin" width="100%" />
+      <img src="./public/vanoworship/screens/display.webp" alt="Multi-Display Output Routing and Safe Margin" width="100%" />
       <sub><strong>Multi-Display &amp; Safe Margin</strong></sub>
     </td>
     <td width="33%" align="center">
-      <img src="./vanoworship/Assets/features/feat-09-profile-packs.webp" alt="Manage Profiles and Portable .vwpack Export" width="100%" />
+      <img src="./public/vanoworship/screens/profiles.webp" alt="Manage Profiles and Portable .vwpack Export" width="100%" />
       <sub><strong>Profiles &amp; .vwpack Sync</strong></sub>
     </td>
   </tr>
@@ -165,8 +165,10 @@ This repository hosts the multi-page web application powering both **Edward Katu
 | Route | Purpose |
 | :--- | :--- |
 | `/` | Interactive 3D Lanyard & Gradient ASCII portfolio for Edward Katuuk (`About Me`, `My Works`, and navigation to VanoWorship) |
-| `/vanoworship/` | VanoWorship official product showcase in **English** with synchronized VP9 hero previews, Bento feature gallery, FAQ, and Windows download |
+| `/vanoworship/` | VanoWorship official product showcase in **English** with an on-demand demo, v3.5.0 screenshot gallery, FAQ, and Windows download |
 | `/vanoworship/id/` | VanoWorship official product showcase in **Bahasa Indonesia** |
+| `/vanoworship/store/` and `/vanoworship/id/store/` | English and Indonesian motion background catalog |
+| `/vanoworship/store/midnight-bloom/` and `/vanoworship/id/store/midnight-bloom/` | Midnight Bloom preview, license summary and ordering |
 
 ### Web Tech Stack
 
@@ -193,12 +195,13 @@ Website-Portfolio/
 ├── vanoworship/
 │   ├── index.html              # English VanoWorship entry (/vanoworship/)
 │   ├── id/index.html           # Indonesian VanoWorship entry (/vanoworship/id/)
-│   ├── Assets/                 # WebP graphics, VP9 hero videos & 9 feature screenshots
+│   ├── Assets/                 # On-demand demo recordings
+│   ├── store/                  # Catalog, product page and preview player
 │   └── src/
-│       ├── main.jsx            # Hero stage, language switcher, download & support modals
-│       ├── Showcase.jsx        # Scroll-linked Bento showcase, FAQ & download footer
-│       ├── locales.js          # Bilingual EN / ID copy & SEO metadata
-│       └── ...                 # LightRays, Topography, TiltedStage, useHeroVideos
+│       ├── main.jsx            # Arena landing page and Store panel
+│       ├── stage.js            # Scroll and stage animation
+│       ├── style.css           # Responsive landing page
+│       └── locales.js          # EN / ID copy
 ├── shared/                     # Shared initial boot stage loader CSS & hook
 ├── scripts/
 │   └── prerender.mjs           # Post-build static HTML SEO prerenderer into dist/
@@ -235,11 +238,19 @@ npm run build
 npm run preview
 ```
 
-`npm run build` bundles all three entry pages with Vite and runs `scripts/prerender.mjs` to output static SEO-ready HTML into `dist/` for Vercel hosting.
+`npm run build` bundles all seven entry pages with Vite and runs `scripts/prerender.mjs` to output static SEO-ready HTML into `dist/` for Vercel hosting.
+
+### Midnight Bloom checkout
+
+Each Bloom variant uses a separate 16-second 960 × 540 MP4 derived from the 1080p master. The centered VanoWorship logo is baked into each preview in Overlay mode at 48% opacity. The trailer is a separate 24-second video.
+
+The bilingual Store pages are generated by `vanoworship/store/pages.js`. Only compressed promotional media belongs in `public/vanoworship/bloom/`. Keep the paid MP4 files, RAR archives and license PDF in private storage.
+
+The homepage introduces Midnight Bloom and links to its section in the Store. Only the catalog and pack details show pricing and link to [Midnight Bloom on Lynk](https://lynk.id/vanoworship/mmlxpv25yy9k/checkout). The shared checkout URL and discount (IDR 129,000 to IDR 99,000) live in `vanoworship/store/bloom.js`. Keep the price on Lynk in sync when changing the offer.
 
 ### Windows Installer URL Configuration
 
-Both the website and prerender script read `VITE_DOWNLOAD_URL`, defaulting to the official GitHub Release installer URL (with a fallback notice dialog if no URL is configured):
+The VanoWorship page generator reads `VITE_DOWNLOAD_URL` and defaults to the official GitHub release installer.
 
 1. **Local environment:** Copy `.env.example` to `.env.local` and set `VITE_DOWNLOAD_URL` to your direct download link (GitHub Releases, Google Drive, etc.).
 2. **Vercel deployment:** Add `VITE_DOWNLOAD_URL` under **Project Settings > Environment Variables**.

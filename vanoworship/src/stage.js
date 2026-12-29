@@ -17,15 +17,17 @@ export function useStage(moving) {
     const header = document.querySelector('header')
     const footer = document.querySelector('footer')
     const walk = document.querySelector('.walk')
-    const sections = [...document.querySelectorAll('nav a')]
+    const sections = [...document.querySelectorAll('#nav a')].map(link => ({
+      link, section: document.querySelector(link.dataset.section || link.hash)
+    }))
     const syncNav = () => {
       header.classList.toggle('solid', scrollY > 35)
       header.classList.toggle('in-hall', walk.getBoundingClientRect().bottom > innerHeight*.75)
       const active = footer.getBoundingClientRect().top > innerHeight * .5 &&
-        sections.findLast(a => document.querySelector(a.hash).getBoundingClientRect().top <= 120)
-      sections.forEach(a => {
-        if (a === active) a.setAttribute('aria-current', 'location')
-        else a.removeAttribute('aria-current')
+        sections.findLast(({section}) => section.getBoundingClientRect().top <= 120)
+      sections.forEach(({link}) => {
+        if (link === active?.link) link.setAttribute('aria-current', 'location')
+        else link.removeAttribute('aria-current')
       })
     }
     syncNav()

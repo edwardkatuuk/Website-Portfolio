@@ -1,6 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { content } from '../vanoworship/src/content.js';
+import { storePath } from '../vanoworship/store/bloom.js';
 
 const ROOT_DIR = resolve(import.meta.dirname, '..');
 const DIST_DIR = resolve(ROOT_DIR, 'dist');
@@ -119,6 +120,10 @@ function renderVanoWorshipHtml(lang, isIdRoute) {
                 <p class="vw-features-lead">${escapeHtml(t.features.lead)}</p>
               </header>
               <div class="vw-features-grid">${slotsHtml}</div>
+            </section>
+            <section id="store">
+              <h2>VanoWorship Store</h2>
+              <a href="${storePath(lang)}#midnight-bloom">Midnight Bloom · ${isIdRoute ? 'Lihat di Store' : 'Explore in Store'}</a>
             </section>
             <section id="faq" class="vw-faq-band" aria-labelledby="faq-heading">
               <div class="vw-faq-head">

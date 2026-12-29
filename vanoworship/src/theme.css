@@ -1,0 +1,33 @@
+@font-face {
+  font-family:Inter;
+  src:url('../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight:100 900;
+  font-display:swap
+}
+:root {
+  color-scheme:dark;
+  --ground:#0c0c0c;
+  --surface:#181818;
+  --ink:#f5f5f5;
+  --muted:#b8b8b8;
+  --line:#333;
+  --accent:#fff;
+  --hover:#ddd;
+  accent-color:var(--accent);
+  color:var(--ink);
+  background:var(--ground);
+  font:450 16px/1.5 Inter,Arial,sans-serif
+}
+/* Scope each pack's palette to its promotion, catalog entry and product page. */
+[data-product="midnight-bloom"] {
+  --ground:#0b0b13;
+  --surface:#161620;
+  --ink:#faf8f4;
+  --muted:#b6b6c2;
+  --line:#31313b;
+  --accent:#ffdaac;
+  --hover:#fff2dd;
+}
+.brand,.brand:hover { color:#fff }
+:focus-visible { outline:3px solid var(--accent); outline-offset:4px }
+::selection { background:#eee; color:#111 }

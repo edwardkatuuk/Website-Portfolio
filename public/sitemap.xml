@@ -13,11 +13,11 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://www.edwardkatuuk.my.id/vanoworship/id/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.edwardkatuuk.my.id/vanoworship/" />
     <image:image>
-      <image:loc>https://www.edwardkatuuk.my.id/og/vanoworship-preview.jpg</image:loc>
+      <image:loc>https://www.edwardkatuuk.my.id/vanoworship/screens/canvas.webp</image:loc>
       <image:title>VanoWorship Canvas Motion Studio — Built-in Lyric Text Animations</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://www.edwardkatuuk.my.id/og/vanoworship-workspace.jpg</image:loc>
+      <image:loc>https://www.edwardkatuuk.my.id/og/vanoworship-v350.jpg</image:loc>
       <image:title>VanoWorship Main Control Workspace with Schedule, Songs, Preview, and Live Output</image:title>
     </image:image>
   </url>
@@ -30,13 +30,37 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://www.edwardkatuuk.my.id/vanoworship/id/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.edwardkatuuk.my.id/vanoworship/" />
     <image:image>
-      <image:loc>https://www.edwardkatuuk.my.id/og/vanoworship-preview.jpg</image:loc>
+      <image:loc>https://www.edwardkatuuk.my.id/vanoworship/screens/canvas.webp</image:loc>
       <image:title>VanoWorship — Studio Animasi Teks dan Presentasi Gereja Gratis untuk Windows</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://www.edwardkatuuk.my.id/og/vanoworship-workspace.jpg</image:loc>
+      <image:loc>https://www.edwardkatuuk.my.id/og/vanoworship-v350.jpg</image:loc>
       <image:title>Ruang Kontrol Utama VanoWorship dengan Jadwal Ibadah, Lagu, Preview, dan Live Output</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://www.edwardkatuuk.my.id/vanoworship/store/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.edwardkatuuk.my.id/vanoworship/store/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.edwardkatuuk.my.id/vanoworship/id/store/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.edwardkatuuk.my.id/vanoworship/store/" />
+  </url>
+  <url>
+    <loc>https://www.edwardkatuuk.my.id/vanoworship/id/store/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.edwardkatuuk.my.id/vanoworship/store/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.edwardkatuuk.my.id/vanoworship/id/store/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.edwardkatuuk.my.id/vanoworship/store/" />
+  </url>
+  <url>
+    <loc>https://www.edwardkatuuk.my.id/vanoworship/store/midnight-bloom/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.edwardkatuuk.my.id/vanoworship/store/midnight-bloom/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.edwardkatuuk.my.id/vanoworship/id/store/midnight-bloom/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.edwardkatuuk.my.id/vanoworship/store/midnight-bloom/" />
+  </url>
+  <url>
+    <loc>https://www.edwardkatuuk.my.id/vanoworship/id/store/midnight-bloom/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.edwardkatuuk.my.id/vanoworship/store/midnight-bloom/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.edwardkatuuk.my.id/vanoworship/id/store/midnight-bloom/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.edwardkatuuk.my.id/vanoworship/store/midnight-bloom/" />
   </url>
   <url>
     <loc>https://www.edwardkatuuk.my.id/</loc>
