@@ -1,15 +1,15 @@
 {
-  "version": "3.5.0",
-  "publishedAt": "2026-12-28",
+  "version": "3.6.0",
+  "publishedAt": "2026-12-30",
   "url": {
     "en": "https://www.edwardkatuuk.my.id/vanoworship/",
     "id": "https://www.edwardkatuuk.my.id/vanoworship/id/"
   },
-  "downloadUrl": "https://github.com/edwardkatuuk/Website-Portfolio/releases/download/v3.5.0/VanoWorship-3.5.0-Setup.exe",
-  "downloadSize": 413848064,
-  "sha256": "b6f1ddf1d80a982a49248e6d95e39c8f0c6a0f12e50e183ba86a8de5be773e48",
+  "downloadUrl": "https://github.com/edwardkatuuk/Website-Portfolio/releases/download/v3.6.0/VanoWorship-3.6.0-Setup.exe",
+  "downloadSize": 413888000,
+  "sha256": "7e60394a353138c167f7aa3285c2345f7b8234c5ad7231d8a16c45db35f7e691",
   "notes": {
-    "en": "30 new In/Out text animations including lightweight WebGL2 True 3D & Camera presets, Custom Audience Output Resolution (Auto / Fit / Exact Pixels 1:1 for LED Videotron with live Test Screen calibration), Canvas Text in Box overlay with NDI option, redesigned operator UX (ON AIR Schedule shine, Library & Windows Explorer drag-and-drop to Schedule, in-slide blank lines via Shift+Enter, unified song search, visual Slide Grid, grouped searchable Settings & dedicated Chords tab), direct PDF & anti-blank multi-engine PowerPoint/ODP import, lossless HD/4K video background remux with sharper 640x360 thumbnails, Stage/Chords All Caps & multi-line Canvas slide names, lighter background-free .vwcanvas sharing, and Stage 9 visual migration simulator.",
-    "id": "30 animasi teks In/Out baru termasuk True 3D & Camera ringan berbasis WebGL2, Resolusi Kustom Layar Jemaat (Auto / Fit / Exact Pixels 1:1 untuk LED Videotron dengan kalibrasi langsung Test Screen), Canvas Text in Box khusus lagu Canvas dengan opsi NDI, pembaruan tampilan operator (indikator ON AIR Schedule, drag-and-drop dari Library & File Explorer ke Schedule, baris kosong dalam slide lewat Shift+Enter, pencarian lagu terpadu, Grid Slide visual, Settings berkelompok & tab Chords terpisah), impor PDF langsung & PowerPoint/ODP anti-blank, remux lossless video HD/4K dengan thumbnail 640x360 lebih tajam, All Caps di Stage/Chords & nama slide Canvas banyak baris, ekspor .vwcanvas lebih ringan, serta simulasi visual Tutorial Tahap 9."
+    "en": "5 Scripture Layout Presets (Editorial Sanctuary, Split Cathedral, Luminous Glass Card, Cinematic Poster) with GPU-composited line-staggered In/Out animations, complete Media Video pipeline overhaul (instant transitions, 3-tier A/V PLL sync, atomic Output IPC & 3-tier smart normalization), zero-quality-loss background video optimization (Shared Operator Mirror, hidden-window decoder pause & compact 3-frame D3D11 queue), Split Cam + PPT GPU overhaul (no 2.5s jump, aspect stability & adjacent slide pre-decode), Spacebar next Bible verse, flexible space/dot Scripture references & version-locked book autocomplete, toolbar Live On/Off toggle, Continuous Flow Grid View, Schedule song-background & panel file drag-drop, True 3D depth up to 100px with custom 3D color, hidden Backquote white strobe, cleaner startup with Logo off by default, and key bug fixes.",
+    "id": "5 Preset Gaya & Animasi Alkitab (Editorial Sanctuary, Split Cathedral, Luminous Glass Card, Cinematic Poster) dengan animasi In/Out GPU per baris, pembaruan menyeluruh pipeline Video Media (transisi instan, sinkronisasi Audio/Video PLL 3-tier, IPC Output atomik & normalisasi pintar 3-tier), optimasi video background tanpa turun kualitas (Shared Operator Mirror, jeda otomatis saat jendela tersembunyi & antrean VRAM D3D11 3 frame), optimasi Split Cam + PPT berbasis GPU (bebas lompatan 2,5 detik, rasio aspek stabil & pre-decode slide bersebelahan), tombol Spasi ayat Alkitab berikutnya, referensi Alkitab spasi/titik & autocomplete kitab sesuai versi aktif, tombol Live On/Off di toolbar, Continuous Grid View, drag-and-drop background ke lagu Schedule & panel Background, kedalaman teks True 3D hingga 100 px + warna 3D kustom, lampu strobo putih tahan tombol `, Logo nonaktif default saat mulai, serta perbaikan bug."
   }
 }
