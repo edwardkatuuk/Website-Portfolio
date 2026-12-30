@@ -7,7 +7,7 @@
 <p>
   <a href="https://www.edwardkatuuk.my.id/"><img src="https://img.shields.io/badge/Portfolio-edwardkatuuk.my.id-0ea5e9?style=for-the-badge" alt="Live Portfolio" /></a>
   <a href="https://www.edwardkatuuk.my.id/vanoworship/"><img src="https://img.shields.io/badge/VanoWorship-Official_Page-2563eb?style=for-the-badge" alt="VanoWorship Official Page" /></a>
-  <a href="https://github.com/edwardkatuuk/Website-Portfolio/releases/download/v3.6.0/VanoWorship-3.6.0-Setup.exe"><img src="https://img.shields.io/badge/Download-Windows_v3.6.0-16a34a?style=for-the-badge&logo=windows&logoColor=white" alt="Download VanoWorship v3.6.0 for Windows" /></a>
+  <a href="https://github.com/edwardkatuuk/Website-Portfolio/releases/download/v3.6.1/VanoWorship-3.6.1-Setup.exe"><img src="https://img.shields.io/badge/Download-Windows_v3.6.1-16a34a?style=for-the-badge&logo=windows&logoColor=white" alt="Download VanoWorship v3.6.1 for Windows" /></a>
   <img src="https://img.shields.io/badge/Price-%240_Free_Forever-111827?style=for-the-badge" alt="Free Forever" />
 </p>
 
@@ -54,7 +54,7 @@ At [`edwardkatuuk.my.id`](https://www.edwardkatuuk.my.id/), visitors are greeted
 </p>
 
 > **Studio-grade church presentation. Free forever.**  
-> Official Page: **[English](https://www.edwardkatuuk.my.id/vanoworship/)** · **[Bahasa Indonesia](https://www.edwardkatuuk.my.id/vanoworship/id/)** · Direct Installer: **[VanoWorship-3.6.0-Setup.exe](https://github.com/edwardkatuuk/Website-Portfolio/releases/download/v3.6.0/VanoWorship-3.6.0-Setup.exe)**
+> Official Page: **[English](https://www.edwardkatuuk.my.id/vanoworship/)** · **[Bahasa Indonesia](https://www.edwardkatuuk.my.id/vanoworship/id/)** · Direct Installer: **[VanoWorship-3.6.1-Setup.exe](https://github.com/edwardkatuuk/Website-Portfolio/releases/download/v3.6.1/VanoWorship-3.6.1-Setup.exe)**
 
 Church worship and multimedia teams should never be locked out of reliable sanctuary tools by annual seat licenses, watermarks, or internet dependencies. **VanoWorship** is a native **Windows 10 & Windows 11 (64-bit)** church presentation application created by Edward Katuuk that unlocks every studio capability on volunteer laptops from day one — **$0 permanently, with no accounts, no subscriptions, and 100% offline reliability**.
 
@@ -149,7 +149,7 @@ Church worship and multimedia teams should never be locked out of reliable sanct
 
 | Specification | Details |
 | :--- | :--- |
-| **Platform** | Windows 10 & Windows 11 (64-bit) via offline installer (`VanoWorship-3.6.0-Setup.exe`) |
+| **Platform** | Windows 10 & Windows 11 (64-bit) via offline installer (`VanoWorship-3.6.1-Setup.exe`) |
 | **Desktop Stack** | **Rust** + **Tauri** native shell with local **SQLite** database |
 | **Pricing & Licensing** | 100% Freeware (`$0` forever) — zero subscriptions, accounts, or paywalled features |
 | **Website Languages** | English (`/vanoworship/`) & Bahasa Indonesia (`/vanoworship/id/`) |
@@ -165,7 +165,7 @@ This repository hosts the multi-page web application powering both **Edward Katu
 | Route | Purpose |
 | :--- | :--- |
 | `/` | Interactive 3D Lanyard & Gradient ASCII portfolio for Edward Katuuk (`About Me`, `My Works`, and navigation to VanoWorship) |
-| `/vanoworship/` | VanoWorship official product showcase in **English** with an on-demand demo, v3.6.0 screenshot gallery, FAQ, and Windows download |
+| `/vanoworship/` | VanoWorship official product showcase in **English** with an on-demand demo, v3.6.1 screenshot gallery, FAQ, and Windows download |
 | `/vanoworship/id/` | VanoWorship official product showcase in **Bahasa Indonesia** |
 | `/vanoworship/store/` and `/vanoworship/id/store/` | English and Indonesian motion background catalog |
 | `/vanoworship/store/midnight-bloom/` and `/vanoworship/id/store/midnight-bloom/` | Midnight Bloom preview, license summary and ordering |
@@ -263,7 +263,7 @@ The VanoWorship page generator reads `VITE_DOWNLOAD_URL` and defaults to the off
 | :--- | :--- |
 | **Portfolio Website** | [edwardkatuuk.my.id](https://www.edwardkatuuk.my.id/) |
 | **VanoWorship (EN / ID)** | [edwardkatuuk.my.id/vanoworship](https://www.edwardkatuuk.my.id/vanoworship/) · [Bahasa Indonesia](https://www.edwardkatuuk.my.id/vanoworship/id/) |
-| **VanoWorship Installer** | [Download v3.6.0 for Windows (`Setup.exe`)](https://github.com/edwardkatuuk/Website-Portfolio/releases/download/v3.6.0/VanoWorship-3.6.0-Setup.exe) |
+| **VanoWorship Installer** | [Download v3.6.1 for Windows (`Setup.exe`)](https://github.com/edwardkatuuk/Website-Portfolio/releases/download/v3.6.1/VanoWorship-3.6.1-Setup.exe) |
 | **Instagram** | [@edwardkatuuk](https://www.instagram.com/edwardkatuuk/) |
 | **GitHub** | [github.com/edwardkatuuk](https://github.com/edwardkatuuk) |
 | **Email** | [edward.katuuk@gmail.com](mailto:edward.katuuk@gmail.com) |

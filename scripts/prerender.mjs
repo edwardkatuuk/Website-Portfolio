@@ -7,7 +7,7 @@ const ROOT_DIR = resolve(import.meta.dirname, '..');
 const DIST_DIR = resolve(ROOT_DIR, 'dist');
 const DOWNLOAD_URL =
   process.env.VITE_DOWNLOAD_URL ||
-  'https://github.com/edwardkatuuk/Website-Portfolio/releases/download/v3.6.0/VanoWorship-3.6.0-Setup.exe';
+  'https://github.com/edwardkatuuk/Website-Portfolio/releases/download/v3.6.1/VanoWorship-3.6.1-Setup.exe';
 
 function escapeHtml(value) {
   return String(value ?? '')
@@ -79,7 +79,7 @@ function renderVanoWorshipHtml(lang, isIdRoute) {
       <main class="vw-hero" data-ready="true" aria-labelledby="hero-title">
         <div class="vw-hero-content">
           <div class="vw-hero-text">
-            <a class="version-tag" href="#download"><span class="version-dot" aria-hidden="true"></span><strong>v3.6.0</strong><span class="version-sep" aria-hidden="true"></span><span>${escapeHtml(t.versionTag)}</span></a>
+            <a class="version-tag" href="#download"><span class="version-dot" aria-hidden="true"></span><strong>v3.6.1</strong><span class="version-sep" aria-hidden="true"></span><span>${escapeHtml(t.versionTag)}</span></a>
             <h1 id="hero-title" class="vw-hero-headline">
               <span class="vw-line-mask"><span class="vw-line-inner">${escapeHtml(t.hero.line1)}</span></span>
               <span class="vw-line-mask"><span class="vw-line-inner">${escapeHtml(t.hero.line2)}</span></span>
