@@ -63,6 +63,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.edwardkatuuk.my.id/vanoworship/store/midnight-bloom/" />
   </url>
   <url>
+    <loc>https://www.edwardkatuuk.my.id/vanoworship/store/prism-praise/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.edwardkatuuk.my.id/vanoworship/store/prism-praise/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.edwardkatuuk.my.id/vanoworship/id/store/prism-praise/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.edwardkatuuk.my.id/vanoworship/store/prism-praise/" />
+  </url>
+  <url>
+    <loc>https://www.edwardkatuuk.my.id/vanoworship/id/store/prism-praise/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.edwardkatuuk.my.id/vanoworship/store/prism-praise/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.edwardkatuuk.my.id/vanoworship/id/store/prism-praise/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.edwardkatuuk.my.id/vanoworship/store/prism-praise/" />
+  </url>
+  <url>
     <loc>https://www.edwardkatuuk.my.id/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>

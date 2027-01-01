@@ -169,6 +169,7 @@ This repository hosts the multi-page web application powering both **Edward Katu
 | `/vanoworship/id/` | VanoWorship official product showcase in **Bahasa Indonesia** |
 | `/vanoworship/store/` and `/vanoworship/id/store/` | English and Indonesian motion background catalog |
 | `/vanoworship/store/midnight-bloom/` and `/vanoworship/id/store/midnight-bloom/` | Midnight Bloom preview, license summary and ordering |
+| `/vanoworship/store/prism-praise/` and `/vanoworship/id/store/prism-praise/` | Free Prism Praise pack and seven loop previews |
 
 ### Web Tech Stack
 
@@ -238,7 +239,7 @@ npm run build
 npm run preview
 ```
 
-`npm run build` bundles all seven entry pages with Vite and runs `scripts/prerender.mjs` to output static SEO-ready HTML into `dist/` for Vercel hosting.
+`npm run build` bundles all nine entry pages with Vite and runs `scripts/prerender.mjs` to output static SEO-ready HTML into `dist/` for Vercel hosting.
 
 ### Midnight Bloom checkout
 

@@ -32,7 +32,7 @@
     from { opacity:0; transform:translateY(-28px) scale(.985) }
   }
 
-  /* Also bring in the title and trailer on a direct visit. */
-  .store .premiere h1 { animation:store-enter 520ms cubic-bezier(.2,.75,.22,1) both }
-  .store .premiere .watch { animation:store-enter 460ms cubic-bezier(.2,.75,.22,1) 100ms both }
+  /* Also bring in the featured pack on a direct visit. */
+  .store .featured-title { animation:store-enter 420ms cubic-bezier(.2,.75,.22,1) both }
+  .store .featured-info { animation:store-enter 460ms cubic-bezier(.2,.75,.22,1) 60ms both }
 }

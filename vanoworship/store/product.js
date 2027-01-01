@@ -34,24 +34,26 @@ cinema.onclick = event => {
   if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) cinema.close()
 }
 
-// The four individual loops load only when selected.
+// Individual loops load only when selected.
 const reel = cinema.querySelectorAll('.reel button')
 document.querySelectorAll('[data-video]').forEach((button, index) => {
   function playClip() {
     if (!cinema.open) cinema.showModal()
     syncHero()
     const { video: clip, title: name } = button.dataset
+    const { assets, pack } = (button.closest('[data-assets]') || cinema).dataset
     error.hidden = true
-    video.src = '/vanoworship/bloom/' + clip + '.mp4'
+    video.src = assets + '/' + clip + '.mp4'
     video.loop = video.muted = Boolean(name)
-    title.textContent = 'Midnight Bloom · ' + (name || 'Trailer')
+    title.textContent = pack + ' · ' + (name || 'Trailer')
     video.setAttribute('aria-label',title.textContent)
     reel.forEach((item,i) => item.setAttribute('aria-pressed',String(i === index)))
     video.play().catch(e => {
       if (e.name !== 'AbortError' && cinema.open) error.hidden = false
     })
   }
-  button.onclick = reel[index].onclick = playClip
+  button.onclick = playClip
+  if (reel[index]) reel[index].onclick = playClip
 })
 cinema.onclose = () => {
   video.pause()
