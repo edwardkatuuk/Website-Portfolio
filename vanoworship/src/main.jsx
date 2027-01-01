@@ -70,7 +70,7 @@ function Header({t, changeLanguage, support}) {
     if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false)
   }}>
     <div className="bar wrap">
-      <a href="#overview" className="brand" onClick={() => setOpen(false)}><Mark/>VanoWorship<span className="brand-ver">v3.6.1</span></a>
+      <a href="#overview" className="brand" onClick={() => setOpen(false)}><Mark/>VanoWorship<span className="brand-ver">v3.6.2</span></a>
       <nav id="nav" aria-label={t.menu} onClick={() => setOpen(false)}>
         <a href="#overview">{t.nav[0]}</a>
         <a href="#features">{t.nav[1]}</a>
@@ -202,7 +202,7 @@ function Hero({t, moving}) {
       <div className="cue wrap">
         <span className="scroll-hint"><span aria-hidden="true"><ArrowDown size={19}/></span>{t.scroll}</span>
         <a className="version-tag" href="#download">
-          <strong>v3.6.1</strong><span>{t.versionTag}</span>
+          <strong>v3.6.2</strong><span>{t.versionTag}</span>
         </a>
       </div>
     </div>
