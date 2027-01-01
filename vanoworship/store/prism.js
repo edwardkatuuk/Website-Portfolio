@@ -23,12 +23,12 @@ export function prismDetail(t) {
         </div>
         <video class="hero-preview" src="${media}/preview.mp4" poster="${media}/cover-768.webp"
           width="960" height="540" autoplay muted loop playsinline controls
-          aria-label="${t('Prism Praise trailer','Trailer Prism Praise')}"></video>
+          aria-label="${t('Prism Praise preview','Preview Prism Praise')}"></video>
         <div class="purchase">
           <p>${description}</p>
           <div class="actions">
             <a class="cta" href="${checkout}">${icon(Download,18)} ${t('Free download','Unduh gratis')}</a>
-            <button class="watch" data-video="preview">${icon(Play,16)} Trailer <small>0:50</small></button>
+            <button class="watch" data-video="preview">${icon(Play,16)} Preview <small>0:50</small></button>
           </div>
           <small class="digital">${t('Free via Lynk · 21 MP4 files · ZIP · 1.97 GB','Gratis lewat Lynk · 21 MP4 · ZIP · 1,97 GB')}</small>
         </div>

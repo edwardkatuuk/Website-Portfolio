@@ -82,7 +82,7 @@ function renderPage({lang, home, product, path}) {
         <p class="note">${t('Only previews carry the VanoWorship watermark.','Watermark VanoWorship hanya muncul di pratinjau.')}</p>
       </section>`
   const buyLink = `<a class="cta" id="buy" href="${checkout}">${icon(ShoppingBag,19)} ${offer.buy} ${icon(ArrowUpRight,17)}</a>`
-  const trailer = `<button class="watch" data-video="preview">${icon(Play,16)} Trailer <small>0:24</small></button>`
+  const previewButton = `<button class="watch" data-video="preview">${icon(Play,16)} Preview <small>0:24</small></button>`
   function packCard(slug, name, assets, clips, cost) {
     return `
       <article data-product="${slug}" data-pack="${name}" data-assets="${assets}"${slug === 'prism-praise' ? ' id="prism-praise"' : ''}>
@@ -115,7 +115,7 @@ function renderPage({lang, home, product, path}) {
         </div>
         <div class="featured-info">
           <div class="offer">${price}<span>${offer.saving}</span></div>
-          <div class="actions">${buyLink}${trailer}</div>
+          <div class="actions">${buyLink}${previewButton}</div>
         </div>
       </section>
       <section class="catalog wrap" aria-labelledby="packs-title">
@@ -141,13 +141,13 @@ function renderPage({lang, home, product, path}) {
         </div>
         <video class="hero-preview" src="${media}/preview.mp4" poster="${media}/cover-768.webp"
           width="1280" height="720" autoplay muted loop playsinline controls
-          aria-label="${t('Midnight Bloom trailer','Trailer Midnight Bloom')}"></video>
+          aria-label="${t('Midnight Bloom preview','Preview Midnight Bloom')}"></video>
         <div class="purchase">
           <p>${description}</p>
           <div class="offer">${price}<span>${offer.saving}</span></div>
           <div class="actions">
             ${buyLink}
-            ${trailer}
+            ${previewButton}
           </div>
           <small class="digital">${icon(Download,15)} ${t('Digital download · 12 MP4 files + license','Unduhan digital · 12 file MP4 + lisensi')}</small>
         </div>
@@ -214,7 +214,7 @@ function renderPage({lang, home, product, path}) {
       <video playsinline controls preload="none"></video>
       <p role="alert" hidden>${t('Unable to play. Try another preview.','Video gagal diputar. Coba pratinjau lain.')}</p>
       ${product ? `<div class="reel">
-        ${['Trailer',...clips].map(name => `<button>${name}</button>`).join('')}
+        ${['Preview',...clips].map(name => `<button>${name}</button>`).join('')}
       </div>` : ''}
     </dialog>
     <script type="module" src="/vanoworship/store/product.js"></script>

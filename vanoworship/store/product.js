@@ -7,7 +7,7 @@ const hero = document.querySelector('.hero-preview')
 let visible = true
 let resumeHero = false
 
-// Suspend the trailer off screen without undoing a visitor's manual pause.
+// Suspend the preview off screen without undoing a visitor's manual pause.
 function syncHero() {
   if (!hero) return
   if (!visible || document.hidden || cinema.open) {
@@ -45,7 +45,7 @@ document.querySelectorAll('[data-video]').forEach((button, index) => {
     error.hidden = true
     video.src = assets + '/' + clip + '.mp4'
     video.loop = video.muted = Boolean(name)
-    title.textContent = pack + ' · ' + (name || 'Trailer')
+    title.textContent = pack + ' · ' + (name || 'Preview')
     video.setAttribute('aria-label',title.textContent)
     reel.forEach((item,i) => item.setAttribute('aria-pressed',String(i === index)))
     video.play().catch(e => {
